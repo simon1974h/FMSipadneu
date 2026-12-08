@@ -1,6 +1,6 @@
 # FMS – Bedienungsanleitung
 
-Stand: 19.11.2026, 07:45
+Stand: 08.12.2026, 12:28
 
 FMS ist unser Programm für Liegenschaften, Aufträge, Wartungen und Prüfungen. Es läuft auf dem iPad und am PC, auch ohne Internet. Lies zuerst „Einstieg“ und „Für alle“, danach den Teil zu deiner Rolle.
 
@@ -46,6 +46,14 @@ Bevor du anfängst, nimmst du die Aufgabe an. So sehen alle anderen, dass sie ve
 
 Kannst du doch nicht: **Wieder abgeben**. Ist die Aufgabe schon bei jemand anderem: kurz absprechen, dann **Selbst übernehmen**.
 
+**Vertretung bei Urlaub oder Krankheit:** Eine Aufgabe, die jemand anderes angenommen hat, darfst du trotzdem bearbeiten: Notizen eintragen, erledigen und abzeichnen, Durchführung oder Leiterprüfung eintragen. Übernehmen musst du sie dafür nicht. FMS vermerkt überall „in Vertretung für …“: beim Abzeichnen, im Verlauf, im Auftragsbericht, im Prüfprotokoll und in der Historie. Notizen im Verlauf zeigen jetzt auch, wer sie geschrieben hat.
+
+Hat dir die Verwaltung eine Aufgabe zugewiesen, steht im Kasten „Dir zugewiesen von …“. Du musst sie nicht mehr annehmen.
+
+**Was ist neu? – der „neu“-Zähler**
+
+Seit deinem letzten Besuch neu hinzugekommene Aufträge und Projekte und alles, was dir jemand zugewiesen hat, zählt FMS mit: In der Navigation steht bei **Aufträge** z. B. **+2 neu**, auf der Übersicht „2 neu seit deinem letzten Besuch“. In der Liste haben diese Einträge ein **neu**-Schild. Sobald du die Aufträge angesehen hast, verschwindet der Zähler. Was du selbst angelegt hast, zählt nicht mit.
+
 **Finden**
 
 - **Suchen** (oben rechts, am PC auch Strg+K): Name, Nummer, Firma oder Inventar-Nr. eintippen.
@@ -60,9 +68,16 @@ Bei Feldern wie „Zuständig“, „Dienstleister“ oder „Empfänger“ ersc
 
 Unter **Liegenschaften** hat jedes Gebäude Reiter für die Erstaufnahme bei der Begehung:
 
-- **Stammdaten:** Adresse, Nutzung, Baujahr, Fotos, Unterlagen, Notizen.
+- **Stammdaten:** Adresse, Leitung, Stellv. Leitung, Telefon (mit **anrufen**), E-Mail (mit **schreiben**), Fotos, Unterlagen, Notizen. Die Suche in der Liegenschaftsliste findet auch Namen von Leitung und Stellvertretung.
 - **Elektro:** Unterverteilungen, Beleuchtung, Schalterserien und **Sonderanlagen** – alles an Haustechnik, das in keine Standard-Tabelle passt (Schaltschränke für Heizung, Lüftung und Klima, Wasserhebeanlagen, Pumpen, Notstrom, PV usw.). Ortsveränderliche Geräte werden nicht in FMS geführt, sondern in der Software des Prüfgeräts.
-- **Leitern & Tritte**, **Brandschutztüren**, **Besondere Begebenheiten**.
+- **Elektro** zusätzlich: **Ortsfeste Anlage** (E-Check: Prüffirma, letzte Prüfung, Ergebnis) und **Blitzschutz**.
+- **Leitern & Tritte**.
+- **Brandschutz:** Türen, **Feuerlöscher** (Standort, Art, Inhalt, Anzahl), **Rauchwarnmelder** (Raum, Anzahl, Typ, Tausch fällig), **Brandmeldeanlage** (vorhanden, Zentrale, Aufschaltung Feuerwehr), **Sicherheitsbeleuchtung** (Zentral-, Gruppen- oder Einzelbatterie, Hersteller, Leuchten).
+- **Haustechnik:** **Heizungsanlage** (Art, Hersteller/Typ, Leistung, Baujahr, Wartungsfirma, Schornsteinfeger).
+- **Anlagen:** besondere oder teure Einzelgeräte (z. B. Gewerbespülmaschine, Hebebühne) mit Inventar-Nr., Fotos, **QR-Etikett** und eigener Auftragsgeschichte. **+ Anlage** legt ein Gerät für diese Liegenschaft an. (Der frühere Menüpunkt „Anlagen“ oben ist entfallen.)
+- **Besondere Begebenheiten**.
+
+In diesen Tabellen gibt es oben den Knopf **Wartung anlegen**. Er legt die passende Wartung/Prüfung für die Liegenschaft aus der Vorlage an, z. B. Feuerlöscher alle 2 Jahre nach DIN 14406-4. Gibt es sie schon, heißt der Knopf **Wartung öffnen**.
 
 Mit **+ Zeile** einen Eintrag anlegen. Beim Zustand bedeutet 1 gut, 2 leichte Mängel, 3 Mängel, 4 dringend. Bei Zustand 3 oder 4 macht der Knopf in der Spalte „Auftrag“ direkt einen Reparatur-Auftrag daraus. Fotos und Unterlagen lassen sich an jede Zeile hängen.
 
@@ -97,6 +112,24 @@ Unter **Termine** stehen Termine und Einsätze. Ein Einsatz hat eine Mitarbeiter
 3. **Durchführung speichern**. Die nächste Fälligkeit rechnet FMS selbst.
 4. Defekt gefunden? **Mangel → Auftrag anlegen** – daraus wird ein normaler Reparatur-Auftrag.
 
+**Prüfberichte und Arbeitsnachweise ablegen**
+
+- Beim Eintragen einer Durchführung unter **Nachweis anhängen** eine PDF-Datei wählen oder den Bericht fotografieren. Mehrere Dateien sind möglich, Fotos werden zu PDF.
+- Später nachreichen: In der Liste der Durchführungen beim passenden Datum **+ Nachweis** tippen.
+- Alles auf einen Blick: **Liegenschaften** → Gebäude wählen → **Prüfnachweise** (neben „Unterlagen“). Erst die Wartung/Prüfung wählen, dann erscheinen alle Durchführungen mit Datum, neueste zuerst, jeweils mit ihren Nachweisen zum Öffnen.
+- Frühere Jahre lassen sich nachtragen: einfach das alte Datum eintragen. Die nächste Fälligkeit richtet sich immer nach der neuesten Durchführung.
+- Versehentlich doppelt eingetragen (Verwaltung und Administrator): bei der Durchführung **Löschen** → Grund → **Ja, löschen**. Ihre Nachweise werden mit gelöscht, die nächste Fälligkeit rechnet FMS neu. Einen einzelnen Nachweis löscht das **×** daneben. Beides kann ein Administrator aus der **Historie** wiederherstellen.
+
+**Leitern und Tritte: Protokolle statt Anhang**
+
+Leitern und Tritte werden einzeln im Leiterverzeichnis geprüft (Liegenschaft → Leitern & Tritte → **Prüfen**). Die Wartung „Prüfung Leitern und Tritte“ zeigt dazu automatisch:
+- den **Bestand** der Liegenschaft (Leitern, Tritte, gültig geprüft, fällig, gesperrt),
+- alle **vorhandenen Prüfprotokolle** zum Öffnen als PDF und einen Knopf **Zum Leiterverzeichnis**.
+
+Beim Speichern der Durchführung verknüpft FMS die Protokolle seit der letzten Durchführung und vermerkt den Bestand, z. B. „Bestand: 5 Leitern, 2 Tritte“. Ein eigener Anhang ist dann nicht nötig. Die verknüpften Protokolle stehen bei der Durchführung und unter **Prüfnachweise** der Liegenschaft.
+
+**Schneller finden:** In **Wartung & Prüfungen** neben der Suche steht ein Pulldown mit allen bisher angelegten Wartungen/Prüfungen (mit Anzahl). Beim Anlegen schlägt das Feld **Bezeichnung** die bisherigen Namen vor. So heißt dieselbe Prüfung überall gleich.
+
 **Leiter oder Tritt prüfen**
 
 1. QR-Etikett an der Leiter scannen (oder Liegenschaft → Leitern & Tritte → **Prüfen**).
@@ -113,9 +146,43 @@ Unter **Termine** stehen Termine und Einsätze. Ein Einsatz hat eine Mitarbeiter
 - Ausgeben: **Schlüssel** → Eintrag → Empfänger, Anzahl, ggf. Rückgabe bis → Empfänger unterschreibt → **Ausgabe erfassen**. **Quittung PDF** für die Unterlagen.
 - Zurücknehmen: bei der Ausgabe **Rückgabe** → Datum, ggf. Bemerkung („ein Schlüssel fehlt“) → **Rückgabe speichern**.
 
-**Was die Rolle Technik nicht darf:** löschen, Verträge ändern, Sicherungen einlesen, Gelöschtes wiederherstellen. Braucht es das, bitte an die Verwaltung wenden.
+**Was die Rolle Technik nicht darf:** löschen, Verträge ändern, Sicherungen einlesen, Gelöschtes wiederherstellen. Braucht es das, bitte an die Verwaltung bzw. den Administrator wenden.
 
 ## Verwaltung
+
+**An eine Fremdfirma vergeben (ohne FMS-Zugang)**
+
+Für Firmen und Dienstleister, die nicht in FMS angemeldet sind, z. B. wenn die Firma den Termin selbst mit der Kita-Leitung ausmacht:
+
+1. Auftrag oder Wartung öffnen → **An Fremdfirma / Dienstleister vergeben …** → Firma (Vorschläge aus der Liste) und optional Ansprechpartner/Telefon → **Vergeben**.
+2. Der Eintrag zeigt „Vergeben an …“. In Listen steht **Fremdfirma**, und er zählt nicht mehr als „nicht angenommen“.
+3. Meldet die Firma die Fertigstellung:
+   - **Auftrag:** unten **Fertigmeldung der Fremdfirma eintragen**: Datum, was gemacht wurde, Arbeitsnachweis oder Prüfprotokoll anhängen → **Als erledigt eintragen**. Eine Unterschrift ist nicht nötig, du wirst als „erfasst von“ vermerkt.
+   - **Wartung/Prüfung:** wie gewohnt **Durchführung eintragen**, die Firma ist schon vorausgefüllt, Prüfbericht anhängen.
+4. Weitere Unterlagen (z. B. die Rechnung) lassen sich im Auftrag jederzeit unter **Nachweis hinzufügen** nachreichen, auch nach dem Erledigen.
+
+**Vergabe zurücknehmen** macht den Eintrag wieder frei. Nimmt jemand aus dem Team die Aufgabe an oder bekommt sie zugewiesen, endet die Vergabe ebenfalls.
+
+**Wartung für mehrere oder alle Liegenschaften anlegen**
+
+1. **Wartung & Prüfungen** → **+ Neu**: Bezeichnung, Gewerk, Intervall und Ausführung eintragen.
+2. Bei **Liegenschaft** den Eintrag **▸ Mehrere / alle Liegenschaften …** wählen. Es erscheint eine Liste aller Liegenschaften, alle sind angehakt.
+3. Nicht betroffene Liegenschaften abhaken. Je Liegenschaft den **nächsten Termin** eintragen, oder oben **Gleicher Termin für alle gewählten** → **Eintragen** und danach einzelne Termine anpassen. Steht ein Termin noch nicht fest, das Feld leer lassen.
+4. **Für … Liegenschaften anlegen**. Jede Liegenschaft bekommt einen eigenen Eintrag, der sich einzeln abhaken und verschieben lässt.
+
+**Nächster Termin (vereinbart) und Geplant bis:** Steht ein Termin mit der Firma fest, zuerst **Nächster Termin** eintragen. Er gilt als nächste Fälligkeit. Dauert die Prüfung mehrere Tage (z. B. Prüfung ortsfeste elektrische Anlagen), danach **Geplant bis** eintragen. Kalender, „Anstehend“ und „Fristen → Kalender“ zeigen dann den ganzen Zeitraum. Nach der Durchführung entfallen beide Daten, und FMS rechnet wieder selbst mit dem Intervall weiter.
+
+**Fremdfirmen:** Bei **Ausführung** „Fremdfirma“ wählen. Dann erscheinen **Auftrags- / Bestell-Nr.** und **Kostenstelle**. Beide stehen in der Liste unter dem Dienstleister und im CSV-Export.
+
+**Arbeit direkt zuweisen**
+
+Aufträge und Projekte kannst du einer bestimmten Person geben, ohne dass sie selbst annehmen muss:
+
+1. Auftrag oder Projekt öffnen.
+2. Unter dem Bearbeitungs-Kasten bei **Zuweisen an** die Person wählen → **Zuweisen**.
+3. Im Kasten steht nun „Zugewiesen an … (von dir)“. Die Person sieht den Eintrag beim nächsten Öffnen als **neu** und unter dem Filter **Meine**.
+
+Umverteilen geht genauso: einfach eine andere Person wählen. Die Historie hält fest, wer wem was zugewiesen hat.
 
 **Projekte anlegen**
 
@@ -125,6 +192,10 @@ Unter **Termine** stehen Termine und Einsätze. Ein Einsatz hat eine Mitarbeiter
 4. Am Ende wie einen Auftrag **abzeichnen**. Filter **Projekte (laufend)** zeigt alle offenen Projekte.
 
 Ein bestehender Auftrag lässt sich über das Feld **Art** zum Projekt machen.
+
+**Ansprechpartner im Auftrag**
+
+Sobald im Auftrag eine Liegenschaft gewählt ist, übernimmt FMS **Ansprechpartner vor Ort** (Leitung), **Vertretung**, **Telefon** und **E-Mail** aus den Stammdaten. Das gilt auch für Aufträge aus E-Mail, aus Begehungsmängeln und aus Prüfungen. Ist jemand anderes zuständig, die Felder einfach überschreiben. Von Hand Eingetragenes bleibt auch beim Wechsel der Liegenschaft stehen. Neben Telefon und E-Mail stehen **anrufen** und **schreiben**, die Mail hat die Auftragsnummer schon im Betreff.
 
 **Auftrag aus einer E-Mail**
 
@@ -160,8 +231,8 @@ Ein bestehender Auftrag lässt sich über das Feld **Art** zum Projekt machen.
 
 **Löschen und Wiederherstellen**
 
-- Löschen fragt nach einem Grund und dem Wort LOESCHEN. Eine Kopie bleibt in der **Historie**.
-- Versehentlich gelöscht: **Historie** → Eintrag suchen → **Wiederherstellen**.
+- **Löschen** (Verwaltung und Administrator): Eintrag öffnen → **Löschen** → Grund eintragen → **Ja, löschen**. Eine Kopie bleibt in der **Historie**.
+- Versehentlich gelöscht: Ein **Administrator** öffnet **Historie** → Eintrag suchen → **Wiederherstellen**. Andere Rollen sehen dort „wiederherstellbar durch Administrator“.
 - Die **Historie** zeigt zu jedem Vorgang, wer ihn ausgeführt hat. Filter **Person** zeigt alles von einer Person.
 
 ## Administrator
@@ -176,8 +247,14 @@ Ein bestehender Auftrag lässt sich über das Feld **Art** zum Projekt machen.
 
 - Neu: oben rechts auf deinen Namen → **+ Benutzer** → Name, Kürzel, Rolle, PIN, Farbe → **Speichern**.
 - PIN vergessen: Benutzer **Bearbeiten** → neue PIN eintragen. Jede Person kann ihre PIN auch selbst ändern (**Eigene PIN ändern**).
-- Jemand scheidet aus: **Bearbeiten** → Häkchen bei **aktiv** entfernen. Nicht löschen – sonst fehlt der Name in der Historie.
-- Es muss immer mindestens ein aktiver Administrator bleiben.
+- Vorübergehend sperren (z. B. Elternzeit): **Bearbeiten** → Häkchen bei **aktiv** entfernen. Lässt sich jederzeit wieder einschalten.
+- Endgültig löschen: **Bearbeiten** → **Benutzer löschen …**. Aus Sicherheit drei Schritte:
+  1. FMS zeigt, was passiert: offene Aufgaben der Person werden freigegeben, künftige Einsätze verlieren die Zuordnung.
+  2. Den Namen der Person zur Bestätigung eintippen.
+  3. Letzte Abfrage bestätigen.
+- Die **Historie bleibt beim Löschen vollständig erhalten**, dort steht weiter, wer was getan hat. Das Löschen selbst wird ebenfalls festgehalten. Rückgängig machen geht nicht.
+- Das eigene Konto lässt sich nicht löschen. Es muss immer mindestens ein aktiver Administrator bleiben.
+- Server-Version: Das Anmeldekonto zusätzlich bei Supabase unter **Authentication → Users** löschen.
 - Neue Benutzer erscheinen auf den anderen Geräten nach dem nächsten Abgleich.
 
 **Neues Gerät einrichten**
@@ -210,7 +287,16 @@ Wichtig: Erst nach dem Abgleich sehen die anderen, was du angenommen oder erledi
 
 - Das Speichern im gemeinsamen Ordner (Schritt 3) zählt gleichzeitig als Sicherung.
 - Ist die letzte Sicherung älter als 7 Tage, erscheint auf der Übersicht ein Hinweis mit **Jetzt sichern**.
-- Zusätzlich legt FMS täglich einen **Wiederherstellungspunkt** auf dem Gerät an (ohne Fotos). Zurückspielen darf nur Verwaltung oder Administrator: **Liegenschaften** → **Wiederherstellungspunkte**.
+- Alles zur Sicherung steht unter **Historie** in der Karte **Datensicherung**: **Sicherung speichern**, **Sicherung einlesen** und **Wiederherstellungspunkte**.
+- **Sicherung speichern** legt alle Daten mit Fotos als Datei ab. Auf dem iPad: „In Dateien sichern“ → iCloud Drive → FMS. Nicht „Auf meinem iPad“ wählen.
+- Zusätzlich legt FMS täglich einen **Wiederherstellungspunkt** auf dem Gerät an (ohne Fotos). Zurückspielen und Sicherungen einlesen dürfen nur Verwaltung und Administrator.
+
+**Server-Version**
+
+- Abgleichen entfällt: Jede Änderung ist sofort bei allen.
+- FMS legt **einmal pro Woche automatisch** eine Sicherung aller Einträge auf dem Server ab. Die letzten 12 bleiben erhalten.
+- **Historie** → **Server-Sicherungen**: Liste mit Datum. **Jetzt sichern** erstellt sofort eine. **Herunterladen** speichert eine Kopie als Datei. **Zurückspielen …** holt Fehlendes und Gelöschtes zurück; vorher zeigt FMS, was sich ändert, und sichert den jetzigen Stand.
+- Die Server-Sicherungen schützen vor Bedienfehlern. Gegen einen Ausfall des Servers schützt die Sicherung des Servers selbst durch die IT, oder ab und zu eine heruntergeladene Kopie.
 
 ## Häufige Fragen
 
@@ -225,7 +311,7 @@ Wichtig: Erst nach dem Abgleich sehen die anderen, was du angenommen oder erledi
 | Kamera geht nicht | Kamera-Zugriff in den Einstellungen erlauben oder **Foto des Etiketts verwenden**. |
 | Meldung „… Fotos/Unterschriften fehlen auf diesem Gerät“ | Beim Abgleichen die Datei **FMS-Abgleich.json** wählen, nicht FMS-Daten.json (die enthält keine Bilder). |
 | Zwei Personen haben denselben Auftrag gleichzeitig geändert | Kein Problem: Beim Abgleich wird feldgenau zusammengeführt. Nur wenn beide **dasselbe Feld** geändert haben, gilt die zuletzt gespeicherte Änderung. |
-| Etwas versehentlich gelöscht | Verwaltung: **Historie** → **Wiederherstellen**. |
+| Etwas versehentlich gelöscht | Administrator: **Historie** → **Wiederherstellen**. |
 | Welche Version habe ich? | Steht auf der Übersicht oben („Version …“). |
 
 Die PIN schützt nur vor Verwechslungen. Bitte auf jedem Gerät die Gerätesperre (Code, Face ID, Windows-Anmeldung) nutzen.

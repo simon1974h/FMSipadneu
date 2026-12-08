@@ -64,6 +64,21 @@ a{color:inherit}
 .btn svg{width:15px;height:15px;flex:none}
 .sidefoot{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
 .datablock{display:flex;flex-direction:column;gap:8px;padding-top:10px;border-top:1px solid var(--line)}
+.delbox{border:1px solid var(--z4,#c62828);border-radius:var(--r);padding:12px 14px;margin-top:12px;background:color-mix(in srgb,var(--z4,#c62828) 7%,transparent)}.delbox h4{margin:0 0 6px;color:var(--z4,#c62828)}.delbox ul{margin:0 0 10px;padding-left:18px;font-size:14px}.delbox li{margin:3px 0}
+.meta dd small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.st-ext{background:#EDE7F6;color:#4527A0}.avext{background:#5B4BB7!important;font-size:10px}.claim.ext{background:color-mix(in srgb,#5B4BB7 8%,var(--surface));border-color:color-mix(in srgb,#5B4BB7 35%,var(--line))}
+.exassign{margin:8px 0;font-size:14px}.exassign summary{cursor:pointer;color:var(--accent,#0B6E79);font-weight:600}.exrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.exrow input{flex:1;min-width:180px}
+@media (prefers-color-scheme:dark){.st-ext{background:#3A2F66;color:#D9CCFF}}
+#body .kpis{display:flex!important;flex-wrap:wrap;margin-bottom:14px}#body .kpis .kpi{flex:1 1 130px}
+.ladbox .kpis{display:flex;flex-wrap:wrap}.ladbox .kpis .kpi{flex:1 1 110px}
+.flink{font-weight:500;text-transform:none;letter-spacing:0;margin-left:6px;font-size:12px}
+.vtip{display:block;margin-top:4px;color:var(--muted);font-size:12.5px;font-weight:400}.lwho{color:var(--muted)}
+.nwdocs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.nwdoc{display:inline-flex;align-items:center;gap:2px}.nwdoc .btn svg{width:14px;height:14px;margin-right:4px}.nwdoc .x{width:26px;height:26px;font-size:16px}
+.nwlist .prow{align-items:flex-start}.nwnew summary{cursor:pointer;margin-bottom:8px}
+.mlbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.mlall{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-left:auto;font-size:13px}
+.mllist{max-height:340px;overflow:auto}.mlname{display:flex;gap:8px;align-items:center;cursor:pointer;flex:1;min-width:180px}.mlname small{color:var(--muted)}.mllist input[type=date]{width:auto}
+body:not(.lad) .datablock .side-btns,body:not(.lad) #bkInfo{display:none!important}
+.bkcard{margin-bottom:14px}.bkcard h2{margin:0 0 2px;font-size:17px}.bkstat .due{color:var(--z3);font-weight:600}
 .filebox{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
 .filebox b{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
 .filebox .row{display:flex;gap:6px;flex-wrap:wrap}
@@ -416,6 +431,9 @@ body.locked{overflow:hidden}
 .claim.free{background:var(--z2bg);border-color:transparent}
 .claim.mine{background:var(--z1bg);border-color:transparent}
 .claim.taken{background:var(--sunk)}
+.assign{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:-6px;padding:8px 12px;border:1px dashed var(--line);border-radius:10px;font-size:13px}
+.assign label{font-weight:600;color:var(--muted)}.assign select{padding:7px 9px;border:1px solid var(--line);border-radius:var(--r);background:var(--sunk);min-width:200px}
+.nb.new{background:var(--z4);color:#fff;border-color:transparent;margin-left:3px}.nv.on .nb.new{background:var(--z4);color:#fff}
 @media (max-width:640px){.tb-search span:not(.av){display:none}}
 @media (max-width:900px){
   .app{padding-block:12px}
@@ -492,6 +510,12 @@ const ALL_SECTIONS = [
   {key:"sonder", group:"elektro", label:"Sonderanlagen", short:"Sonderanlagen", hint:"Haustechnik, die in keine Standard-Tabelle passt: Schaltschränke für Heizung, Lüftung und Klima, Hebeanlagen, Pumpen, Notstrom, PV usw. Je Anlage eine Zeile. (Ortsveränderliche Geräte werden in der Prüfsoftware des Prüfgeräts geführt.)",
    cols:[{k:"bez",l:"Bezeichnung",ph:"z. B. Schaltschrank Heizung"},{k:"art",l:"Art",t:"sel",o:["","Schaltschrank Heizung","Schaltschrank Lüftung / Klima","Wasserhebeanlage","Pumpe / Druckerhöhung","Warmwasserbereitung","Notstrom / USV","Sicherheitsbeleuchtung (Zentrale)","Brandmelde- / Alarmanlage","PV-Anlage","Wallbox / Ladesäule","Tor- / Türantrieb","Aufzugssteuerung","Sonstiges"]},
          {k:"ort",l:"Standort",ph:"z. B. Heizungsraum KG"},{k:"herst",l:"Hersteller / Typ",ph:"z. B. Wilo DrainLift"},{k:"zustand",l:"Zustand",t:"z"},{k:"bem",l:"Bemerkung",ph:"z. B. Wartungsvertrag vorhanden"}]},
+  {key:"efix", group:"elektro", label:"Ortsfeste Anlage", short:"Ortsfeste Anlage", tpl:"Prüfung ortsfeste elektrische Anlage", hint:"Prüfung der ortsfesten elektrischen Anlage (E-Check): Prüffirma, letzte Prüfung, Ergebnis. Ortsveränderliche Geräte werden in der Prüfsoftware des Prüfgeräts geführt.",
+   cols:[{k:"bereich",l:"Prüfumfang",ph:"Gesamtes Gebäude"},{k:"firma",l:"Prüffirma",ph:"Elektro Müller"},{k:"pr",l:"Letzte Prüfung",t:"date"},
+         {k:"erg",l:"Ergebnis",t:"sel",o:["","ohne Mängel","Mängel behoben","Mängel offen"]},{k:"zustand",l:"Zustand",t:"z"},{k:"bem",l:"Bemerkung",ph:"z. B. Prüfbericht im Ordner"}]},
+  {key:"blitz", group:"elektro", label:"Blitzschutz", tpl:"Prüfung Blitzschutzanlage", hint:"Äußerer Blitzschutz (Fangstangen, Ableitungen) und innerer Blitzschutz / Überspannungsschutz.",
+   cols:[{k:"vorh",l:"Vorhanden",t:"sel",o:["","vorhanden","nicht vorhanden","unbekannt"]},{k:"art",l:"Art",t:"sel",o:["","äußerer Blitzschutz","innerer Blitzschutz / Überspannung","äußerer + innerer"]},
+         {k:"firma",l:"Prüffirma",ph:"Blitzschutz Schmidt"},{k:"pr",l:"Letzte Prüfung",t:"date"},{k:"zustand",l:"Zustand",t:"z"},{k:"bem",l:"Bemerkung"}]},
   {key:"leiter", group:"leiter", label:"Leitern", hint:"Jede Leiter einzeln erfassen. Über „Prüfen“ führst du Erst- und Regelprüfung mit Protokoll durch.",
    cols:[{k:"inv",l:"Inv.-Nr.",ph:"L-001"},{k:"art",l:"Art",t:"sel",o:["","Anlegeleiter","Stehleiter","Mehrzweckleiter","Schiebeleiter","Seilzugleiter","Podestleiter","Plattformleiter","Mastleiter","Sonstige"]},
          {k:"typ",l:"Hersteller / Typ",ph:"Hymer 4021"},{k:"mat",l:"Material",t:"sel",o:["","Aluminium","Holz","GFK","Stahl"]},{k:"spr",l:"Sprossen",t:"num"},
@@ -502,16 +526,32 @@ const ALL_SECTIONS = [
          {k:"typ",l:"Hersteller / Typ",ph:"Zarges"},{k:"mat",l:"Material",t:"sel",o:["","Aluminium","Holz","Kunststoff","Stahl"]},{k:"spr",l:"Stufen",t:"num"},
          {k:"ort",l:"Standort",ph:"Gruppenraum 2"},{k:"frist",l:"Prüffrist",t:"sel",def:"12",o:["","6","12","24"],ol:{"":"–","6":"6 Mon.","12":"12 Mon.","24":"24 Mon."}},
          {k:"_p",l:"Prüfung",t:"pstat"}]},
-  {key:"bst", group:"bst", label:"Brandschutztüren", hint:"Feuerwiderstandsklasse, Schließer und letzte Prüfung je Tür.",
+  {key:"bst", group:"bst", label:"Brandschutztüren", short:"Türen", tpl:"Wartung Brandschutztüren und Feststellanlagen", hint:"Feuerwiderstandsklasse, Schließer und letzte Prüfung je Tür.",
    cols:[{k:"nr",l:"Tür-Nr.",ph:"T-EG-03"},{k:"ort",l:"Standort",ph:"Treppenhaus Nord"},{k:"kl",l:"Klasse",t:"sel",o:["","T30","T30-RS","T60","T90","RS","EI2 30","EI2 90"]},
          {k:"sch",l:"Schließer",t:"sel",o:["","vorhanden","fehlt","defekt"]},{k:"fs",l:"Feststellanlage",t:"sel",o:["","keine","vorhanden","defekt"]},
          {k:"pr",l:"Letzte Prüfung",t:"date"},{k:"zustand",l:"Zustand",t:"z"},{k:"bem",l:"Bemerkung"}]},
+  {key:"fl", group:"bst", label:"Feuerlöscher", cnt:"anz", tpl:"Wartung Feuerlöscher", hint:"Je Standort eine Zeile: Art, Inhalt und Anzahl. Prüfung alle 2 Jahre (DIN 14406-4).",
+   cols:[{k:"ort",l:"Standort",ph:"Flur EG am Ausgang"},{k:"art",l:"Art",t:"sel",o:["","ABC-Pulver","Schaum","CO₂","Wasser","Fettbrand (F)"]},{k:"inhalt",l:"Inhalt",ph:"6 kg / 6 l",dl:["2 kg","6 kg","9 kg","12 kg","2 l","6 l","9 l"]},
+         {k:"anz",l:"Anzahl",t:"num"},{k:"herst",l:"Hersteller",ph:"Gloria"},{k:"pr",l:"Letzte Prüfung",t:"date"},{k:"zustand",l:"Zustand",t:"z"},{k:"bem",l:"Bemerkung",ph:"z. B. Plakette fehlt"}]},
+  {key:"rwm", group:"bst", label:"Rauchwarnmelder", cnt:"anz", tpl:"Prüfung Rauchwarnmelder", hint:"Raumweise: Anzahl, Typ und wann die Melder getauscht werden müssen (meist nach 10 Jahren).",
+   cols:[{k:"bereich",l:"Raum / Bereich",ph:"Schlafraum OG"},{k:"anz",l:"Anzahl",t:"num"},{k:"herst",l:"Hersteller / Typ",ph:"Ei Electronics Ei650"},
+         {k:"vernetzt",l:"Vernetzung",t:"sel",o:["","nein","Funk vernetzt","verdrahtet"]},{k:"tausch",l:"Einbau → Tausch",ph:"2019 → 2029"},{k:"zustand",l:"Zustand",t:"z"},{k:"bem",l:"Bemerkung"}]},
+  {key:"bma", group:"bst", label:"Brandmeldeanlage", short:"BMA", tpl:"Prüfung Brandmeldeanlage", hint:"Ob eine Brandmeldeanlage vorhanden ist, Zentrale, Aufschaltung zur Feuerwehr und Wartungsfirma.",
+   cols:[{k:"vorh",l:"Vorhanden",t:"sel",o:["","vorhanden","nicht vorhanden"]},{k:"herst",l:"Hersteller / Zentrale",ph:"Hekatron Integral"},{k:"ort",l:"Standort Zentrale",ph:"Eingang EG"},
+         {k:"aufs",l:"Aufschaltung Feuerwehr",t:"sel",o:["","ja","nein"]},{k:"melder",l:"Melder",t:"num"},{k:"firma",l:"Wartungsfirma",ph:"Brandschutz Meier"},{k:"zustand",l:"Zustand",t:"z"},{k:"bem",l:"Bemerkung"}]},
+  {key:"sibe", group:"bst", label:"Sicherheitsbeleuchtung", short:"Sicherheitsbel.", tpl:"Prüfung Sicherheitsbeleuchtung / Notleuchten", hint:"System (Zentral-, Gruppen- oder Einzelbatterie), Hersteller, Anzahl Leuchten und wie geprüft wird.",
+   cols:[{k:"system",l:"System",t:"sel",o:["","Zentralbatterie","Gruppenbatterie","Einzelbatterie","nicht vorhanden"]},{k:"herst",l:"Hersteller",ph:"Inotec"},{k:"ort",l:"Standort Zentrale",ph:"Technikraum KG"},
+         {k:"anz",l:"Leuchten",t:"num"},{k:"test",l:"Prüfung",t:"sel",o:["","automatischer Selbsttest","manuell"]},{k:"firma",l:"Wartungsfirma",ph:"Elektro Müller"},{k:"zustand",l:"Zustand",t:"z"},{k:"bem",l:"Bemerkung"}]},
+  {key:"heiz", group:"haus", label:"Heizungsanlage", tpl:"Wartung Heizungsanlage", hint:"Wichtige Angaben zur Heizung für Wartung, Störung und Ersatz. Je Wärmeerzeuger eine Zeile.",
+   cols:[{k:"art",l:"Art",t:"sel",o:["","Gas-Brennwert","Gas-Niedertemperatur","Öl","Wärmepumpe","Fernwärme","Pellet / Holz","Elektro","Sonstige"]},{k:"herst",l:"Hersteller / Typ",ph:"Viessmann Vitodens 200"},
+         {k:"kw",l:"Leistung",ph:"35 kW"},{k:"bj",l:"Baujahr",ph:"2012"},{k:"ort",l:"Standort",ph:"Heizungsraum KG"},{k:"firma",l:"Wartungsfirma",ph:"Heizung Becker"},
+         {k:"sf",l:"Schornsteinfeger",ph:"Bezirksschornsteinfeger"},{k:"zustand",l:"Zustand",t:"z"},{k:"bem",l:"Bemerkung",ph:"z. B. Wartungsvertrag bis 2027"}]},
   {key:"bes", group:"bes", label:"Besondere Begebenheiten", hint:"Alles, was in keine Tabelle passt: Mängel, Auffälligkeiten, To-dos.",
    cols:[{k:"bereich",l:"Bereich",ph:"Keller"},{k:"text",l:"Beschreibung",ph:"Feuchtigkeit an Verteilung"},
          {k:"prio",l:"Priorität",t:"sel",o:["","niedrig","mittel","hoch"]},{k:"mass",l:"Maßnahme",ph:"Elektriker beauftragen"},{k:"zustand",l:"Zustand",t:"z"}]}
 ];
 /* Versionsstempel – wird vom Build-Skript (build-windows.ps1) bei jedem Stand auf Datum und Uhrzeit gesetzt */
-const FMS_VERSION="19.11.2026, 07:45";
+const FMS_VERSION="08.12.2026, 12:28";
 const MODE = window.APP_MODE||"begehung", LAD_ONLY = MODE==="leiter";
 const APP_ID = LAD_ONLY?"leiterpruefung":"begehung", APP_LABEL = LAD_ONLY?"Leiterprüfung":"FMS", APP_FILE = LAD_ONLY?"Leiterpruefung":"FMS";
 const SECTIONS = LAD_ONLY?ALL_SECTIONS.filter(s=>s.group==="leiter").map(s=>{const cols=s.cols.filter(c=>c.k!=="ort");
@@ -521,7 +561,9 @@ const ALL_GROUPS = [
   {key:"stamm", label:"Stammdaten"},
   {key:"elektro", label:"Elektro"},
   {key:"leiter", label:"Leitern & Tritte"},
-  {key:"bst", label:"Brandschutztüren"},
+  {key:"bst", label:"Brandschutz"},
+  {key:"haus", label:"Haustechnik"},
+  {key:"anl", label:"Anlagen"},
   {key:"bes", label:"Besondere Begebenheiten"}
 ];
 const GROUPS = LAD_ONLY?[{key:"leiter",label:"Leitern"},{key:"tritt",label:"Tritte"}]:ALL_GROUPS;
@@ -596,8 +638,8 @@ async function flush(id){
     if(o){ if(mode==="db") await col.doc(id).set(JSON.parse(JSON.stringify(o))); else saveLocal(); }
     if(!dirty.size)setSave("ok",savedLabel());
   }catch(e){
-    setSave("err",e&&e.code==="quota_exceeded"?"Speicher voll – bitte alte Objekte löschen":"Speichern fehlgeschlagen – Eingabe wiederholen");
-    dirty.add(id);
+    setSave("err",e&&e.code==="quota_exceeded"?"Speicher voll – bitte alte Objekte löschen":(SERVER?errMsg(e):"Speichern fehlgeschlagen – Eingabe wiederholen"));
+    dirty.add(id);serverRetry("obj:"+id,()=>{if(dirty.has(id))flush(id)});
   }
   writing[id]=false;
   if(again[id]){again[id]=false;flush(id)}
@@ -608,13 +650,16 @@ const C={};COLLS.forEach(n=>C[n]={map:new Map(),dirty:new Set(),timers:{},writin
 const clone=x=>JSON.parse(JSON.stringify(x));
 function cTouch(n,id){const c=C[n],r=c.map.get(id);if(r)r.updated=Date.now();c.dirty.add(id);clearTimeout(c.timers[id]);
   setSave("busy","Änderungen werden gespeichert …");c.timers[id]=setTimeout(()=>cFlush(n,id),500)}
+/* Servermodus: fehlgeschlagenes Speichern (kurz kein Netz, Reihenfolge beim Einrichten) einige Male wiederholen */
+const retryCnt=new Map();
+function serverRetry(key,fn){if(!(typeof SERVER!=="undefined"&&SERVER))return;const k=(retryCnt.get(key)||0)+1;retryCnt.set(key,k);if(k>6)return;setTimeout(fn,Math.min(30000,2000*k))}
 async function cFlush(n,id){
   const c=C[n];if(c.writing[id]){c.again[id]=true;return}
   c.writing[id]=true;c.dirty.delete(id);
   try{const r=c.map.get(id);
     if(mode==="db"){if(r)await c.ref.doc(id).set(clone(r));else await c.ref.doc(id).delete()}else saveLocal();
     if(!anyDirty())setSave("ok",savedLabel())}
-  catch(e){setSave("err",e&&e.code==="quota_exceeded"?"Speicher voll":"Speichern fehlgeschlagen – Eingabe wiederholen");c.dirty.add(id)}
+  catch(e){setSave("err",e&&e.code==="quota_exceeded"?"Speicher voll":(SERVER?errMsg(e):"Speichern fehlgeschlagen – Eingabe wiederholen"));c.dirty.add(id);serverRetry(n+":"+id,()=>{if(C[n].dirty.has(id))cFlush(n,id)})}
   c.writing[id]=false;if(c.again[id]){c.again[id]=false;cFlush(n,id)}
 }
 function cRemove(n,id){C[n].map.delete(id);cTouch(n,id)}
@@ -645,7 +690,7 @@ function histEdit(key,info,field,act){
     Object.assign(e,info,{until:now});h.at=now;cTouch("historie",h.id);return}
   histOpen[key]={id:histAdd(Object.assign({act:act||"geändert",fields:field?[field]:[]},info)),at:now};
 }
-const OBJ_FL={nr:"Objekt-Nr.",name:"Name",adresse:"Adresse",nutzung:"Nutzung",baujahr:"Baujahr",datum:"Begehungsdatum",bearbeiter:"Begangen von",status:"Status",notiz:"Notizen"};
+const OBJ_FL={nr:"Objekt-Nr.",name:"Name",adresse:"Adresse",leitung:"Leitung",stvLeitung:"Stellv. Leitung",telefon:"Telefon",email:"E-Mail",nutzung:"Nutzung",baujahr:"Baujahr",datum:"Begehungsdatum",bearbeiter:"Begangen von",status:"Status",notiz:"Notizen"};
 const cut=(s,n)=>{s=String(s||"").replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n-1)+"…":s};
 function rowInfo(oid,sec,row){const s=SECTIONS.find(x=>x.key===sec);if(!s||!row)return {};
   const g=GROUPS.find(x=>x.key===s.group),c0=s.cols[0];
@@ -654,31 +699,29 @@ function rowInfo(oid,sec,row){const s=SECTIONS.find(x=>x.key===sec);if(!s||!row)
 function objInfo(id,o){o=o||objs.get(id)||{};return {area:LAD_ONLY?"Betrieb":"Liegenschaften",label:(o.nr?o.nr+" ":"")+(o.name||"Ohne Namen"),lieg:LAD_ONLY?"":id,liegName:LAD_ONLY?"":liegName(id)}}
 function recInfo(m,id,r){const M=MODS[m];return {area:M.label,label:cut([r.nr||r.inv,M.title(r)].filter(Boolean).join(" · "),90)||M.single,lieg:r.lieg||"",liegName:liegName(r.lieg)}}
 
-/* Erhöhte Sicherheitsabfrage beim Löschen */
+/* Löschen: Grund eintragen, mit Knopf bestätigen. Eine Kopie bleibt in der Historie (Wiederherstellen durch Administrator). */
 let cdel=null;
-const CD_WORD=v=>{v=v.trim().toUpperCase();return v==="LÖSCHEN"||v==="LOESCHEN"};
 function confirmDelete(o){if(typeof can==="function"&&!can("delete"))return denied("Löschen dürfen nur Verwaltung und Administratoren.");cdel=o;const el=$("#cdel");el.hidden=false;
   el.innerHTML=`<div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="cdT" style="max-width:520px">
-    <div class="dlg-h"><div><h2 id="cdT">${esc(o.title)} löschen?</h2><p>Bitte bestätigen. Das schützt vor versehentlichem Löschen.</p></div><button class="x" type="button" data-cd="no" aria-label="Abbrechen">×</button></div>
+    <div class="dlg-h"><div><h2 id="cdT">${esc(o.title)} löschen?</h2></div><button class="x" type="button" data-cd="no" aria-label="Abbrechen">×</button></div>
     <div class="dlg-b">
       <div class="cd-what"><b>${esc(o.label)}</b>${(o.lines||[]).filter(Boolean).map(l=>`<small>${esc(l)}</small>`).join("")}</div>
       ${o.warn?`<div class="msg err">${esc(o.warn)}</div>`:""}
-      <div class="fld"><label for="cd-grund">Grund (wird in der Historie gespeichert)</label><input id="cd-grund" placeholder="z. B. doppelt angelegt"></div>
-      <div class="fld"><label for="cd-in">Zum Bestätigen LÖSCHEN eingeben</label><input id="cd-in" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="LÖSCHEN"></div>
-      <p class="note" style="margin:0">Eine Kopie bleibt in der Historie gespeichert und lässt sich dort wiederherstellen.</p>
+      <div class="fld"><label for="cd-grund">Grund (wird in der Historie gespeichert)</label><input id="cd-grund" placeholder="z. B. doppelt angelegt, Anlage abgebaut"></div>
+      <p class="note" style="margin:0">Eine Kopie bleibt in der Historie. Ein Administrator kann den Eintrag dort wiederherstellen.</p>
     </div>
-    <div class="dlg-f"><span></span><div class="actions"><button class="btn" type="button" data-cd="no">Abbrechen</button><button class="btn dangerbtn" type="button" data-cd="yes" id="cd-yes" disabled>Endgültig löschen</button></div></div></div>`;
+    <div class="dlg-f"><span></span><div class="actions"><button class="btn" type="button" data-cd="no">Abbrechen</button><button class="btn dangerbtn" type="button" data-cd="yes" id="cd-yes">Ja, löschen</button></div></div></div>`;
   setTimeout(()=>{const i=$("#cd-grund");if(i)i.focus()},30);
 }
 function closeCdel(){$("#cdel").hidden=true;$("#cdel").innerHTML="";cdel=null}
-function cdelGo(){if(!cdel||!CD_WORD($("#cd-in").value))return;const grund=$("#cd-grund").value.trim(),fn=cdel.onConfirm;closeCdel();fn(grund)}
-$("#cdel").addEventListener("input",e=>{if(e.target.id==="cd-in")$("#cd-yes").disabled=!CD_WORD(e.target.value)});
+function cdelGo(){if(!cdel)return;const grund=$("#cd-grund").value.trim(),fn=cdel.onConfirm;closeCdel();fn(grund)}
 $("#cdel").addEventListener("click",e=>{if(e.target.id==="cdel")return closeCdel();const b=e.target.closest("[data-cd]");if(!b)return;if(b.dataset.cd==="no")return closeCdel();cdelGo()});
-document.addEventListener("keydown",e=>{if(!cdel)return;if(e.key==="Escape"){e.stopImmediatePropagation();e.preventDefault();closeCdel()}else if(e.key==="Enter"&&e.target.id==="cd-in"){e.preventDefault();cdelGo()}},true);
+document.addEventListener("keydown",e=>{if(!cdel)return;if(e.key==="Escape"){e.stopImmediatePropagation();e.preventDefault();closeCdel()}else if(e.key==="Enter"&&e.target.id==="cd-grund"){e.preventDefault();cdelGo()}},true);
 
-/* Wiederherstellen aus der Historie */
+/* Wiederherstellen aus der Historie – nur Administratoren */
+const canRestoreDel=()=>!userMode()||(meU()&&meU().rolle==="admin");
 function histRestore(hid){
-  if(!can("restore"))return denied("Wiederherstellen dürfen nur Verwaltung und Administratoren.");
+  if(!canRestoreDel())return denied("Gelöschte Einträge wiederherstellen dürfen nur Administratoren.");
   const h=C.historie.map.get(hid);if(!h||!h.snap||h.restored)return;const s=h.snap;
   if(s.type==="rec"){if(!C[s.m])return;let id=s.id;if(C[s.m].map.has(id))id=newRecId(s.m);C[s.m].map.set(id,clone(s.data));cTouch(s.m,id)}
   else if(s.type==="row"){const o=objs.get(s.obj);if(!o){setSave("err","Die zugehörige Liegenschaft fehlt. Stelle zuerst die Liegenschaft wieder her.");return}
@@ -686,6 +729,12 @@ function histRestore(hid){
   else if(s.type==="obj"){let id=s.id;if(objs.has(id))id=newId();objs.set(id,norm(clone(s.data)));schedule(id)}
   else if(s.type==="doc"){const o=objs.get(s.obj),t=o&&(s.sec==="_obj"?o:(o.rows[s.sec]||[]).find(r=>r.id===s.rid));if(!t){setSave("err","Der zugehörige Eintrag fehlt. Stelle ihn zuerst wieder her.");return}
     t.docs=(t.docs||[]).filter(z=>z.id!==s.data.id).concat(clone(s.data));schedule(s.obj)}
+  else if(s.type==="wdoc"){const r=C.wartung.map.get(s.pid),hh=r&&(r.hist||[]).find(x=>UNION.hist(x)===s.hk);if(!hh){setSave("err","Die zugehörige Durchführung fehlt.");return}
+    hh.docs=(hh.docs||[]).filter(z=>z.id!==s.data.id).concat(clone(s.data));cTouch("wartung",s.pid)}
+  else if(s.type==="tdoc"){const r=C[s.m]&&C[s.m].map.get(s.id);if(!r){setSave("err","Der zugehörige Eintrag fehlt. Stelle ihn zuerst wieder her.");return}
+    r.docs=(r.docs||[]).filter(z=>z.id!==s.data.id).concat(clone(s.data));cTouch(s.m,s.id)}
+  else if(s.type==="whist"){const r=C.wartung.map.get(s.pid);if(!r){setSave("err","Die zugehörige Wartung fehlt. Stelle sie zuerst wieder her.");return}
+    r.hist=(r.hist||[]).concat(clone(s.data));if(s.data.datum&&(!r.letzte||s.data.datum>r.letzte))r.letzte=s.data.datum;cTouch("wartung",s.pid)}
   else return;
   h.restored=Date.now();cTouch("historie",hid);
   histAdd({act:"wiederhergestellt",area:h.area,label:h.label,lieg:h.lieg,liegName:h.liegName,note:"aus der Historie"});
@@ -721,17 +770,17 @@ function histHTML(){
       ${rows.map(h=>`<tr><td class="mono" style="white-space:nowrap">${histTime(h)}</td><td><span class="stp ${HACT[h.act]||"st-wartet"}">${esc(h.act)}</span></td><td>${esc(h.area||"")}</td>
         <td><b>${esc(h.label||"")}</b>${h.liegName?`<small>${esc(h.liegName)}</small>`:""}${(h.fields||[]).length?`<small>Geändert: ${esc(h.fields.join(", "))}</small>`:""}${h.grund?`<small>Grund: ${esc(h.grund)}</small>`:""}${h.note?`<small>${esc(h.note)}</small>`:""}</td>
         <td>${esc(h.who||"–")}</td>
-        <td>${(h.docs||[]).map(d=>`<button class="btn sm" type="button" data-hist="doc" data-id="${esc(d.id)}" data-name="${esc(d.name||"")}">PDF öffnen</button>`).join("")}${h.act==="gelöscht"&&h.snap?(h.restored?`<small>wiederhergestellt ${new Date(h.restored).toLocaleDateString("de-DE")}</small>`:`<button class="btn sm" type="button" data-hist="restore" data-id="${h._id}">Wiederherstellen</button>`):""}</td></tr>`).join("")}
+        <td>${(h.docs||[]).map(d=>`<button class="btn sm" type="button" data-hist="doc" data-id="${esc(d.id)}" data-name="${esc(d.name||"")}">PDF öffnen</button>`).join("")}${h.act==="gelöscht"&&h.snap?(h.restored?`<small>wiederhergestellt ${new Date(h.restored).toLocaleDateString("de-DE")}</small>`:canRestoreDel()?`<button class="btn sm" type="button" data-hist="restore" data-id="${h._id}">Wiederherstellen</button>`:`<small>wiederherstellbar durch Administrator</small>`):""}</td></tr>`).join("")}
       </tbody></table></div>${all.length>rows.length?`<div><button class="btn ghost" type="button" data-hist="more">Ältere anzeigen (${all.length-rows.length} weitere)</button></div>`:""}`
       :`<div class="empty">${C.historie.map.size?"Keine Vorgänge für diese Auswahl.":"Noch keine Vorgänge aufgezeichnet. Ab jetzt wird jede Änderung hier festgehalten."}</div>`}
   </div>`;
 }
-function histPageHTML(){return `<section class="modcard"><div class="mhead"><div><h1>Historie</h1><p class="note">Alle Vorgänge werden automatisch aufgezeichnet. Mehrere Änderungen am selben Eintrag innerhalb von ${HIST_EDIT_MIN} Minuten erscheinen als ein Vorgang.</p></div>
+function histPageHTML(){return `${bkCardHTML()}<section class="modcard"><div class="mhead"><div><h1>Historie</h1><p class="note">Alle Vorgänge werden automatisch aufgezeichnet. Mehrere Änderungen am selben Eintrag innerhalb von ${HIST_EDIT_MIN} Minuten erscheinen als ein Vorgang.</p></div>
   <div class="actions"><button class="btn" type="button" data-hist="pdf">PDF</button><button class="btn" type="button" data-hist="csv">CSV-Export</button></div></div>${histHTML()}</section>`}
 function openHistDlg(){histDlg=true;$("#imp").hidden=false;renderHist()}
 function renderHist(){
-  if(histDlg){$("#imp").innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="hsT" style="max-width:1000px"><div class="dlg-h"><div><h2 id="hsT">Historie</h2><p>Alle Vorgänge werden automatisch aufgezeichnet. Gelöschte Einträge lassen sich hier wiederherstellen.</p></div>
-    <button class="x" type="button" data-hist="close" aria-label="Schließen">×</button></div><div class="dlg-b">${histHTML()}</div>
+  if(histDlg){$("#imp").innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="hsT" style="max-width:1000px"><div class="dlg-h"><div><h2 id="hsT">Historie</h2><p>Alle Vorgänge werden automatisch aufgezeichnet. Gelöschte Einträge kann ein Administrator hier wiederherstellen.</p></div>
+    <button class="x" type="button" data-hist="close" aria-label="Schließen">×</button></div><div class="dlg-b">${bkCardHTML()}${histHTML()}</div>
     <div class="dlg-f"><span></span><div class="actions"><button class="btn" type="button" data-hist="pdf">PDF</button><button class="btn" type="button" data-hist="csv">CSV-Export</button><button class="btn pri" type="button" data-hist="close">Schließen</button></div></div></div>`;return}
   if(typeof view!=="undefined"&&view==="historie"&&typeof renderMod==="function")renderMod();
 }
@@ -884,11 +933,12 @@ async function shrink(file){
 }
 const IMG={
   async put(blob,id){
-    if(mode==="db"){const r=await assets.upload(blob);urlCache.set(r.id,r.url);return r.id}
+    if(mode==="db"){const r=await assets.upload(blob);if(r.url)urlCache.set(r.id,r.url);return r.id}
     id=id||("f"+rid());await idbSet("img",id,blob);await writeFotoToDir(id,blob);return id;
   },
   async add(file){return IMG.put(await shrink(file))},
   async url(id){
+    if(mode==="db"&&SERVER)return await serverUrl(id);
     if(urlCache.has(id))return urlCache.get(id);
     if(mode==="db"){const u="/_blob/"+id;urlCache.set(id,u);return u}
     let b=await idbGet("img",id);
@@ -946,12 +996,27 @@ function bkAge(){return bkAt?Math.floor((Date.now()-bkAt)/864e5):null}
 const BK_WHERE=PWA?"zum Beispiel in iCloud Drive":"zum Beispiel auf einem USB-Stick oder Netzlaufwerk";
 function bkDue(){return OFFLINE&&mode==="local"&&objs.size>0&&!dirReady()&&(bkAge()==null||bkAge()>=BK_WARN_DAYS)}
 function bkText(){const a=bkAge();return a==null?"Noch keine Sicherung gespeichert":a===0?"Letzte Sicherung: heute":a===1?"Letzte Sicherung: gestern":`Letzte Sicherung: vor ${a} Tagen`}
-function renderBkInfo(){const el=$("#bkInfo");if(!el)return;if(mode!=="local"){el.hidden=true;return}
+/* Datensicherung steht in der Historie (Karte „Datensicherung“); die Seitenleiste zeigt sie nur im Leitern-Modus */
+function bkStatusHTML(){
+  if(SERVER&&mode==="db"){const a=sbLast?Math.floor((Date.now()-sbLast)/864e5):null,due=sbLast===0||(sbLast&&Date.now()-sbLast>(SB_DAYS+1)*864e5);
+    return `<span class="${due?"due":""}">${sbLast==null?"Server-Sicherung wird geprüft …":!sbLast?"Noch keine Server-Sicherung":"Letzte Server-Sicherung: "+(a===0?"heute":a===1?"gestern":`vor ${a} Tagen`)}</span>`}
+  return mode==="local"?`<span class="${bkDue()?"due":""}">${bkText()}</span>`:""}
+function bkCardHTML(){if(LAD_ONLY)return "";const srv=SERVER&&mode==="db",bs=[];
+  if(srv&&can("restore"))bs.push(`<button class="btn pri" type="button" data-sbk="open">Server-Sicherungen</button>`);
+  if(canSave()&&(!userMode()||can("restore")||!srv))bs.push(`<button class="btn" type="button" data-bk="now">Sicherung speichern</button>`);
+  if(can("backupImport"))bs.push(`<button class="btn" type="button" data-bkimp="1">Sicherung einlesen</button>`);
+  if(mode==="local")bs.push(`<button class="btn" type="button" data-rp="open">Wiederherstellungspunkte</button>`);
+  if(!bs.length)return "";
+  return `<section class="modcard bkcard"><div class="mhead"><div><h2>Datensicherung</h2><p class="note bkstat">${bkStatusHTML()}</p></div><div class="actions">${bs.join("")}</div></div>
+    <p class="note" style="margin:0">${srv?"FMS sichert alle Einträge einmal pro Woche automatisch auf dem Server. <b>Sicherung speichern</b> legt zusätzlich eine Kopie als Datei ab (z. B. iCloud Drive oder Netzlaufwerk). <b>Sicherung einlesen</b> übernimmt eine solche Datei.":
+      `<b>Sicherung speichern</b> legt alle Daten mit Fotos als Datei ab, ${BK_WHERE}. <b>Sicherung einlesen</b> übernimmt eine Sicherung oder die Daten eines anderen Geräts. Wiederherstellungspunkte entstehen täglich automatisch auf diesem ${PWA?"Gerät":"PC"}.`}</p></section>`}
+function renderBkInfo(){document.querySelectorAll(".bkstat").forEach(n=>n.innerHTML=bkStatusHTML());const el=$("#bkInfo");if(!el)return;
+  if(mode!=="local"){el.hidden=true;return}
   el.hidden=false;el.className="bkinfo"+(bkDue()?" due":"");
   el.innerHTML=`<span>${bkText()}</span><button class="btn sm ghost" type="button" data-rp="open">Wiederherstellungspunkte</button>`}
 function bkBannerHTML(){if(!bkDue())return "";const a=bkAge();
   return `<div class="bkbanner" role="status"><span><b>${a==null?"Noch keine Datensicherung.":`Letzte Datensicherung vor ${a} Tagen.`}</b> Die Daten liegen nur auf diesem ${PWA?"Gerät":"PC"}. Speichere eine Sicherung, ${BK_WHERE}.</span><button class="btn pri sm" type="button" data-bk="now">Jetzt sichern</button></div>`}
-document.addEventListener("click",e=>{if(e.target.closest("[data-bk]"))$("#bkExp").click();else if(e.target.closest('[data-rp="open"]'))openRp()});
+document.addEventListener("click",e=>{if(e.target.closest("[data-bk]"))$("#bkExp").click();else if(e.target.closest("[data-bkimp]"))$("#bkImp").click();else if(e.target.closest('[data-rp="open"]'))openRp();else if(e.target.closest('[data-sbk="open"]'))sbOpen()});
 
 /* ---------- Wiederherstellungspunkte (automatische Kopien auf dem Gerät, ohne Fotos) ---------- */
 const RP_PREFIX="rp:", RP_KEEP=10;
@@ -987,6 +1052,50 @@ async function rpClick(e){const b=e.target.closest("[data-rp]");if(!b||!rpDlg||r
     rpDlg.busy=true;renderRp();await rpMake("vor dem Zurücksetzen");replaceAll(d);saveLocal();
     histAdd({act:"zurückgesetzt",area:"System",label:"Alle Daten auf "+label,note:""});
     rpDlg=null;closeImport();setSave("ok","Zurückgesetzt auf "+label)}}
+
+/* ---------- Server-Sicherungen (nur Server-Version) ----------
+   Einmal pro Woche legt FMS beim ersten Öffnen durch Verwaltung/Admin eine Sicherung aller Einträge
+   im Server-Speicher ab (Ordner „sicherungen“). Fotos/PDFs liegen dort ohnehin. Die letzten SB_KEEP bleiben. */
+const SB_DIR="sicherungen",SB_KEEP=12,SB_DAYS=7,SB_WHY={auto:"automatisch (wöchentlich)",manuell:"von Hand erstellt",vorher:"vor dem Zurückspielen"};
+let sbLast=null,sbBusy=false,sbDlg=null;
+function sbName(why){const d=new Date(),p=n=>String(n).padStart(2,"0");return `${APP_FILE}-Sicherung_${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}_${why}.json`}
+function sbParse(n){const m=/_(\d{4})-(\d\d)-(\d\d)_(\d\d)(\d\d)(\d\d)_(\w+)\.json$/.exec(n);return m?{at:new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5],+m[6]).getTime(),why:SB_WHY[m[7]]||m[7]}:null}
+async function sbList(){const {data,error}=await sb.storage.from("fms").list(SB_DIR,{limit:500,sortBy:{column:"name",order:"desc"}});if(error)throw error;
+  const items=(data||[]).map(f=>({name:f.name,size:(f.metadata&&f.metadata.size)||0,...sbParse(f.name)})).filter(f=>f.at).sort((a,b)=>b.at-a.at);
+  sbLast=items[0]?items[0].at:0;return items}
+async function sbMake(why){const d=snapshotData();d.srvBy=meName();d.srvReason=SB_WHY[why];
+  const {error}=await sb.storage.from("fms").upload(SB_DIR+"/"+sbName(why),new Blob([JSON.stringify(d)],{type:"application/json"}),{contentType:"application/json",upsert:false});if(error)throw error;
+  const items=await sbList(),old=items.slice(SB_KEEP);if(old.length)await sb.storage.from("fms").remove(old.map(f=>SB_DIR+"/"+f.name));renderBkInfo();return items}
+async function sbAuto(){if(!SERVER||mode!=="db"||sbBusy||!meU()||!can("restore")||!objs.size)return;sbBusy=true;
+  try{await sbList();if(!sbLast||Date.now()-sbLast>=SB_DAYS*864e5){await sbMake("auto");setSave("ok","Wöchentliche Server-Sicherung erstellt")}}catch(e){}
+  sbBusy=false;renderBkInfo()}
+function sbInfoHTML(){const a=sbLast?Math.floor((Date.now()-sbLast)/864e5):null;
+  return `<span>${sbLast==null?"Server-Sicherung wird geprüft …":!sbLast?"Noch keine Server-Sicherung":"Server-Sicherung: "+(a===0?"heute":a===1?"gestern":`vor ${a} Tagen`)}</span><button class="btn sm ghost" type="button" data-sbk="open">Server-Sicherungen</button>`}
+async function sbOpen(){if(!can("restore"))return denied("Server-Sicherungen verwalten dürfen nur Verwaltung und Administratoren.");
+  sbDlg={items:null,busy:false,msg:""};$("#imp").hidden=false;sbRender();
+  try{const it=await sbList();if(sbDlg){sbDlg.items=it;sbRender()}}catch(e){if(sbDlg){sbDlg.items=[];sbDlg.msg="err:Liste nicht abrufbar – "+errMsg(e);sbRender()}}}
+function sbRender(){const r=sbDlg;if(!r)return;const sz=n=>n>=1048576?(n/1048576).toFixed(1).replace(".",",")+" MB":Math.max(1,Math.round(n/1024))+" KB",dis=r.busy?" disabled":"";
+  $("#imp").innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="sbT" style="max-width:680px">
+    <div class="dlg-h"><div><h2 id="sbT">Server-Sicherungen</h2><p>FMS legt einmal pro Woche automatisch eine Sicherung aller Einträge im Server-Speicher ab. Fotos, Unterschriften und PDFs liegen dort ohnehin. Die letzten ${SB_KEEP} Sicherungen bleiben erhalten.</p></div>
+      <button class="x" type="button" data-sbk="close" aria-label="Schließen">×</button></div>
+    <div class="dlg-b">${r.msg?`<div class="msg ${r.msg.split(":")[0]}">${esc(r.msg.split(/:(.*)/s)[1])}</div>`:""}
+      ${r.items==null?`<p class="note">Wird geladen …</p>`:r.items.length?`<div class="rplist">${r.items.map(it=>`<div class="rprow"><div><b>${new Date(it.at).toLocaleString("de-DE",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})}</b><small>${esc(it.why)} · ${sz(it.size)}</small></div>
+        <div class="actions"><button class="btn sm" type="button" data-sbk="dl" data-n="${esc(it.name)}"${dis}>Herunterladen</button><button class="btn sm" type="button" data-sbk="merge" data-n="${esc(it.name)}"${dis}>Zurückspielen …</button></div></div>`).join("")}</div>`
+      :`<div class="empty">Noch keine Server-Sicherung vorhanden.</div>`}
+      <p class="note" style="margin:0"><b>Zurückspielen</b> holt Fehlendes und Gelöschtes zurück und behält neuere Änderungen – vorher zeigt FMS, was sich ändert, und sichert den jetzigen Stand. <b>Herunterladen</b> speichert die Datei z. B. in iCloud Drive oder auf einem Netzlaufwerk; jede FMS-Version kann sie mit „Sicherung einlesen“ öffnen.</p>
+      <p class="note" style="margin:0">Diese Sicherungen liegen auf demselben Server wie die Daten. Sie schützen vor Bedienfehlern, nicht vor einem Ausfall des Servers – dafür sorgt die Sicherung des Servers selbst (IT) oder ab und zu eine heruntergeladene Kopie.</p></div>
+    <div class="dlg-f"><span></span><div class="actions"><button class="btn" type="button" data-sbk="now"${dis}>Jetzt sichern</button><button class="btn pri" type="button" data-sbk="close">Schließen</button></div></div></div>`}
+async function sbClick(e){const b=e.target.closest("[data-sbk]");if(!b||!sbDlg)return;const a=b.dataset.sbk;
+  if(a==="close"){if(!sbDlg.busy){sbDlg=null;closeImport()}return}
+  if(sbDlg.busy||a==="open")return;sbDlg.busy=true;sbDlg.msg="busy:Bitte warten …";sbRender();
+  try{if(a==="now"){sbDlg.items=await sbMake("manuell");sbDlg.msg="ok:Sicherung auf dem Server erstellt."}
+    else{const n=b.dataset.n,{data,error}=await sb.storage.from("fms").download(SB_DIR+"/"+n);if(error)throw error;
+      if(a==="dl"){try{await saveFile(n,data,"application/json");sbDlg.msg="ok:Gespeichert: "+n}catch(x){if(!(x&&x.code==="declined"))throw x;sbDlg.msg=""}}
+      else if(a==="merge"){let d=null;try{d=JSON.parse(await data.text())}catch(x){}
+        if(!d||d.app!==APP_ID||!d.objekte)throw new Error("Die Datei ist keine FMS-Sicherung");
+        await sbMake("vorher");sbDlg=null;return openRestore(d,"Server-Sicherung vom "+new Date(sbParse(n).at).toLocaleString("de-DE",{dateStyle:"medium",timeStyle:"short"}))}}}
+  catch(x){if(sbDlg)sbDlg.msg="err:"+errMsg(x)}
+  if(sbDlg){sbDlg.busy=false;sbRender()}}
 
 /* ---------- Abgleich iPad ⇄ PC über eine gemeinsame Datei in iCloud Drive ----------
    PC (Edge/Chrome mit Datenordner in iCloud Drive): liest und schreibt „FMS-Abgleich.json“ automatisch.
@@ -1069,7 +1178,7 @@ document.addEventListener("click",e=>{if(e.target.closest('[data-sy="open"]'))op
 $("#bkImp").addEventListener("click",()=>{if(!can("backupImport"))return denied("Sicherungen einlesen dürfen nur Verwaltung und Administratoren.");$("#bkFile").click()});
 $("#bkFile").addEventListener("change",async e=>{
   const f=e.target.files[0];e.target.value="";if(!f)return;
-  try{const d=JSON.parse(await f.text());if(!d||d.app!==APP_ID||!d.objekte)throw 0;openRestore(d,f.name)}
+  try{const d=JSON.parse(await f.text());if(d&&d.app===APP_ID&&d.patch==="objekte"&&d.items){openPatch(d,f.name);return}if(!d||d.app!==APP_ID||!d.objekte)throw 0;openRestore(d,f.name)}
   catch(err){setSave("err",`Diese Datei ist keine ${APP_LABEL}-Sicherung`)}
 });
 
@@ -1078,7 +1187,7 @@ function sortKey(o){return (o.nr?String(o.nr).padStart(8,"0")+" ":"~ ")+(o.name|
 function sorted(){return [...objs.entries()].sort((a,b)=>sortKey(a[1]).localeCompare(sortKey(b[1]),"de",{numeric:true}))}
 function renderList(){
   const q=query.trim().toLowerCase();
-  const items=sorted().filter(([,o])=>!q||(o.nr+" "+o.name+" "+o.adresse+" "+o.nutzung).toLowerCase().includes(q));
+  const items=sorted().filter(([,o])=>!q||(o.nr+" "+o.name+" "+o.adresse+" "+(o.leitung||"")+" "+(o.stvLeitung||"")).toLowerCase().includes(q));
   $("#cnt").textContent=objs.size+(objs.size===1?" Objekt":" Objekte");
   $("#list").innerHTML=items.length?items.map(([id,o])=>{const st=STATUS[o.status]||STATUS.offen;const s=stats(o);
     return `<button type="button" class="item${id===active?" on":""}" data-id="${id}">
@@ -1097,16 +1206,26 @@ function kpiHTML(o){const s=stats(o);
      <div class="kpi ${c("soon")?"warn":""}"><dt>Bald fällig</dt><dd>${c("soon")}</dd></div>
      <div class="kpi ${c("over")+c("missing")?"crit":""}"><dt>Überfällig / ohne Erstprüfung</dt><dd>${c("over")+c("missing")}</dd></div>
      <div class="kpi ${c("locked")?"crit":""}"><dt>Gesperrt</dt><dd>${c("locked")}</dd></div></dl>`}
-  return `<dl class="kpis" id="kpis">
-   <div class="kpi"><dt>Unterverteilungen</dt><dd>${s.uv}</dd></div>
-   <div class="kpi"><dt>Sicherungen</dt><dd>${s.sich}</dd></div>
-   <div class="kpi"><dt>FI / RCD</dt><dd>${s.fi}</dd></div>
-   <div class="kpi"><dt>Leuchten</dt><dd>${s.leuchten}</dd></div>
-   <div class="kpi"><dt>Sonderanlagen</dt><dd>${s.sonder}</dd></div>
-   <div class="kpi ${s.ladDue?"crit":""}"><dt>Leitern & Tritte</dt><dd>${s.lad}${s.ladDue?`<span style="font-size:12px"> · ${s.ladDue} offen</span>`:""}</dd></div>
-   <div class="kpi"><dt>Brandschutztüren</dt><dd>${s.tueren}</dd></div>
-   <div class="kpi ${s.dringend?"crit":s.maengel?"warn":""}"><dt>Mängel (Zust. 3–4)</dt><dd>${s.maengel}</dd></div></dl>`}
-function groupCount(o,g){return secsOf(g).reduce((a,s)=>a+o.rows[s.key].length,0)}
+  /* Kennzahlen nur im jeweiligen Reiter (Stammdaten zeigt die Übersichtskacheln) */
+  if(tab==="stamm"||tab==="anl"||!GROUPS.some(g=>g.key===tab))return "";
+  const z=[0,0,0,0,0];secsOf(tab).filter(hasZ).forEach(sc=>(o.rows[sc.key]||[]).forEach(x=>z[+x.zustand||0]++));
+  const mg=`<div class="kpi ${z[4]?"crit":z[3]?"warn":""}"><dt>Mängel (Zust. 3–4)</dt><dd>${z[3]+z[4]}</dd></div>`,k=(l,v,c)=>`<div class="kpi ${c||""}"><dt>${l}</dt><dd>${v}</dd></div>`;
+  let items;
+  if(tab==="elektro")items=k("Unterverteilungen",s.uv)+k("Sicherungen",s.sich)+k("FI / RCD",s.fi)+k("Leuchten",s.leuchten)+k("Sonderanlagen",s.sonder)+mg;
+  else if(tab==="leiter"){const st=[...o.rows.leiter,...o.rows.tritt].map(x=>ladStatus(x).state),c=q=>st.filter(x=>x===q).length;
+    items=k("Leitern",o.rows.leiter.filter(x=>ladStatus(x).state!=="out").length)+k("Tritte",o.rows.tritt.filter(x=>ladStatus(x).state!=="out").length)+k("Gültig geprüft",c("ok"))+k("Bald fällig",c("soon"),c("soon")?"warn":"")+k("Überfällig / ohne Erstprüfung",c("over")+c("missing"),c("over")+c("missing")?"crit":"")+k("Gesperrt",c("locked"),c("locked")?"crit":"")}
+  else items=secsOf(tab).map(sc=>{const rs=o.rows[sc.key]||[];return k(sc.label,sc.cnt?rs.reduce((a,x)=>a+(num(x[sc.cnt])||1),0):rs.length)}).join("")+(secsOf(tab).some(hasZ)?mg:"");
+  if(tab==="elektro")items=items.replace(mg,"")+k("Ortsfeste Anlage",(o.rows.efix||[]).length)+k("Blitzschutz",(o.rows.blitz||[]).length)+mg;
+  return `<dl class="kpis" id="kpis">${items}</dl>`}
+function groupCount(o,g){if(g==="anl")return liegAnl(active).length;return secsOf(g).reduce((a,s)=>a+(o.rows[s.key]||[]).length,0)}
+/* Anlagen & Einzelgeräte der Liegenschaft (Sammlung „anlagen“, gefiltert nach Liegenschaft) */
+const liegAnl=lid=>recs("anlagen").filter(([,a])=>a.lieg===lid).sort((a,b)=>String(a[1].inv||a[1].bez||"").localeCompare(String(b[1].inv||b[1].bez||""),"de",{numeric:true}));
+function anlTabHTML(o){const L=liegAnl(active);
+  const head=`<div class="sec-head"><div><h2>Anlagen & Einzelgeräte</h2><p>Besondere oder teure Einzelgeräte mit Inventar-Nr., Fotos, QR-Etikett und eigener Auftragsgeschichte (z. B. Gastro-Spülmaschine, Hebebühne, Aufzug). Die normale Bestandsaufnahme gehört in die anderen Reiter.</p></div>
+    <div class="actions" style="align-items:flex-end">${L.length?`<button class="btn" type="button" data-act="anlqr">QR-Etiketten</button>`:""}<button class="btn pri" type="button" data-act="anlnew">+ Anlage</button></div></div>`;
+  if(!L.length)return head+`<div class="empty">Noch keine Einzelgeräte erfasst. Mit „+ Anlage“ legst du eins an.</div>`;
+  return head+`<div class="tw"><table class="mt"><thead><tr><th>Inv.-Nr.</th><th>Bezeichnung</th><th>Kategorie</th><th>Standort</th><th>Hersteller / Typ</th><th>Status</th><th>Aufträge</th></tr></thead><tbody>${L.map(([id,a])=>{const tk=tickets().filter(([,t])=>t.anlage===id),op=tk.filter(([,t])=>OPEN_ST.includes(t.status)).length;
+    return `<tr class="click" data-act="anlopen" data-id="${esc(id)}" tabindex="0"><td class="mono">${esc(a.inv||"–")}</td><td><b>${esc(a.bez||"Ohne Bezeichnung")}</b></td><td>${esc(a.kat||"–")}</td><td>${esc(a.ort||"–")}</td><td>${esc([a.herst,a.typ].filter(Boolean).join(" ")||"–")}</td><td>${esc(a.status||"–")}</td><td class="mono">${tk.length?`${tk.length}${op?` (${op} offen)`:""}`:"–"}</td></tr>`}).join("")}</tbody></table></div>`}
 function tabsHTML(o){
   return `<div class="tabs" role="tablist">`+GROUPS.map(g=>`<button type="button" class="tab${tab===g.key?" on":""}" data-tab="${g.key}">${g.label}${g.key!=="stamm"?`<span class="n">${groupCount(o,g.key)}</span>`:""}</button>`).join("")+`</div>`}
 function sublineHTML(o){
@@ -1127,10 +1246,11 @@ function renderSheet(){
   const o=objs.get(active);
   let body;
   if(tab==="stamm") body=stammHTML(o);
+  else if(tab==="anl") body=anlTabHTML(o);
   else{
     const secs=secsOf(tab);
     const cur=secs.find(s=>s.key===sub[tab])||secs[0];
-    body=(secs.length>1?`<div class="subtabs" role="tablist" aria-label="Elektro">${secs.map(s=>`<button type="button" class="stab${s===cur?" on":""}" data-sub="${s.key}">${s.short||s.label}<span class="n">${o.rows[s.key].length}</span></button>`).join("")}</div>`:"")
+    body=(secs.length>1?`<div class="subtabs" role="tablist" aria-label="${esc(GROUPS.find(g=>g.key===tab)?.label||"")}">${secs.map(s=>`<button type="button" class="stab${s===cur?" on":""}" data-sub="${s.key}">${s.short||s.label}<span class="n">${o.rows[s.key].length}</span></button>`).join("")}</div>`:"")
       +secHTML(o,cur,secs.length>1?GROUPS.find(g=>g.key===tab).label:"");
   }
   applyDetail();
@@ -1148,10 +1268,10 @@ function renderSheet(){
          ${LAD_ONLY?"":`<button class="btn ghost danger" type="button" data-act="del">Löschen</button>`}
        </div>
      </div>
-     ${kpiHTML(o)}
+     ${LAD_ONLY?kpiHTML(o):""}
      ${tabsHTML(o)}
    </div>
-   <div class="body" id="body">${body}</div>`;
+   <div class="body" id="body">${LAD_ONLY?"":kpiHTML(o)}${body}</div>`;
   hydrateImgs(el);
 }
 
@@ -1176,16 +1296,17 @@ function stammHTML(o){
      ${f("nr","Objekt-Nr.","text","z. B. 014")}
      <div class="fld span2"><label for="f-adresse">Adresse</label><input id="f-adresse" data-f="adresse" value="${esc(o.adresse)}" placeholder="Straße Nr., PLZ Ort"></div>
      <div class="fld"><span class="lbl">Karte</span><div class="maprow" id="mapRow2">${mapBtns(o,true)||'<span class="note">Adresse eintragen</span>'}</div></div>
-     ${f("nutzung","Nutzung","text","Verwaltung, Schule, Lager …")}
-     ${f("baujahr","Baujahr","text","1978")}
-     ${LAD_ONLY?"":f("datum","Datum der Begehung","date")}
-     ${f("bearbeiter","Begangen von","text","Name")}
-     <div class="fld"><label for="f-status">Status</label><select id="f-status" data-f="status">
+     <div class="fld"><label for="f-leitung">Leitung</label><input id="f-leitung" data-f="leitung" value="${esc(o.leitung||"")}" placeholder="Name der Leitung"></div>
+     ${f("stvLeitung","Stellv. Leitung","text","Name der Stellvertretung")}
+     <div class="fld"><label for="f-telefon">Telefon${o.telefon?` <a class="flink" href="tel:${esc(String(o.telefon).replace(/[^\d+]/g,""))}">anrufen</a>`:""}</label><input id="f-telefon" data-f="telefon" type="tel" value="${esc(o.telefon||"")}" placeholder="z. B. 02921 12345"></div>
+     <div class="fld"><label for="f-email">E-Mail${o.email?` <a class="flink" href="mailto:${esc(o.email)}">schreiben</a>`:""}</label><input id="f-email" data-f="email" type="email" value="${esc(o.email||"")}" placeholder="name@kindergartenverbund.de"></div>
+     ${LAD_ONLY?"":f("datum","Datum der Begehung","date")}     <div class="fld"><label for="f-status">Status</label><select id="f-status" data-f="status">
        ${Object.entries(STATUS).map(([k,v])=>`<option value="${k}"${o.status===k?" selected":""}>${v[0]}</option>`).join("")}</select></div>
      ${fotosOn()?`<div class="fld wide"><span class="lbl">Fotos der Liegenschaft</span><div class="fotostrip">${(o.fotos||[]).slice(0,6).map(f=>`<img data-img="${esc(f.id)}" alt="">`).join("")}
        <button class="btn sm" type="button" data-act="photos" data-sec="_obj" data-rid="_obj">${CAM}${(o.fotos||[]).length?`Alle ${(o.fotos||[]).length} Fotos`:"Fotos hinzufügen"}</button></div></div>
      <div class="fld wide"><span class="lbl">Unterlagen der Liegenschaft</span><div class="fotostrip">${(o.docs||[]).slice(0,5).map(d=>`<span class="docchip">${DOCI}${esc(d.name)}</span>`).join("")}
-       <button class="btn sm" type="button" data-act="docs" data-sec="_obj" data-rid="_obj">${DOCI}${(o.docs||[]).length?`Alle ${(o.docs||[]).length} Unterlagen`:"Unterlagen hinzufügen"}</button></div></div>`:""}
+       <button class="btn sm" type="button" data-act="docs" data-sec="_obj" data-rid="_obj">${DOCI}${(o.docs||[]).length?`Alle ${(o.docs||[]).length} Unterlagen`:"Unterlagen hinzufügen"}</button>
+       ${LAD_ONLY?"":(()=>{const ps=recs("wartung").filter(([,p])=>p.lieg===active),nn=ps.reduce((a,[,p])=>a+nwCount(p),0);return `<button class="btn sm" type="button" data-act="nachweise">${DOCI}Prüfnachweise${ps.length?` (${ps.length} Wartung${ps.length===1?"":"en"}${nn?`, ${nn} Nachweis${nn===1?"":"e"}`:""})`:""}</button>`})()}</div></div>`:""}
      <div class="fld wide"><label for="f-notiz">Notizen</label><textarea id="f-notiz" data-f="notiz" placeholder="Zugang, Ansprechpartner vor Ort, Schlüssel …">${esc(o.notiz)}</textarea></div>
    </div>
    <div class="sec-head" style="margin-top:6px"><div><h2>Stand je Bereich</h2><p>Verteilung der Zustandsnoten und Prüftermine. Antippen öffnet die Tabelle.</p></div>
@@ -1205,13 +1326,17 @@ function cellHTML(c,row,ri,sk){
 }
 function liegValues(o){return [...new Set([...(o.rows.leiter||[]),...(o.rows.tritt||[])].map(r=>(r.lieg||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"de"))}
 let ladFilter="";
+/* Tabelle ↔ Wartung: passende Wartung/Prüfung dieser Liegenschaft (nach Vorlagen-Name) */
+function secPlan(s){const n=normQ(s.tpl||"");return n?recs("wartung").find(([,w])=>w.lieg===active&&normQ(w.bez||"")===n):null}
+function secPlanGo(key){const s=SECTIONS.find(x=>x.key===key);if(!s||!s.tpl)return;const p=secPlan(s);if(p)return openRec("wartung",p[0]);
+  const t=TPL.find(x=>x[0]===s.tpl)||[s.tpl,"","12",""];newRec("wartung",{bez:t[0],kat:t[1],intervall:t[2],grundlage:t[3],lieg:active})}
 function secHTML(o,s,eyebrow){
   const rows=o.rows[s.key];
   const numCols=s.cols.filter(c=>c.t==="num");
   const lv=LAD_ONLY?liegValues(o):[];if(ladFilter&&!lv.includes(ladFilter))ladFilter="";
   const filt=LAD_ONLY&&lv.length?`<label class="fld" style="min-width:220px"><span class="lbl">Liegenschaft / Gebäude</span><select id="ladFilter"><option value="">Alle (${rows.length})</option>${lv.map(v=>`<option value="${esc(v)}"${v===ladFilter?" selected":""}>${esc(v)} (${rows.filter(r=>(r.lieg||"").trim()===v).length})</option>`).join("")}</select></label>`:"";
   const head=`<div class="sec-head"><div>${eyebrow?`<div class="eyebrow">${eyebrow}</div>`:""}<h2>${s.label}</h2><p>${s.hint}</p></div>
-     <div class="actions" style="align-items:flex-end">${filt}${LAD_ONLY?`<button class="btn" type="button" data-act="hist">Historie</button>`:""}${isLad(s)&&canSave()?`<button class="btn" type="button" data-act="ladlist">Bestandsliste PDF</button>`:""}${isLad(s)&&rows.length?`<button class="btn" type="button" data-act="qrlad" data-sec="${s.key}">QR-Etiketten</button>`:""}<button class="btn pri" type="button" data-act="addrow" data-sec="${s.key}">+ Zeile</button></div></div>${LAD_ONLY?`<datalist id="liegList">${lv.map(v=>`<option value="${esc(v)}">`).join("")}</datalist>`:""}`;
+     <div class="actions" style="align-items:flex-end">${filt}${LAD_ONLY?`<button class="btn" type="button" data-act="hist">Historie</button>`:""}${isLad(s)&&canSave()?`<button class="btn" type="button" data-act="ladlist">Bestandsliste PDF</button>`:""}${isLad(s)&&rows.length?`<button class="btn" type="button" data-act="qrlad" data-sec="${s.key}">QR-Etiketten</button>`:""}${!LAD_ONLY&&s.tpl?(()=>{const p=secPlan(s);return `<button class="btn" type="button" data-act="secplan" data-sec="${s.key}" title="${esc(s.tpl)}">${p?"Wartung öffnen":"Wartung anlegen"}</button>`})():""}<button class="btn pri" type="button" data-act="addrow" data-sec="${s.key}">+ Zeile</button></div></div>${LAD_ONLY?`<datalist id="liegList">${lv.map(v=>`<option value="${esc(v)}">`).join("")}</datalist>`:""}`;
   if(!rows.length) return head+`<div class="empty">Noch keine Einträge. Mit „+ Zeile“ beginnst du die Tabelle.</div>`;
   return head+`<div class="tw"><table style="min-width:${Math.max(640,s.cols.length*118+(fotosOn()?240:80))}px"><thead><tr><th>#</th>${s.cols.map(c=>`<th${c.t==="num"?' style="text-align:right"':""}>${c.l}</th>`).join("")}${fotosOn()?"<th>Fotos</th><th>Unterlagen</th>":""}${!LAD_ONLY&&hasZ(s)?"<th>Auftrag</th>":""}<th></th></tr></thead>
    <tbody>${rows.map((r,i)=>ladFilter&&(r.lieg||"").trim()!==ladFilter?"":`<tr><td class="idx">${i+1}</td>${s.cols.map(c=>cellHTML(c,r,i,s.key)).join("")}${fotosOn()?`<td class="ph">${phBtn(s.key,r)}</td><td class="ph">${docBtn(s.key,r)}</td>`:""}${!LAD_ONLY&&hasZ(s)?`<td class="ph">${tkBtn(s.key,r)}</td>`:""}
@@ -1225,7 +1350,7 @@ function secHTML(o,s,eyebrow){
 function curSection(){if(tab==="stamm")return null;const secs=secsOf(tab);return secs.find(s=>s.key===sub[tab])||secs[0]}
 function refreshLive(){
   const o=objs.get(active);if(!o)return;
-  const k=$("#kpis");if(k)k.outerHTML=kpiHTML(o);
+  const k=$("#kpis");if(k){const h=kpiHTML(o);if(h)k.outerHTML=h}
   const sl=$("#subline");if(sl)sl.innerHTML=sublineHTML(o);
   const mb=$("#mapBtns");if(mb)mb.innerHTML=mapBtns(o);
   const mb2=$("#mapRow2");if(mb2)mb2.innerHTML=mapBtns(o,true)||'<span class="note">Adresse eintragen</span>';
@@ -1264,6 +1389,11 @@ document.addEventListener("click",e=>{
     const first=document.querySelector(`#c-${b.dataset.sec}-${r.id}-${SECTIONS.find(s=>s.key===b.dataset.sec).cols[0].k}`);if(first)first.focus();return}
   if(act==="photos")return openPhotos(b.dataset.sec,b.dataset.rid);
   if(act==="docs")return openDocs(b.dataset.sec,b.dataset.rid);
+  if(act==="nachweise")return openNw(active);
+  if(act==="secplan")return secPlanGo(b.dataset.sec);
+  if(act==="anlnew")return newRec("anlagen",{lieg:active});
+  if(act==="anlopen")return openRec("anlagen",b.dataset.id);
+  if(act==="anlqr"){const L=liegAnl(active);return openLabels(L.map(([id,a])=>recLabel("anlagen",id,a)),"QR-Etiketten Anlagen "+liegShort(active))}
   if(act==="mkticket")return mangelTicket(b.dataset.sec,b.dataset.rid);
   if(act==="ladlist"){const m=bestandModel();return outDoc([m],`Bestandsliste Leitern und Tritte ${LAD_ONLY?(ladFilter||o.name||""):(o.name||"")}`.trim(),"pdf")}
   if(act==="liegtickets"){MS.auftraege.lieg=active;MS.auftraege.f="open";return setView("auftraege")}
@@ -1312,7 +1442,7 @@ const IMP_FIELDS=[
 ];
 let imp={rows:[],head:[],map:{},skipDup:true,msg:"",busy:false};
 function openImport(){imp={rows:[],head:[],map:{},skipDup:true,msg:"",busy:false};$("#imp").hidden=false;renderImport();}
-function closeImport(){scanStop();$("#imp").hidden=true;$("#imp").innerHTML="";restore=null;rpDlg=null;gs=null;lbl=null;syDlg=null;mq=null;ud=null;rv=null;tplState=null;histDlg=false;mailImp=null;termImp=null;if(docDlg){docDlg.pages.forEach(p=>URL.revokeObjectURL(p.url));docDlg=null;renderSheet()}if(recDlg){finishNew();recDlg=null;afterRec();return}if(photo||pr){photo=null;pr=null;renderSheet()}}
+function closeImport(){scanStop();$("#imp").hidden=true;$("#imp").innerHTML="";restore=null;rpDlg=null;sbDlg=null;nwDlg=null;wdPending=null;gs=null;lbl=null;syDlg=null;mq=null;ud=null;rv=null;tplState=null;histDlg=false;mailImp=null;termImp=null;if(docDlg){docDlg.pages.forEach(p=>URL.revokeObjectURL(p.url));docDlg=null;renderSheet()}if(recDlg){finishNew();recDlg=null;afterRec();return}if(photo||pr){photo=null;pr=null;renderSheet()}}
 function guessMap(head){
   const map={},used=new Set();
   IMP_FIELDS.forEach(f=>{const i=head.findIndex((h,ix)=>!used.has(ix)&&f.re.test(String(h).trim()));if(i>=0){map[f.k]=i;used.add(i)}});
@@ -1398,6 +1528,7 @@ function renderImport(){
 $("#imp").addEventListener("click",e=>{
   if(e.target.id==="imp"){if(!(restore&&restore.busy)&&!(rpDlg&&rpDlg.busy)&&!(recDlg&&recDlg.busy)&&!(pr&&pr.view==="new")&&!(docDlg&&(docDlg.pages.length||docDlg.busy)))closeImport();return}
   if(rpDlg&&e.target.closest("[data-rp]"))return rpClick(e);
+  if(sbDlg&&e.target.closest("[data-sbk]"))return sbClick(e);
   if(lbl&&e.target.closest("[data-lb]"))return lblClick(e);
   if(syDlg&&e.target.closest("[data-sy]"))return syClick(e);
   if(mq&&e.target.closest("[data-mq]"))return mqClick(e);
@@ -1408,6 +1539,7 @@ $("#imp").addEventListener("click",e=>{
   if(e.target.closest("[data-ph]"))return photoClick(e);
   if(e.target.closest("[data-pr]"))return pruefClick(e);
   if(docDlg&&e.target.closest("[data-dc]"))return docClick(e);
+  if(e.target.closest("[data-wd]"))return wdClick(e);
   if(recDlg&&e.target.closest("[data-rd]"))return recClick(e);
   if(tplState&&e.target.closest("[data-tp]"))return tplClick(e);
   if(mailImp&&e.target.closest("[data-mi]"))return mailClick(e);
@@ -1576,7 +1708,7 @@ function initSig(){
 function ladClaimHTML(r){if(!userMode()||ladStatus(r).state==="out")return "";const when=r.bearbAm?new Date(r.bearbAm).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"}):"",n=ladNext(r),what=n?`Prüfung fällig ${fmtDate(n)}`:ladStatus(r).state==="missing"?"Erstprüfung":"Nächste Prüfung";
   if(!r.bearb)return `<div class="claim free"><span><b>${what}: noch nicht übernommen.</b></span><button class="btn pri" type="button" data-pr="lclaim">Übernehmen</button></div>`;
   if(r.bearb===me)return `<div class="claim mine"><span><span class="av sm" style="background:${esc(uColor(me))}">${esc(initials(meU()))}</span> <b>Du übernimmst: ${what}</b>${when?" (seit "+when+")":""}.</span><button class="btn sm" type="button" data-pr="lrelease">Wieder abgeben</button></div>`;
-  return `<div class="claim taken"><span><span class="av sm" style="background:${esc(uColor(r.bearb))}">${esc(initials(C.benutzer.map.get(r.bearb)||{name:"?"}))}</span> <b>${esc(uName(r.bearb)||"(nicht mehr aktiv)")} übernimmt: ${what}</b>${when?" (seit "+when+")":""}.</span><button class="btn sm" type="button" data-pr="ltakeover">Selbst übernehmen</button></div>`}
+  return `<div class="claim taken"><span><span class="av sm" style="background:${esc(uColor(r.bearb))}">${esc(initials(C.benutzer.map.get(r.bearb)||{name:"?"}))}</span> <b>${esc(uName(r.bearb)||"(nicht mehr aktiv)")} übernimmt: ${what}</b>${when?" (seit "+when+")":""}.${VT_TIP(uName(r.bearb)||"die Person")}</span><button class="btn sm" type="button" data-pr="ltakeover">Selbst übernehmen</button></div>`}
 async function finishPruef(){
   const m=prMissing();if(m.length)return;
   const b=$("#prFinish");b.disabled=true;b.textContent="Wird gespeichert …";
@@ -1588,8 +1720,9 @@ async function finishPruef(){
     next:d.erg==="ok"?addMonths(d.datum,r0.frist||"12"):"",sig,done:Date.now()};
   const o=objs.get(ctx.obj),r=o&&o.rows[ctx.sec].find(x=>x.id===ctx.rid);
   if(!r){closeImport();return}
+  const vt=vertretungFuer(r);if(vt)p.vertretung=vt;if(meName())p.by=meName();
   r.pruef=(r.pruef||[]).concat(p);delete r.bearb;delete r.bearbAm;schedule(ctx.obj);
-  histAdd(Object.assign({act:"Prüfung abgeschlossen",note:`${PRUEF_ARTEN[p.art]} · ${p.erg==="ok"?"bestanden":p.erg==="gesperrt"?"gesperrt":"ausgesondert"} · Prüfer ${p.pruefer}`},rowInfo(ctx.obj,ctx.sec,r)));
+  histAdd(Object.assign({act:"Prüfung abgeschlossen",note:`${PRUEF_ARTEN[p.art]} · ${p.erg==="ok"?"bestanden":p.erg==="gesperrt"?"gesperrt":"ausgesondert"} · Prüfer ${p.pruefer}${vt?` · in Vertretung für ${vt}`:""}`},rowInfo(ctx.obj,ctx.sec,r)));
   try{localStorage.setItem("begehung-pruefer",JSON.stringify({pruefer:p.pruefer,quali:p.quali}))}catch(e){}
   if(pr&&pr.rid===ctx.rid){pr.view=p.id;renderPruef()}
   refreshLive();
@@ -1598,7 +1731,7 @@ function pruefView(o,r,s,p){
   return `<div class="lock">Abgeschlossen am ${new Date(p.done).toLocaleString("de-DE")} · Protokoll-Nr. ${esc(p.id.toUpperCase())} · schreibgeschützt</div>
    ${itemMeta(o,r,s)}
    <dl class="meta"><div><dt>Art der Prüfung</dt><dd>${esc(PRUEF_ARTEN[p.art])}</dd></div><div><dt>Prüfdatum</dt><dd>${fmtDate(p.datum)}</dd></div>
-     <div><dt>Prüfer</dt><dd>${esc(p.pruefer)}</dd></div><div><dt>Qualifikation</dt><dd>${esc(p.quali||"–")}</dd></div></dl>
+     <div><dt>Prüfer</dt><dd>${esc(p.pruefer)}${p.vertretung?`<small>in Vertretung für ${esc(p.vertretung)}</small>`:""}</dd></div><div><dt>Qualifikation</dt><dd>${esc(p.quali||"–")}</dd></div></dl>
    <div class="chk-list">${PRUEF_PUNKTE.map((t,i)=>`<div class="ci${p.items[i]==="nio"?" bad":""}"><span class="no">${i+1}</span><span>${esc(t)}</span><span class="res ${p.items[i]}">${RES[p.items[i]]||"–"}</span></div>`).join("")}</div>
    ${p.bem?`<div class="fld"><span class="lbl">Festgestellte Mängel / Bemerkungen</span><div>${esc(p.bem)}</div></div>`:""}
    ${p.mass?`<div class="fld"><span class="lbl">Veranlasste Maßnahmen</span><div>${esc(p.mass)}</div></div>`:""}
@@ -1616,7 +1749,7 @@ async function protoModel(o,r,s,p){
   return {title:`Prüfprotokoll ${ladKind(s.key)}${r.inv?" "+r.inv:""}`,sub:"Prüfung von Leitern und Tritten in Anlehnung an DGUV Information 208-016 und BetrSichV § 14. Digital erstellt und nach Abschluss schreibgeschützt gespeichert.",
     right:[`Protokoll-Nr. ${p.id.toUpperCase()}`,`abgeschlossen ${new Date(p.done).toLocaleString("de-DE")}`],
     blocks:[{h:(LAD_ONLY?"Betrieb":"Liegenschaft")+" und Prüfgegenstand"},{kv2:[...ladPlaceRows(o,r,s),...ladItemRows(r,s)]},
-      {h:"Prüfung"},{kv2:[["Art der Prüfung",PRUEF_ARTEN[p.art]||p.art],["Prüfdatum",fmtDate(p.datum)],["Prüfer",p.pruefer],["Qualifikation",p.quali||"–"]]},
+      {h:"Prüfung"},{kv2:[["Art der Prüfung",PRUEF_ARTEN[p.art]||p.art],["Prüfdatum",fmtDate(p.datum)],["Prüfer",p.pruefer+(p.vertretung?" (in Vertretung für "+p.vertretung+")":"")],["Qualifikation",p.quali||"–"]]},
       {h:"Prüfpunkte"},{table:{head:["Nr.","Prüfpunkt","Ergebnis"],w:[.07,.75,.18],align:["r","l","c"],sz:8.3,pad:2.5,rows:PRUEF_PUNKTE.map((t,i)=>({cells:[String(i+1),t,{t:RES[p.items[i]]||"–",c:"bold"}],hl:p.items[i]==="nio"?"red":""}))}},
       {h:"Befund und Ergebnis"},{kv:[["Festgestellte Mängel / Bemerkungen",p.bem||"keine"],["Veranlasste Maßnahmen",p.mass||"keine"]]},
       {box:ERG[p.erg][0],tone},
@@ -1895,6 +2028,23 @@ function setSyncBase(d){const b={objekte:clone(d.objekte||{})};COLLS.filter(n=>n
   if(C.historie)Object.entries(d.historie||{}).forEach(([id,h])=>{const L=C.historie.map.get(id);if(!L||(newer(L,h)===h&&JSON.stringify(L)!==JSON.stringify(h)))ops.push({kind:"rec",n:"historie",id,op:"set",data:h})});
   return {ops,cnt};
 }
+/* Ergänzungsdatei: setzt nur einzelne Felder bestehender Liegenschaften (z. B. Leitung, Telefon, E-Mail) – zeigt vorher jede Änderung */
+const PATCH_LABEL={leitung:"Leitung",stvLeitung:"Stellv. Leitung",telefon:"Telefon",email:"E-Mail",nutzung:"Nutzung",baujahr:"Baujahr",adresse:"Adresse",notiz:"Notizen"};
+let ptDlg=null;
+function openPatch(d,fname){if(typeof can==="function"&&!can("backupImport"))return denied("Einlesen dürfen nur Verwaltung und Administratoren.");
+  const ch=[],miss=[];Object.entries(d.items).forEach(([id,v])=>{const o=objs.get(id);if(!o){miss.push(v._name||id);return}
+    Object.entries(v).forEach(([k,val])=>{if(k.startsWith("_")||!PATCH_LABEL[k])return;val=String(val||"").trim();if(!val||String(o[k]||"").trim()===val)return;ch.push({id,k,old:String(o[k]||""),val})})});
+  ptDlg={d,fname,ch,miss};$("#imp").hidden=false;renderPatch()}
+function renderPatch(){const p=ptDlg;if(!p)return;const ids=[...new Set(p.ch.map(c=>c.id))];
+  $("#imp").innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="ptT" style="max-width:860px">
+    <div class="dlg-h"><div><h2 id="ptT">Liegenschaften ergänzen</h2><p>${esc(p.d.title||p.fname)} · ${p.ch.length} Änderung${p.ch.length===1?"":"en"} in ${ids.length} Liegenschaft${ids.length===1?"":"en"}. Andere Angaben bleiben unverändert.</p></div><button class="x" type="button" data-pt="close" aria-label="Schließen">×</button></div>
+    <div class="dlg-b">${p.ch.length?`<div class="tw"><table class="mt"><thead><tr><th>Liegenschaft</th><th>Feld</th><th>Bisher</th><th>Neu</th></tr></thead><tbody>${p.ch.map(c=>`<tr><td>${esc(liegShort(c.id))}</td><td>${esc(PATCH_LABEL[c.k])}</td><td class="note">${esc(c.old||"–")}</td><td><b>${esc(c.val)}</b></td></tr>`).join("")}</tbody></table></div>`:`<div class="msg ok">Alle Angaben sind bereits vorhanden. Es gibt nichts zu ergänzen.</div>`}
+      ${p.miss.length?`<p class="note">Nicht gefunden (übersprungen): ${esc(p.miss.join(", "))}</p>`:""}</div>
+    <div class="dlg-f"><span></span><div class="actions"><button class="btn" type="button" data-pt="close">${p.ch.length?"Abbrechen":"Schließen"}</button>${p.ch.length?`<button class="btn pri" type="button" data-pt="go">${p.ch.length} Änderungen übernehmen</button>`:""}</div></div></div>`}
+function patchGo(){const p=ptDlg;if(!p)return;const by={};p.ch.forEach(c=>{const o=objs.get(c.id);if(!o)return;o[c.k]=c.val;(by[c.id]=by[c.id]||[]).push(PATCH_LABEL[c.k])});
+  Object.entries(by).forEach(([id,fs])=>{schedule(id);histAdd(Object.assign({act:"ergänzt",note:`${fs.join(", ")} aus ${p.d.title||p.fname}`},objInfo(id,objs.get(id))))});
+  const n=Object.keys(by).length;ptDlg=null;closeImport();renderList();renderSheet();setSave("ok",`${n} Liegenschaften ergänzt`)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pt]");if(!b||!ptDlg)return;if(b.dataset.pt==="go")patchGo();else{ptDlg=null;closeImport()}});
 function openRestore(d,fname){
   d.extra=COLLS.reduce((a,n)=>a+Object.keys(d[n]||{}).length,0);
   restore={d,fname,plan:mergePlan(d),busy:false,msg:""};
@@ -2065,7 +2215,11 @@ function liegShort(id){const o=objs.get(id);return o?(o.name||"Ohne Namen"):""}
 const recs=n=>C[n]?[...C[n].map.entries()]:[];
 const tickets=()=>recs("auftraege");
 function openTicketFor(field,id){return tickets().find(([,t])=>t[field]===id&&OPEN_ST.includes(t.status))}
-function planNext(p){return p.letzte&&p.intervall?addMonths(p.letzte,p.intervall):""}
+/* Nächste Fälligkeit: fest vereinbarter Termin (bis zur nächsten Durchführung), sonst letzte Durchführung + Intervall */
+function planNext(p){if(p.termin&&(!p.letzte||p.termin>p.letzte))return p.termin;return p.letzte&&p.intervall?addMonths(p.letzte,p.intervall):""}
+/* Geplantes Ende (mehrtägige Wartung/Prüfung) – nur wenn es nach dem Beginn liegt */
+function planEnd(p){const n=planNext(p);return n&&p.terminBis&&p.terminBis>n?p.terminBis:n}
+const W_INT_OL={"":"–","1":"monatlich","3":"vierteljährlich","6":"halbjährlich","12":"jährlich","24":"alle 2 Jahre","36":"alle 3 Jahre","48":"alle 4 Jahre","60":"alle 5 Jahre"};
 function ladNext(r){const l=lastProto(r);if(!l||l.erg!=="ok")return "";return addMonths(l.datum,r.frist||"12")}
 function keyOpen(k){return (k.ausgaben||[]).filter(a=>!a.zur)}
 function keyOut(k){return keyOpen(k).reduce((s,a)=>s+num(a.anz||1),0)}
@@ -2082,34 +2236,38 @@ const MODS={
   auftraege:{label:"Aufträge",single:"Auftrag",photos:true,
     fields:[{k:"nr",l:"Nummer",t:"ro"},{k:"typ",l:"Art",t:"sel",o:["auftrag","projekt"],ol:{auftrag:"Auftrag (Reparatur / Störung)",projekt:"Projekt (Umbau / Renovierung)"}},{k:"titel",l:"Titel",ph:"Was ist zu tun?",wide:1},
       {k:"beginn",l:"Projektbeginn",t:"date",only:"projekt"},{k:"budget",l:"Budget in €",t:"num",only:"projekt"},{k:"fortschritt",l:"Fortschritt",t:"sel",only:"projekt",o:["0","10","25","50","75","90","100"],ol:{"0":"0 % – geplant","10":"10 %","25":"25 %","50":"50 %","75":"75 %","90":"90 % – Restarbeiten","100":"100 % – fertig"}},{k:"lieg",l:"Liegenschaft",t:"lieg"},{k:"anlage",l:"Anlage / Gerät",t:"anlage"},
+      {k:"kontakt",l:"Ansprechpartner vor Ort",ph:"wird aus der Liegenschaft übernommen"},{k:"kontakt2",l:"Vertretung",ph:"Stellv. Leitung"},{k:"kTel",l:"Telefon",t:"tel",ph:"02921 …"},{k:"kMail",l:"E-Mail",t:"mail",ph:"name@kindergartenverbund.de"},
       {k:"ort",l:"Ort im Gebäude",ph:"z. B. Gruppenraum 2"},{k:"kat",l:"Gewerk",t:"sel",o:["",...GEWERKE]},{k:"prio",l:"Priorität",t:"sel",o:Object.keys(PRIO)},
       {k:"status",l:"Status",t:"status"},{k:"zust",l:"Zuständig (Person / Firma)",ph:"z. B. Elektro Müller"},{k:"frist",l:"Erledigen bis / geplantes Ende",t:"date"},
       {k:"gemeldet",l:"Gemeldet von",ph:"z. B. Kita-Leitung"},{k:"kosten",l:"Kosten in €",t:"num"},{k:"text",l:"Beschreibung",t:"area",wide:1}],
     defaults:()=>({nr:nextTicketNr(),status:"offen",prio:"normal",erstellt:today(),log:[{at:Date.now(),t:"Auftrag angelegt"}]}),
     title:r=>r.titel,
     filter:{label:"Status",def:"open",opts:[["open","Offene"],["mine","Meine (angenommen / zuständig)"],["frei","Noch nicht angenommen"],["proj","Projekte (laufend)"],["over","Überfällige"],["erledigt","Erledigte"],["all","Alle"]],
-      fn:(r,f)=>f==="all"?true:f==="proj"?r.typ==="projekt"&&OPEN_ST.includes(r.status):f==="mine"?OPEN_ST.includes(r.status)&&((!!me&&r.bearb===me)||(!!meName()&&normQ(r.zust||"").includes(normQ(meName())))):f==="frei"?OPEN_ST.includes(r.status)&&!r.bearb:f==="open"?OPEN_ST.includes(r.status):f==="over"?OPEN_ST.includes(r.status)&&r.frist&&daysUntil(r.frist)<0:r.status==="erledigt"},
+      fn:(r,f)=>f==="all"?true:f==="proj"?r.typ==="projekt"&&OPEN_ST.includes(r.status):f==="mine"?OPEN_ST.includes(r.status)&&((!!me&&r.bearb===me)||(!!meName()&&normQ(r.zust||"").includes(normQ(meName())))):f==="frei"?OPEN_ST.includes(r.status)&&!r.bearb&&!r.extern:f==="open"?OPEN_ST.includes(r.status):f==="over"?OPEN_ST.includes(r.status)&&r.frist&&daysUntil(r.frist)<0:r.status==="erledigt"},
     sort:(a,b)=>(OPEN_ST.includes(b.status)-OPEN_ST.includes(a.status))||((a.frist||"9999")<(b.frist||"9999")?-1:(a.frist||"9999")>(b.frist||"9999")?1:0)||String(b.nr).localeCompare(String(a.nr)),
-    cols:[["Nr.",r=>`<span class="mono">${esc(r.nr)}</span>`],["Auftrag",r=>`${r.typ==="projekt"?`<span class="stp st-arbeit">Projekt${r.fortschritt?" · "+esc(r.fortschritt)+" %":""}</span> `:""}<b>${esc(r.titel||"Ohne Titel")}</b><small>${esc(liegShort(r.lieg))}${r.ort?" · "+esc(r.ort):""}</small>`],
-      ["Gewerk",r=>esc(r.kat||"–")],["Priorität",r=>`<span class="stp ${PRIO[r.prio]||""}">${esc(r.prio||"–")}</span>`],["Bearbeitung",r=>r.bearb?`<span class="av sm" style="background:${esc(uColor(r.bearb))}">${esc(initials(C.benutzer.map.get(r.bearb)||{name:"?"}))}</span> ${esc(uName(r.bearb)||"(nicht mehr aktiv)")}${r.zust?`<small>${esc(r.zust)}</small>`:""}`:`${OPEN_ST.includes(r.status)&&userMode()?`<span class="stp st-wartet">frei</span>`:""}${r.zust?`<small>${esc(r.zust)}</small>`:(OPEN_ST.includes(r.status)&&userMode()?"":"–")}`],
+    cols:[["Nr.",r=>`<span class="mono">${esc(r.nr)}</span>`],["Auftrag",r=>`${isNewForMe(r,view==="auftraege"&&seenView?seenView:null)?`<span class="stp st-crit" title="Neu seit deinem letzten Besuch">neu</span> `:""}${r.typ==="projekt"?`<span class="stp st-arbeit">Projekt${r.fortschritt?" · "+esc(r.fortschritt)+" %":""}</span> `:""}<b>${esc(r.titel||"Ohne Titel")}</b><small>${esc(liegShort(r.lieg))}${r.ort?" · "+esc(r.ort):""}</small>`],
+      ["Gewerk",r=>esc(r.kat||"–")],["Priorität",r=>`<span class="stp ${PRIO[r.prio]||""}">${esc(r.prio||"–")}</span>`],["Bearbeitung",r=>r.extern&&OPEN_ST.includes(r.status)?extCell(r):r.bearb?`<span class="av sm" style="background:${esc(uColor(r.bearb))}">${esc(initials(C.benutzer.map.get(r.bearb)||{name:"?"}))}</span> ${esc(uName(r.bearb)||"(nicht mehr aktiv)")}${r.zust?`<small>${esc(r.zust)}</small>`:""}`:`${OPEN_ST.includes(r.status)&&userMode()?`<span class="stp st-wartet">frei</span>`:""}${r.zust?`<small>${esc(r.zust)}</small>`:(OPEN_ST.includes(r.status)&&userMode()?"":"–")}`],
       ["Frist",r=>OPEN_ST.includes(r.status)?dueChip(r.frist):`<span class="due none">${r.frist?fmtDate(r.frist):"–"}</span>`],["Status",r=>`<span class="stp ${A_STATUS[r.status]?.[1]||""}">${A_STATUS[r.status]?.[0]||r.status}</span>`]],
-    csv:[["Nr.","nr"],["Art",r=>r.typ==="projekt"?"Projekt":"Auftrag"],["Titel","titel"],["Liegenschaft",r=>liegName(r.lieg)],["Ort","ort"],["Gewerk","kat"],["Priorität","prio"],["Fortschritt %",r=>r.typ==="projekt"?(r.fortschritt||"0"):""],["Budget €",r=>r.budget||""],["Status",r=>A_STATUS[r.status]?.[0]||r.status],["Zuständig","zust"],["Angenommen von",r=>uName(r.bearb)],["Frist",r=>fmtDate(r.frist)],["Erstellt",r=>fmtDate(r.erstellt)],["Erledigt am",r=>fmtDate(r.abschluss?.datum)],["Kosten €","kosten"],["Beschreibung","text"],["Erledigungsbericht",r=>r.abschluss?.bericht||""]]
+    csv:[["Nr.","nr"],["Art",r=>r.typ==="projekt"?"Projekt":"Auftrag"],["Titel","titel"],["Liegenschaft",r=>liegName(r.lieg)],["Ort","ort"],["Gewerk","kat"],["Priorität","prio"],["Fortschritt %",r=>r.typ==="projekt"?(r.fortschritt||"0"):""],["Budget €",r=>r.budget||""],["Status",r=>A_STATUS[r.status]?.[0]||r.status],["Ansprechpartner","kontakt"],["Vertretung","kontakt2"],["Telefon","kTel"],["E-Mail","kMail"],["Zuständig","zust"],["Angenommen von",r=>uName(r.bearb)],["Frist",r=>fmtDate(r.frist)],["Erstellt",r=>fmtDate(r.erstellt)],["Erledigt am",r=>fmtDate(r.abschluss?.datum)],["Kosten €","kosten"],["Beschreibung","text"],["Erledigungsbericht",r=>r.abschluss?.bericht||""]]
   },
   wartung:{label:"Wartung & Prüfungen",single:"Wartung / Prüfung",
-    fields:[{k:"bez",l:"Bezeichnung",ph:"z. B. Prüfung ortsfeste Elektroanlage",wide:1},{k:"lieg",l:"Liegenschaft",t:"lieg"},{k:"anlage",l:"Anlage / Gerät",t:"anlage"},
-      {k:"kat",l:"Gewerk",t:"sel",o:["",...GEWERKE]},{k:"intervall",l:"Intervall",t:"sel",o:["","1","3","6","12","24","36","48","60"],ol:{"":"–","1":"monatlich","3":"vierteljährlich","6":"halbjährlich","12":"jährlich","24":"alle 2 Jahre","36":"alle 3 Jahre","48":"alle 4 Jahre","60":"alle 5 Jahre"}},
-      {k:"letzte",l:"Zuletzt durchgeführt",t:"date"},{k:"dienst",l:"Dienstleister / Prüfer",ph:"z. B. Firma Brandschutz Meier"},
+    fields:[{k:"bez",l:"Bezeichnung",ph:"z. B. Prüfung ortsfeste Elektroanlage – oder aus der Liste wählen",wide:1,dl:()=>[...new Set([...wartBezList().map(x=>x.b),...TPL.map(t=>t[0])])].sort((a,b)=>a.localeCompare(b,"de"))},{k:"lieg",l:"Liegenschaft",t:"lieg"},
+      {k:"termin",l:"Nächster Termin (vereinbart)",t:"date"},{k:"terminBis",l:"Geplant bis (mehrtägig)",t:"date"},
+      {k:"kat",l:"Gewerk",t:"sel",o:["",...GEWERKE]},{k:"intervall",l:"Intervall",t:"sel",o:["","1","3","6","12","24","36","48","60"],ol:W_INT_OL},
+      {k:"letzte",l:"Zuletzt durchgeführt",t:"date"},
+      {k:"ausf",l:"Ausführung",t:"sel",o:["","eigen","fremd"],ol:{"":"–","eigen":"Eigenes Personal","fremd":"Fremdfirma"}},{k:"dienst",l:"Dienstleister / Prüfer",ph:"z. B. Firma Brandschutz Meier"},
+      {k:"auftragNr",l:"Auftrags- / Bestell-Nr.",ph:"z. B. 4500123456",when:r=>r.ausf==="fremd"},{k:"kst",l:"Kostenstelle",ph:"z. B. 4711",when:r=>r.ausf==="fremd"},
       {k:"grundlage",l:"Grundlage / Norm",ph:"z. B. DGUV Vorschrift 3"},{k:"notiz",l:"Notiz",t:"area",wide:1}],
     defaults:()=>({intervall:"12",hist:[]}),
     title:r=>r.bez,
     filter:{label:"Fälligkeit",def:"all",opts:[["all","Alle"],["due","Fällig in 60 Tagen"],["over","Überfällig"],["mine","Meine (angenommen)"],["frei","Fällig in 60 Tagen, nicht angenommen"],["missing","Ohne Termin"]],
-      fn:(r,f)=>{const n=planNext(r),d=n?daysUntil(n):null;return f==="all"?true:f==="missing"?!n:f==="over"?(n&&d<0):f==="mine"?(!!me&&r.bearb===me):f==="frei"?(n&&d<=60&&!r.bearb):(n&&d<=60)}},
+      fn:(r,f)=>{const n=planNext(r),d=n?daysUntil(n):null;return f==="all"?true:f==="missing"?!n:f==="over"?(n&&d<0):f==="mine"?(!!me&&r.bearb===me):f==="frei"?(n&&d<=60&&!r.bearb&&!r.extern):(n&&d<=60)}},
     sort:(a,b)=>((planNext(a)||"0000")<(planNext(b)||"0000")?-1:1),
     cols:[["Wartung / Prüfung",r=>`<b>${esc(r.bez||"Ohne Bezeichnung")}</b><small>${esc(liegShort(r.lieg))}${r.anlage&&C.anlagen.map.get(r.anlage)?" · "+esc(C.anlagen.map.get(r.anlage).bez):""}</small>`],
-      ["Gewerk",r=>esc(r.kat||"–")],["Intervall",r=>esc(MODS.wartung.fields[4].ol[r.intervall||""]||"–")],["Zuletzt",r=>`<span class="mono">${r.letzte?fmtDate(r.letzte):"–"}</span>`],
-      ["Nächste",r=>planNext(r)?dueChip(planNext(r)):`<span class="due over">Termin fehlt</span>`],["Dienstleister",r=>esc(r.dienst||"–")],
-      ["Bearbeitung",r=>r.bearb?`<span class="av sm" style="background:${esc(uColor(r.bearb))}">${esc(initials(C.benutzer.map.get(r.bearb)||{name:"?"}))}</span> ${esc(uName(r.bearb)||"(nicht mehr aktiv)")}`:(userMode()&&planNext(r)&&daysUntil(planNext(r))<=60?`<span class="stp st-wartet">frei</span>`:"–")]],
-    csv:[["Bezeichnung","bez"],["Liegenschaft",r=>liegName(r.lieg)],["Gewerk","kat"],["Intervall (Monate)","intervall"],["Zuletzt",r=>fmtDate(r.letzte)],["Nächste",r=>fmtDate(planNext(r))],["Dienstleister","dienst"],["Angenommen von",r=>uName(r.bearb)],["Grundlage","grundlage"],["Notiz","notiz"]]
+      ["Gewerk",r=>esc(r.kat||"–")],["Intervall",r=>esc(W_INT_OL[r.intervall||""]||"–")],["Zuletzt",r=>`<span class="mono">${r.letzte?fmtDate(r.letzte):"–"}</span>`],
+      ["Nächste",r=>planNext(r)?dueChip(planNext(r))+(planEnd(r)!==planNext(r)?`<small class="mono">bis ${fmtDate(planEnd(r))}</small>`:""):`<span class="due over">Termin fehlt</span>`],["Dienstleister",r=>`${esc(r.dienst||(r.ausf==="eigen"?"Eigenes Personal":"–"))}${r.auftragNr||r.kst?`<small>${esc([r.auftragNr?"Auftr. "+r.auftragNr:"",r.kst?"KSt "+r.kst:""].filter(Boolean).join(" · "))}</small>`:""}`],
+      ["Bearbeitung",r=>r.extern?extCell(r):r.bearb?`<span class="av sm" style="background:${esc(uColor(r.bearb))}">${esc(initials(C.benutzer.map.get(r.bearb)||{name:"?"}))}</span> ${esc(uName(r.bearb)||"(nicht mehr aktiv)")}`:(userMode()&&planNext(r)&&daysUntil(planNext(r))<=60?`<span class="stp st-wartet">frei</span>`:"–")]],
+    csv:[["Bezeichnung","bez"],["Liegenschaft",r=>liegName(r.lieg)],["Gewerk","kat"],["Intervall (Monate)","intervall"],["Zuletzt",r=>fmtDate(r.letzte)],["Nächste",r=>fmtDate(planNext(r))],["Ausführung",r=>({eigen:"Eigenes Personal",fremd:"Fremdfirma"})[r.ausf]||""],["Dienstleister","dienst"],["Auftrags-/Bestell-Nr.","auftragNr"],["Kostenstelle","kst"],["Angenommen von",r=>uName(r.bearb)],["Grundlage","grundlage"],["Notiz","notiz"]]
   },
   anlagen:{label:"Anlagen & Geräte",single:"Anlage / Gerät",photos:true,
     fields:[{k:"inv",l:"Inventar-Nr.",ph:"AN-001"},{k:"bez",l:"Bezeichnung",ph:"z. B. Gasbrennwertkessel",wide:1},{k:"kat",l:"Kategorie",t:"sel",o:["","Elektro","Heizung","Lüftung / Klima","Sanitär / Trinkwasser","Brandschutz","Aufzug","Spielgerät","Küche","Tor / Tür","Sonstiges"]},
@@ -2204,20 +2362,35 @@ function zList(r){return (r.staende||[]).filter(s=>s.datum&&s.stand!==""&&s.stan
 function zLast(r){const l=zList(r);return l[l.length-1]||null}
 function zDiffs(r){const l=zList(r),out=[];for(let i=1;i<l.length;i++){if(l[i].wechsel)continue;out.push({datum:l[i].datum,von:l[i-1].datum,v:Math.round((num(l[i].stand)-num(l[i-1].stand))*100)/100})}return out}
 function zYear(r,y){const d=zDiffs(r).filter(x=>x.datum.startsWith(String(y)));return d.length?Math.round(d.reduce((a,x)=>a+x.v,0)*100)/100:null}
-const NAV=[["uebersicht","Übersicht"],["lieg","Liegenschaften"],["auftraege","Aufträge"],["wartung","Wartung & Prüfungen"],["anlagen","Anlagen"],["schluessel","Schlüssel"],["vertraege","Verträge"],["zaehler","Zähler"],["taetig","Termine"],["berichte","Berichte"],["historie","Historie"]];
+const NAV=[["uebersicht","Übersicht"],["lieg","Liegenschaften"],["auftraege","Aufträge"],["wartung","Wartung & Prüfungen"],["schluessel","Schlüssel"],["vertraege","Verträge"],["zaehler","Zähler"],["taetig","Termine"],["berichte","Berichte"],["historie","Historie"]]; /* Anlagen: Reiter in der Liegenschaft */
 let view=LAD_ONLY?"lieg":"uebersicht";
 const MS={};Object.keys(MODS).forEach(k=>MS[k]={q:"",lieg:"",f:MODS[k].filter?.def||"all",month:today().slice(0,7)});
 let calMonth=today().slice(0,7);
 
 /* ---------- Navigation ---------- */
+/* „Neu seit deinem letzten Besuch“ bei Aufträgen – je Person und Gerät:
+   neu = von jemand anderem angelegt oder dir von jemand anderem zugewiesen, seit du zuletzt in „Aufträge“ warst */
+const SEEN_KEY=()=>APP_ID+"-gesehen-"+(me||"geraet");
+let seenView=null;
+function lastSeen(){try{const v=+localStorage.getItem(SEEN_KEY());if(v)return v;const n=Date.now();localStorage.setItem(SEEN_KEY(),String(n));return n}catch(e){return Date.now()}}
+function markSeen(){try{localStorage.setItem(SEEN_KEY(),String(Date.now()))}catch(e){}}
+function isNewForMe(t,since){if(!t||!OPEN_ST.includes(t.status)||!userMode()||!me)return false;if(since==null)since=lastSeen();const nm=meName();
+  const created=t.angelegtAm||(t.log&&t.log[0]&&t.log[0].at)||0;
+  if(created>since&&!(nm&&t.angelegtVon===nm))return true;
+  return !!me&&t.bearb===me&&(t.bearbAm||0)>since&&!!t.zugewiesenVon&&t.zugewiesenVon!==nm}
+const newCount=()=>tickets().filter(([,t])=>isNewForMe(t)).length;
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&view==="auftraege")markSeen()});
 function renderNav(){
   const el=$("#nav");if(!el)return;
   const ot=tickets().filter(([,t])=>OPEN_ST.includes(t.status)),ov=ot.filter(([,t])=>t.frist&&daysUntil(t.frist)<0).length;
   const wd=recs("wartung").filter(([,p])=>{const n=planNext(p);return !n||daysUntil(n)<0}).length;
-  const badge={auftraege:ot.length?`<span class="nb${ov?" crit":""}">${ot.length}</span>`:"",wartung:wd?`<span class="nb crit">${wd}</span>`:""};
+  const nc=view==="auftraege"?0:newCount();
+  const badge={auftraege:(ot.length?`<span class="nb${ov?" crit":""}">${ot.length}</span>`:"")+(nc?`<span class="nb new" title="Neu seit deinem letzten Besuch">+${nc} neu</span>`:""),wartung:wd?`<span class="nb crit">${wd}</span>`:""};
   el.innerHTML=NAV.map(([k,l])=>`<button type="button" class="nv${view===k?" on":""}" data-view="${k}">${l}${badge[k]||""}</button>`).join("");
 }
 function setView(v){
+  if(view==="auftraege"&&v!=="auftraege")markSeen();
+  if(v==="auftraege"&&view!=="auftraege")seenView=lastSeen();
   view=v;document.querySelector(".app").hidden=v!=="lieg";$("#mod").hidden=v==="lieg";
   renderNav();if(v!=="lieg")renderMod();else{renderList();renderSheet()}
   renderBkInfo();
@@ -2233,8 +2406,8 @@ function gsSearch(raw){
   const q=normQ(raw.trim());if(!q)return [];
   const words=q.split(/\s+/).filter(Boolean),hit=hay=>{const h=normQ(hay);return words.every(w=>h.includes(w))};
   const out=[];
-  const L=sorted().filter(([,o])=>hit([o.nr,o.name,o.adresse,o.nutzung,o.notiz].join(" "))).slice(0,8)
-    .map(([id,o])=>({go:"lieg:"+id,t:(o.nr?o.nr+" ":"")+(o.name||"Ohne Namen"),s:[o.adresse,o.nutzung].filter(Boolean).join(" · ")}));
+  const L=sorted().filter(([,o])=>hit([o.nr,o.name,o.adresse,o.leitung,o.stvLeitung,o.telefon,o.email,o.notiz].join(" "))).slice(0,8)
+    .map(([id,o])=>({go:"lieg:"+id,t:(o.nr?o.nr+" ":"")+(o.name||"Ohne Namen"),s:[o.adresse,o.leitung?"Leitung: "+o.leitung:""].filter(Boolean).join(" · ")}));
   if(L.length)out.push(["Liegenschaften",L]);
   const lad=[];objs.forEach((o,oid)=>["leiter","tritt"].forEach(sec=>(o.rows[sec]||[]).forEach(r=>{
     if(lad.length<8&&hit([r.inv,r.art,r.typ,r.ort,r.lieg].join(" ")))lad.push({go:`ladder:${oid}|${sec}`,t:[r.inv,r.art||(sec==="leiter"?"Leiter":"Tritt"),r.typ].filter(Boolean).join(" · "),s:[liegShort(oid),r.ort].filter(Boolean).join(" · ")})})));
@@ -2258,6 +2431,7 @@ function renderGs(){const el=$("#gsRes");if(!el||!gs)return;const groups=gsSearc
 function gsGo(go){gs=null;closeImport();const i=go.indexOf(":"),m=go.slice(0,i),id=go.slice(i+1);
   if(m==="lieg"){active=id;tab="stamm";detailOn=true;setView("lieg")}
   else if(m==="ladder"){const [oid,sec]=id.split("|");active=oid;tab="leiter";sub.leiter=sec;detailOn=true;setView("lieg")}
+  else if(m==="anlagen"){const a=C.anlagen.map.get(id);if(a&&a.lieg&&objs.has(a.lieg)){active=a.lieg;tab="anl";detailOn=true;setView("lieg")}else setView(m);openRec(m,id)}
   else{setView(m);openRec(m,id)}}
 $("#gsBtn").addEventListener("click",openSearch);
 document.addEventListener("keydown",e=>{
@@ -2292,26 +2466,48 @@ const userMode=()=>activeUsers().length>0;
 const meU=()=>me&&C.benutzer&&C.benutzer.map.get(me)||null;
 const meName=()=>meU()?.name||"";
 const uName=id=>(C.benutzer&&C.benutzer.map.get(id)?.name)||"";
+/* Benutzer löschen: was hängt an der Person? (offene Aufgaben werden freigegeben, künftige Einsätze verlieren die Zuordnung) */
+function userRefs(uid){const t=today(),open=[],einsatz=[],leit=[];
+  tickets().forEach(([k,x])=>{if(x.bearb===uid&&OPEN_ST.includes(x.status))open.push(["auftraege",k])});
+  recs("wartung").forEach(([k,x])=>{if(x.bearb===uid)open.push(["wartung",k])});
+  recs("taetig").forEach(([k,x])=>{if(x.tech===uid&&(x.datumBis||x.datum||"")>=t)einsatz.push(k)});
+  objs.forEach((o,oid)=>Object.values(o.rows||{}).forEach(rs=>(rs||[]).forEach(r=>{if(r&&r.bearb===uid)leit.push([oid,r])})));
+  return {open,einsatz,leit}}
+function userDelete(uid){const u=C.benutzer.map.get(uid);if(!u)return;const ref=userRefs(uid),nm=u.name;
+  ref.open.forEach(([m,k])=>{const x=C[m].map.get(k);if(!x)return;delete x.bearb;delete x.bearbAm;delete x.zugewiesenVon;if(m==="auftraege"){if(x.status==="arbeit")x.status="offen";addLog(x,`Freigegeben – Benutzer ${nm} wurde gelöscht`)}cTouch(m,k)});
+  ref.einsatz.forEach(k=>{const x=C.taetig.map.get(k);if(!x)return;x.tech="";x.notiz=[x.notiz,`Eingeplant war ${nm} (Benutzer gelöscht)`].filter(Boolean).join("\n");cTouch("taetig",k)});
+  const oids=new Set();ref.leit.forEach(([oid,r])=>{delete r.bearb;delete r.bearbAm;oids.add(oid)});oids.forEach(oid=>schedule(oid));
+  cRemove("benutzer",uid);
+  histAdd({act:"gelöscht",area:"Benutzer",label:`${nm} (${ROLLEN[u.rolle]?.[0]||""})`,note:[ref.open.length+ref.leit.length?`${ref.open.length+ref.leit.length} offene Aufgabe(n) freigegeben`:"",ref.einsatz.length?`${ref.einsatz.length} künftige(r) Einsatz/Einsätze ohne Zuordnung`:""].filter(Boolean).join(" · ")||""});
+  return nm}
 const uColor=id=>(C.benutzer&&C.benutzer.map.get(id)?.farbe)||"#5A6A75";
 const initials=u=>(u.kuerzel||String(u.name||"?").split(/\s+/).map(w=>w[0]).join("").slice(0,2)).toUpperCase();
 function can(p){if(!userMode())return true;const u=meU();if(!u)return false;const r=u.rolle||"technik";
   if(r==="admin")return true;if(p==="users")return false;if(r==="verwaltung")return true;
-  return !["delete","vertraege","restore","backupImport"].includes(p)}
+  return !["delete","vertraege","restore","backupImport","assign"].includes(p)}
 function denied(t){setSave("err",t||`Dafür fehlen die Rechte (Rolle: ${ROLLEN[meU()?.rolle]?.[0]||"–"})`)}
 /* gleiche Berechnung auf jedem Gerät (kein crypto.subtle, das per file:// nicht überall verfügbar ist) */
 function pinHash(uid,pin){let s="fms|"+uid+"|"+pin,h1=0xdeadbeef,h2=0x41c6ce57;
   for(let k=0;k<500;k++){for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}
     h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);s=h1.toString(36)+h2.toString(36)}
   return s}
-function login(id){me=id;try{localStorage.setItem(ME_KEY,id)}catch(e){}loginSt={sel:null,err:""};renderLogin();renderNav();if(view==="lieg")renderSheet();else renderMod();setSave("ok","Angemeldet: "+meName())}
-function logout(){me=null;try{localStorage.removeItem(ME_KEY)}catch(e){}closeImport();renderLogin()}
-function userRefresh(){if(LAD_ONLY)return;if(me&&(!meU()||meU().aktiv===false))me=null;
+function login(id){me=id;try{localStorage.setItem(ME_KEY,id)}catch(e){}loginSt={sel:null,err:""};renderLogin();if(view==="auftraege")view="uebersicht";setView(view);setSave("ok","Angemeldet: "+meName())}
+function logout(){if(view==="auftraege")markSeen();if(SERVER)return serverLogout();me=null;try{localStorage.removeItem(ME_KEY)}catch(e){}closeImport();renderLogin()}
+function userRefresh(){if(LAD_ONLY)return;
+  if(SERVER){const u=users().find(([,x])=>x.aktiv!==false&&String(x.email||"").toLowerCase()===serverEmail);me=u?u[0]:null;renderLogin();if(view==="uebersicht")renderMod();return}
+  if(me&&(!meU()||meU().aktiv===false))me=null;
   if(!me){try{const s=localStorage.getItem(ME_KEY);const u=s&&C.benutzer.map.get(s);if(u&&u.aktiv!==false)me=s}catch(e){}}
   renderLogin()}
 function renderUserChip(){const el=$("#userChip");if(!el)return;if(LAD_ONLY){el.hidden=true;return}el.hidden=false;const u=meU();
   el.innerHTML=u?`<span class="av" style="background:${esc(u.farbe||U_FARBEN[0])}">${esc(initials(u))}</span><span class="un">${esc(u.name)}</span>`:`<span class="av" style="background:var(--muted)">+</span><span class="un">Benutzer</span>`;
   el.title=u?`Angemeldet: ${u.name} (${ROLLEN[u.rolle]?.[0]||""})`:"Benutzer einrichten"}
 function renderLogin(){const el=$("#login");renderUserChip();if(!el)return;
+  if(SERVER){if(!sb||!serverEmail)return;if(meU()){el.hidden=true;document.body.classList.remove("locked");return}
+    el.hidden=false;document.body.classList.add("locked");const first=!userMode();
+    el.innerHTML=`<div class="lg-box" role="dialog" aria-modal="true" aria-labelledby="lgT"><div class="lg-brand">${esc(APP_LABEL)}</div>
+      <h1 id="lgT">${first?"Ersteinrichtung":"Kein Zugang"}</h1>
+      <p>${first?`Es ist noch niemand eingetragen. Lege dich jetzt als <b>Administrator</b> an (${esc(serverEmail)}).`:`<b>${esc(serverEmail)}</b> ist nicht als aktiver Benutzer eingetragen. Bitte den Administrator, dich mit dieser E-Mail-Adresse in FMS anzulegen.`}</p>
+      <div class="actions" style="justify-content:center">${first?`<button class="btn pri" type="button" data-srv="setup">Als Administrator einrichten</button>`:""}<button class="btn" type="button" data-srv="out">Abmelden</button></div></div>`;return}
   if(LAD_ONLY||!userMode()||meU()){el.hidden=true;document.body.classList.remove("locked");return}
   el.hidden=false;document.body.classList.add("locked");const st=loginSt,su=st.sel&&C.benutzer.map.get(st.sel);
   el.innerHTML=`<div class="lg-box" role="dialog" aria-modal="true" aria-labelledby="lgT"><div class="lg-brand">${esc(APP_LABEL)}</div><h1 id="lgT">Wer arbeitet gerade?</h1>
@@ -2325,60 +2521,85 @@ document.addEventListener("submit",e=>{if(e.target.id!=="lgForm")return;e.preven
   const p=$("#lgPin").value.trim();if(pinHash(loginSt.sel,p)===u.pin)login(loginSt.sel);else{loginSt.err="PIN stimmt nicht.";renderLogin()}});
 
 /* Benutzerverwaltung */
-function openUsers(){if(userMode()&&!meU())return;ud={edit:userMode()?null:"new",msg:""};$("#imp").hidden=false;renderUsers()}
+function openUsers(){if(userMode()&&!meU())return;if(SERVER&&!userMode()){ud={edit:"new",msg:""};$("#imp").hidden=false;return renderUsers()}ud={edit:userMode()?null:"new",msg:""};$("#imp").hidden=false;renderUsers()}
 function renderUsers(){const s=ud;if(!s)return;const isAdm=can("users"),first=!userMode();
   const list=users().sort((a,b)=>(a[1].aktiv===false)-(b[1].aktiv===false)||String(a[1].name).localeCompare(String(b[1].name),"de"));
   const e=s.edit==="new"?{rolle:first?"admin":"technik",farbe:U_FARBEN[users().length%U_FARBEN.length],aktiv:true}:s.edit?C.benutzer.map.get(s.edit):null;
   const u=meU();
   $("#imp").innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="udT" style="max-width:760px">
-    <div class="dlg-h"><div><h2 id="udT">${first?"Benutzer einrichten":isAdm?"Benutzerverwaltung":"Mein Konto"}</h2><p>${first?"Lege zuerst dein eigenes Konto als Administrator an. Ab dann meldet sich jede Person mit Namen und PIN an, und die Historie zeigt, wer was angelegt, geändert oder erledigt hat.":"Benutzer reisen mit dem Abgleich auf alle Geräte. Ausgeschiedene Personen bitte deaktivieren statt löschen, damit die Historie nachvollziehbar bleibt."}</p></div>
+    <div class="dlg-h"><div><h2 id="udT">${first?"Benutzer einrichten":isAdm?"Benutzerverwaltung":"Mein Konto"}</h2><p>${first?"Lege zuerst dein eigenes Konto als Administrator an. Ab dann meldet sich jede Person mit Namen und PIN an, und die Historie zeigt, wer was angelegt, geändert oder erledigt hat.":"Benutzer reisen mit dem Abgleich auf alle Geräte. Ausgeschiedene Personen deaktivieren (vorübergehend) oder löschen (endgültig). In beiden Fällen bleibt die Historie vollständig erhalten."}</p></div>
       <button class="x" type="button" data-ud="close" aria-label="Schließen">×</button></div>
     <div class="dlg-b">
-      ${u?`<div class="lock" style="justify-content:space-between;flex-wrap:wrap"><span>Angemeldet als <b>${esc(u.name)}</b> · ${esc(ROLLEN[u.rolle]?.[0]||"")}</span><span class="actions"><button class="btn sm" type="button" data-ud="pin" data-id="${esc(me)}">Eigene PIN ändern</button><button class="btn sm" type="button" data-ud="logout">Benutzer wechseln</button></span></div>`:""}
-      ${isAdm&&!first&&!e?`<div class="tw"><table class="mt" style="min-width:560px"><thead><tr><th>Name</th><th>Rolle</th><th>PIN</th><th>Status</th><th></th></tr></thead><tbody>
-        ${list.map(([id,x])=>`<tr><td><span class="av sm" style="background:${esc(x.farbe||U_FARBEN[0])}">${esc(initials(x))}</span> <b>${esc(x.name)}</b>${x.email?`<small>${esc(x.email)}</small>`:""}</td><td>${esc(ROLLEN[x.rolle]?.[0]||x.rolle||"")}</td><td>${x.pin?"gesetzt":"–"}</td>
+      ${u?`<div class="lock" style="justify-content:space-between;flex-wrap:wrap"><span>Angemeldet als <b>${esc(u.name)}</b> · ${esc(ROLLEN[u.rolle]?.[0]||"")}${SERVER?` · ${esc(serverEmail)}`:""}</span><span class="actions">${SERVER?"":`<button class="btn sm" type="button" data-ud="pin" data-id="${esc(me)}">Eigene PIN ändern</button>`}<button class="btn sm" type="button" data-ud="logout">${SERVER?"Abmelden":"Benutzer wechseln"}</button></span></div>`:""}
+      ${isAdm&&!first&&!e?`<div class="tw"><table class="mt" style="min-width:560px"><thead><tr><th>Name</th><th>Rolle</th><th>${SERVER?"E-Mail":"PIN"}</th><th>Status</th><th></th></tr></thead><tbody>
+        ${list.map(([id,x])=>`<tr><td><span class="av sm" style="background:${esc(x.farbe||U_FARBEN[0])}">${esc(initials(x))}</span> <b>${esc(x.name)}</b>${x.email?`<small>${esc(x.email)}</small>`:""}</td><td>${esc(ROLLEN[x.rolle]?.[0]||x.rolle||"")}</td><td>${SERVER?esc(x.email||"–"):(x.pin?"gesetzt":"–")}</td>
           <td><span class="stp ${x.aktiv===false?"st-off":"st-ok"}">${x.aktiv===false?"deaktiviert":"aktiv"}</span></td><td><button class="btn sm" type="button" data-ud="edit" data-id="${esc(id)}">Bearbeiten</button></td></tr>`).join("")}</tbody></table></div>
         <div><button class="btn pri" type="button" data-ud="new">+ Benutzer</button></div>`:""}
       ${e?`<div class="signbox"><h3>${s.edit==="new"?(first?"Dein Administrator-Konto":"Neuer Benutzer"):"Benutzer bearbeiten"}</h3><div class="form plain">
         <div class="fld"><label for="ud-name">Name</label><input id="ud-name" value="${esc(e.name||"")}" placeholder="Vor- und Nachname"${s.edit===me&&!isAdm?" readonly":""}></div>
         <div class="fld"><label for="ud-kz">Kürzel</label><input id="ud-kz" value="${esc(e.kuerzel||"")}" maxlength="3" placeholder="z. B. SH"></div>
-        <div class="fld"><label for="ud-mail">E-Mail (optional)</label><input id="ud-mail" type="email" value="${esc(e.email||"")}"></div>
+        <div class="fld"><label for="ud-mail">E-Mail${SERVER?" (Anmeldung)":" (optional)"}</label><input id="ud-mail" type="email" value="${esc(SERVER&&first?serverEmail:(e.email||""))}"${SERVER&&first?" readonly":""}></div>
         <div class="fld"><label for="ud-rolle">Rolle</label><select id="ud-rolle"${first||!isAdm?" disabled":""}>${Object.entries(ROLLEN).map(([k,v])=>`<option value="${k}"${e.rolle===k?" selected":""}>${v[0]} – ${v[1]}</option>`).join("")}</select></div>
-        <div class="fld"><label for="ud-pin">${e.pin?"Neue PIN (leer = unverändert)":"PIN (4–8 Ziffern, empfohlen)"}</label><input id="ud-pin" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"></div>
+        ${SERVER?"":`<div class="fld"><label for="ud-pin">${e.pin?"Neue PIN (leer = unverändert)":"PIN (4–8 Ziffern, empfohlen)"}</label><input id="ud-pin" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"></div>`}
         <div class="fld"><span class="lbl">Farbe im Kalender</span><div class="swatches">${U_FARBEN.map(c=>`<label class="sw" style="background:${c}"><input type="radio" name="ud-farbe" value="${c}"${e.farbe===c?" checked":""}><span></span></label>`).join("")}</div></div>
         ${!first&&isAdm?`<label class="chk"><input type="checkbox" id="ud-aktiv"${e.aktiv!==false?" checked":""}> aktiv (kann sich anmelden)</label>${e.pin?`<label class="chk"><input type="checkbox" id="ud-nopin"> PIN entfernen</label>`:""}`:""}</div>
-        <div class="actions" style="justify-content:flex-end">${first?"":`<button class="btn" type="button" data-ud="cancel">Abbrechen</button>`}<button class="btn pri" type="button" data-ud="save">Speichern</button></div></div>`:""}
+        ${s.del&&s.del.id===s.edit?userDelHTML(s):`<div class="actions" style="justify-content:space-between">${!first&&isAdm&&s.edit!=="new"&&s.edit!==me?`<button class="btn ghost danger" type="button" data-ud="del1">Benutzer löschen …</button>`:"<span></span>"}<span class="actions">${first?"":`<button class="btn" type="button" data-ud="cancel">Abbrechen</button>`}<button class="btn pri" type="button" data-ud="save">Speichern</button></span></div>`}</div>`:""}
       ${s.msg?`<div class="msg ${s.msg.split(":")[0]}">${esc(s.msg.split(/:(.*)/s)[1])}</div>`:""}
     </div>
     <div class="dlg-f"><span class="note">${first?"":`${activeUsers().length} aktive Benutzer`}</span><div class="actions"><button class="btn" type="button" data-ud="close">Schließen</button></div></div></div>`}
+function userDelHTML(s){const u=C.benutzer.map.get(s.del.id);if(!u)return "";const ref=userRefs(s.del.id),n=ref.open.length+ref.leit.length;
+  if(s.del.step===1)return `<div class="delbox"><h4>Schritt 1 von 3: ${esc(u.name)} wirklich löschen?</h4>
+    <ul><li>Die Person kann sich danach nicht mehr anmelden${SERVER?" (das Anmeldekonto bei Supabase bitte zusätzlich unter Authentication → Users löschen)":""}.</li>
+      <li>Die <b>Historie bleibt vollständig erhalten</b> – dort steht weiter, wer was getan hat.</li>
+      <li>${n?`<b>${n} offene Aufgabe${n>1?"n werden":" wird"} freigegeben</b> (wieder „nicht angenommen“).`:"Keine offenen Aufgaben."}</li>
+      <li>${ref.einsatz.length?`<b>${ref.einsatz.length} künftige${ref.einsatz.length>1?" Einsätze verlieren":"r Einsatz verliert"} die Zuordnung</b> – bitte neu einplanen.`:"Keine künftigen Einsätze."}</li>
+      <li>Das Löschen lässt sich <b>nicht rückgängig machen</b>. Nur vorübergehend sperren? Dann stattdessen „aktiv“ abhaken.</li></ul>
+    <div class="actions" style="justify-content:flex-end"><button class="btn" type="button" data-ud="delno">Abbrechen</button><button class="btn danger" type="button" data-ud="del2">Weiter</button></div></div>`;
+  return `<div class="delbox"><h4>Schritt 2 von 3: Zur Bestätigung den Namen eintippen</h4>
+    <div class="fld"><label for="udDelName">Name: <b>${esc(u.name)}</b></label><input id="udDelName" autocomplete="off" placeholder="${esc(u.name)}"></div>
+    ${s.del.err?`<div class="msg err">${esc(s.del.err)}</div>`:""}
+    <div class="actions" style="justify-content:flex-end"><button class="btn" type="button" data-ud="delno">Abbrechen</button><button class="btn danger" type="button" data-ud="del3">Endgültig löschen …</button></div></div>`}
 function udClick(e){const b=e.target.closest("[data-ud]");if(!b||!ud)return;const a=b.dataset.ud,s=ud;
   if(a==="close"){ud=null;return closeImport()}
+  if(a==="del1"||a==="del2"||a==="del3"||a==="delno"){if(!can("users"))return denied();const uid=s.edit,u=C.benutzer.map.get(uid);if(!u)return;
+    if(a==="delno"){s.del=null;return renderUsers()}
+    if(uid===me){s.msg="err:Das eigene Konto kann nicht gelöscht werden.";return renderUsers()}
+    if(u.rolle==="admin"&&u.aktiv!==false&&!activeUsers().some(([k,x])=>k!==uid&&x.rolle==="admin")){s.msg="err:Es muss mindestens ein aktiver Administrator bleiben.";return renderUsers()}
+    if(a==="del1"){s.del={id:uid,step:1};s.msg="";return renderUsers()}
+    if(a==="del2"){s.del={id:uid,step:2};renderUsers();const i=$("#udDelName");if(i)i.focus();return}
+    const typed=($("#udDelName")?.value||"").trim();
+    if(normQ(typed)!==normQ(u.name)){s.del.err="Der Name stimmt nicht überein.";renderUsers();const i=$("#udDelName");if(i){i.value=typed;i.focus()}return}
+    if(!confirm(`Schritt 3 von 3 – letzte Abfrage:\n\n${u.name} jetzt endgültig löschen?\n\nDas kann nicht rückgängig gemacht werden. Die Historie bleibt erhalten.`))return;
+    const nm=userDelete(uid);s.del=null;s.edit=null;s.msg=`ok:${nm} wurde gelöscht. Die Historie bleibt erhalten.`;renderUserChip();return renderUsers()}
   if(a==="logout")return logout();
   if(a==="new"){if(!can("users"))return denied();s.edit="new";s.msg="";return renderUsers()}
   if(a==="edit"){if(!can("users"))return denied();s.edit=b.dataset.id;s.msg="";return renderUsers()}
   if(a==="pin"){s.edit=b.dataset.id;s.msg="";return renderUsers()}
-  if(a==="cancel"){s.edit=null;s.msg="";return renderUsers()}
+  if(a==="cancel"){s.edit=null;s.del=null;s.msg="";return renderUsers()}
   if(a==="save"){const first=!userMode(),isNew=s.edit==="new",id=isNew?newRecId("benutzer"):s.edit,old=isNew?null:C.benutzer.map.get(id);
     if(!isNew&&!old)return;if(!isNew&&id!==me&&!can("users"))return denied();
-    const name=$("#ud-name").value.trim(),pin=$("#ud-pin").value.trim(),rolle=first?"admin":($("#ud-rolle").value||"technik"),aktiv=$("#ud-aktiv")?$("#ud-aktiv").checked:true;
+    const name=$("#ud-name").value.trim(),pin=$("#ud-pin")?$("#ud-pin").value.trim():"",mail=$("#ud-mail").value.trim().toLowerCase(),rolle=first?"admin":($("#ud-rolle").value||"technik"),aktiv=$("#ud-aktiv")?$("#ud-aktiv").checked:true;
     if(!name){s.msg="err:Bitte einen Namen eintragen.";return renderUsers()}
+    if(SERVER&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){s.msg="err:Bitte die E-Mail-Adresse eintragen, mit der sich die Person anmeldet.";return renderUsers()}
+    if(SERVER&&first&&mail!==serverEmail){s.msg=`err:Bei der Ersteinrichtung bitte die E-Mail-Adresse eintragen, mit der du gerade angemeldet bist (${serverEmail}).`;return renderUsers()}
+    if(SERVER&&users().some(([k,x])=>k!==id&&x.aktiv!==false&&String(x.email||"").toLowerCase()===mail)){s.msg="err:Diese E-Mail-Adresse ist schon einem Benutzer zugeordnet.";return renderUsers()}
     if(users().some(([k,x])=>k!==id&&x.aktiv!==false&&normQ(x.name)===normQ(name))){s.msg="err:Diesen Namen gibt es schon.";return renderUsers()}
     if(pin&&!/^\d{4,8}$/.test(pin)){s.msg="err:Die PIN muss aus 4 bis 8 Ziffern bestehen.";return renderUsers()}
     const admins=activeUsers().filter(([k,x])=>x.rolle==="admin"&&k!==id).length;
     if(!first&&(rolle!=="admin"||!aktiv)&&old&&old.rolle==="admin"&&!admins){s.msg="err:Es muss mindestens ein aktiver Administrator bleiben.";return renderUsers()}
-    const r=Object.assign(old||{angelegt:Date.now(),angelegtVon:meName()},{name,kuerzel:$("#ud-kz").value.trim().toUpperCase(),email:$("#ud-mail").value.trim(),
+    const r=Object.assign(old||{angelegt:Date.now(),angelegtVon:meName()},{name,kuerzel:$("#ud-kz").value.trim().toUpperCase(),email:SERVER?mail:$("#ud-mail").value.trim(),
       rolle:can("users")||first?rolle:(old?old.rolle:"technik"),aktiv:can("users")||first?aktiv:(old?old.aktiv:true),farbe:(document.querySelector('input[name="ud-farbe"]:checked')||{}).value||(old&&old.farbe)||U_FARBEN[0]});
     if(pin)r.pin=pinHash(id,pin);else if($("#ud-nopin")&&$("#ud-nopin").checked)delete r.pin;
     C.benutzer.map.set(id,r);cTouch("benutzer",id);
     histAdd({act:isNew?"angelegt":"geändert",area:"Benutzer",label:`${name} (${ROLLEN[r.rolle]?.[0]||""})${r.aktiv===false?" – deaktiviert":""}`});
-    if(first){login(id);ud={edit:null,msg:"ok:Dein Konto ist angelegt. Lege jetzt die weiteren Benutzer an."};$("#imp").hidden=false;return renderUsers()}
+    if(first){if(SERVER){me=id;renderLogin()}else login(id);ud={edit:null,msg:SERVER?"ok:Du bist als Administrator eingerichtet. Lege jetzt die weiteren Benutzer mit ihren E-Mail-Adressen an. Sie registrieren sich dann selbst mit dieser Adresse.":"ok:Dein Konto ist angelegt. Lege jetzt die weiteren Benutzer an."};$("#imp").hidden=false;return renderUsers()}
     s.edit=null;s.msg=`ok:${name} gespeichert.`;renderUserChip();return renderUsers()}}
-document.addEventListener("click",e=>{if(e.target.closest("#userChip"))openUsers()});
+document.addEventListener("click",e=>{if(e.target.closest("#userChip"))openUsers();const s=e.target.closest("[data-srv]");if(s){if(s.dataset.srv==="out")serverLogout();else{$("#login").hidden=true;document.body.classList.remove("locked");ud={edit:"new",msg:""};$("#imp").hidden=false;renderUsers()}}});
 
 /* ---------- Merkliste: Personen & Firmen zum Auswählen ----------
    Die Vorschläge werden aus den vorhandenen Daten gebildet (Aufträge, Wartung, Termine, Schlüssel, Prüfungen)
    und reisen deshalb mit Sicherung und Abgleich automatisch mit. */
-const MEM_SEL='[data-rf="zust"],[data-rf="gemeldet"],[data-rf="dienst"],[data-rf="firma"],[data-rf="partner"],#sg-name,#hx-von,#ka-an,#ka-firma,#ka-von,#kr-von,#f-bearbeiter,[data-prf="pruefer"]';
+const MEM_SEL='[data-rf="zust"],[data-rf="gemeldet"],[data-rf="dienst"],[data-rf="firma"],[data-rf="partner"],#sg-name,#hx-von,#ka-an,#ka-firma,#ka-von,#kr-von,[data-prf="pruefer"]';
 const MEM_HIDE_KEY=APP_ID+"-merkliste-aus";
 function memHidden(){try{return new Set(JSON.parse(localStorage.getItem(MEM_HIDE_KEY)||"[]"))}catch(e){return new Set()}}
 function memSetHidden(h){try{localStorage.setItem(MEM_HIDE_KEY,JSON.stringify([...h]))}catch(e){}}
@@ -2627,8 +2848,14 @@ function fixTicketNumbers(){const by={};let n=0;
   Object.values(by).filter(g=>g.length>1).forEach(g=>{g.sort((a,b)=>(a[1].log?.[0]?.at||0)-(b[1].log?.[0]?.at||0)||String(a[0]).localeCompare(String(b[0])));
     g.slice(1).forEach(([id,t])=>{const old=t.nr;t.nr=nextTicketNr();addLog(t,`Auftrags-Nr. ${old} war doppelt vergeben (iPad/PC) – neu: ${t.nr}`);cTouch("auftraege",id);n++})});
   if(n)setSave("ok",`${n} doppelte Auftragsnummer${n>1?"n":""} neu vergeben`);return n}
+/* Ansprechpartner aus der Liegenschaft übernehmen. Von Hand geänderte Angaben bleiben stehen:
+   überschrieben wird nur, was leer ist oder noch dem Wert der vorher gewählten Liegenschaft entspricht. */
+const KONTAKT_FL=[["kontakt","leitung"],["kontakt2","stvLeitung"],["kTel","telefon"],["kMail","email"]];
+function fillKontakt(r,oldLieg){const o=r&&objs.get(r.lieg),old=oldLieg&&objs.get(oldLieg);if(!o&&!old)return false;let ch=false;
+  KONTAKT_FL.forEach(([k,ok])=>{const cur=String(r[k]||"").trim(),prev=old?String(old[ok]||"").trim():"";
+    if(cur&&cur!==prev)return;const nv=o?String(o[ok]||"").trim():"";if(nv===cur)return;if(nv)r[k]=nv;else delete r[k];ch=true});return ch}
 function createTicket(data,logTxt,fixedId){
-  const id=fixedId||newRecId("auftraege");const t=Object.assign(MODS.auftraege.defaults(),data);if(meName()&&!t.angelegtVon){t.angelegtVon=meName();t.angelegtAm=Date.now()}
+  const id=fixedId||newRecId("auftraege");const t=Object.assign(MODS.auftraege.defaults(),data);if(t.lieg)fillKontakt(t,null);if(meName()&&!t.angelegtVon){t.angelegtVon=meName();t.angelegtAm=Date.now()}
   if(logTxt)t.log=[{at:Date.now(),t:logTxt}];
   C.auftraege.map.set(id,t);cTouch("auftraege",id);
   if(t.titel)histOpen["rec:auftraege:"+id]={id:histAdd(Object.assign({act:"angelegt",fields:[],note:logTxt||""},recInfo("auftraege",id,t))),at:Date.now()};
@@ -2649,11 +2876,15 @@ function filtered(m){
   const M=MODS[m],st=MS[m],q=st.q.trim().toLowerCase();
   return recs(m).map(([id,r])=>Object.assign({_id:id},r)).filter(r=>{
     if(st.lieg&&r.lieg!==st.lieg)return false;
+    if(st.bez&&normQ(r.bez||"")!==normQ(st.bez))return false;
     if(M.filter&&!M.filter.fn(r,st.f))return false;
     if(M.month&&st.month&&!(r.datum||"").startsWith(st.month))return false;
     if(q&&!JSON.stringify([r.nr,r.inv,r.titel,r.bez,r.text,r.zust,r.dienst,r.ort,r.kat,liegShort(r.lieg),r.herst,r.typ,r.partner,r.versorger,r.art,uName(r.tech),uName(r.bearb),(r.ausgaben||[]).map(a=>a.an)]).toLowerCase().includes(q))return false;
     return true}).sort(M.sort);
 }
+/* Merkliste: alle bisher angelegten Wartungs-/Prüfungsbezeichnungen (mit Anzahl) */
+function wartBezList(){const m=new Map();recs("wartung").forEach(([,r])=>{const b=String(r.bez||"").trim();if(!b)return;const k=normQ(b),x=m.get(k);if(x)x.n++;else m.set(k,{b,n:1})});
+  return [...m.values()].sort((a,b)=>a.b.localeCompare(b.b,"de"))}
 function monthOpts(sel){const ms=new Set([today().slice(0,7)]);recs("taetig").forEach(([,r])=>{if(r.datum)ms.add(r.datum.slice(0,7))});
   return `<option value="">Alle Monate</option>`+[...ms].sort().reverse().map(m=>`<option value="${m}"${m===sel?" selected":""}>${new Date(m+"-01").toLocaleDateString("de-DE",{month:"long",year:"numeric"})}</option>`).join("")}
 function listHTML(m){
@@ -2665,6 +2896,7 @@ function listHTML(m){
       <div class="actions">${m==="wartung"?`<button class="btn" type="button" data-mact="tpl">Vorlagen</button>`:""}${m==="auftraege"?`<button class="btn" type="button" data-mact="mailimp">Aus E-Mail</button><button class="btn" type="button" data-mact="newproj">+ Projekt</button>`:""}${m==="taetig"?`<button class="btn" type="button" data-mact="termimp">Aus E-Mail / Einladung</button>`:""}${canSave()?`<button class="btn" type="button" data-mact="pdf">PDF</button>`:""}${(m==="anlagen"||m==="schluessel"||m==="zaehler")&&rows.length?`<button class="btn" type="button" data-mact="qr">QR-Etiketten</button>`:""}<button class="btn" type="button" data-mact="csv">CSV-Export</button><button class="btn pri" type="button" data-mact="new">+ ${M.single}</button></div></div>
     <div class="mfilter">
       <input type="search" id="mq" placeholder="Suchen …" value="${esc(st.q)}" aria-label="Suchen">
+      ${m==="wartung"?`<select id="mbez" aria-label="Wartung / Prüfung"><option value="">Alle Wartungen / Prüfungen</option>${wartBezList().map(x=>`<option value="${esc(x.b)}"${st.bez&&normQ(st.bez)===normQ(x.b)?" selected":""}>${esc(x.b)} (${x.n})</option>`).join("")}</select>`:""}
       ${liegSelect("mlieg",st.lieg)}
       ${M.filter?`<select id="mf" aria-label="${M.filter.label}">${M.filter.opts.map(([k,l])=>`<option value="${k}"${st.f===k?" selected":""}>${l}</option>`).join("")}</select>`:""}
       ${M.month?`<select id="mmonth" aria-label="Monat">${monthOpts(st.month)}</select>`:""}
@@ -2677,7 +2909,7 @@ function listHTML(m){
 document.addEventListener("input",e=>{const t=e.target;if(!$("#mod")||!$("#mod").contains(t))return;
   if(t.id==="mq"){MS[view].q=t.value;clearTimeout(t._t);t._t=setTimeout(()=>{const pos=t.selectionStart;renderMod();const n=$("#mq");if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}},250)}});
 document.addEventListener("change",e=>{const t=e.target;if(!$("#mod")||!$("#mod").contains(t))return;
-  if(t.id==="mlieg"){MS[view].lieg=t.value;renderMod()}else if(t.id==="mf"){MS[view].f=t.value;renderMod()}else if(t.id==="mmonth"){MS[view].month=t.value;renderMod()}
+  if(t.id==="mlieg"){MS[view].lieg=t.value;renderMod()}else if(t.id==="mbez"){MS[view].bez=t.value;renderMod()}else if(t.id==="mf"){MS[view].f=t.value;renderMod()}else if(t.id==="mmonth"){MS[view].month=t.value;renderMod()}
   else if(t.id==="calm"){calMonth=t.value;renderMod()}else if(t.dataset.rep)repState[t.dataset.rep]=t.value});
 document.addEventListener("click",e=>{
   if(e.target.closest("#imp"))return;
@@ -2701,7 +2933,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches&&e.
 function agendaItems(){
   const it=[];
   tickets().forEach(([id,t])=>{if(OPEN_ST.includes(t.status)&&t.frist)it.push({d:t.frist,type:"Auftrag",cls:"tk",label:`${t.nr} ${t.titel||""}`,lieg:t.lieg,open:`auftraege:${id}`})});
-  recs("wartung").forEach(([id,p])=>{const n=planNext(p);if(n&&!openTicketFor("planId",id)){const u=p.bearb&&C.benutzer&&C.benutzer.map.get(p.bearb);it.push({d:n,type:"Wartung",cls:"wt",label:`${u?initials(u)+": ":""}${p.bez||"Wartung"}`,lieg:p.lieg,open:`wartung:${id}`})}});
+  recs("wartung").forEach(([id,p])=>{const n=planNext(p);if(n&&!openTicketFor("planId",id)){const u=p.bearb&&C.benutzer&&C.benutzer.map.get(p.bearb),e=planEnd(p);
+    it.push(Object.assign({d:e!==n&&n<today()&&e>=today()?today():n,type:"Wartung",cls:"wt",label:`${u?initials(u)+": ":""}${p.bez||"Wartung"}${e!==n?` (bis ${fmtDate(e)})`:""}`,lieg:p.lieg,open:`wartung:${id}`},e!==n?{start:n,end:e}:{}))}});
   recs("schluessel").forEach(([id,k])=>keyOpen(k).forEach(a=>{if(a.bis)it.push({d:a.bis,type:"Schlüssel",cls:"ks",label:`Rückgabe ${k.bez||k.nr}: ${a.an}`,lieg:k.lieg,open:`schluessel:${id}`})}));
   recs("vertraege").forEach(([id,v])=>{if(v.status==="beendet")return;const k=vtKuend(v),e=vtEnde(v);
     if(k&&daysUntil(k)>=-7)it.push({d:k,type:"Vertrag",cls:"vt",label:`Kündigen bis: ${v.bez||"Vertrag"}${v.partner?" ("+v.partner+")":""}`,lieg:v.lieg,open:`vertraege:${id}`});
@@ -2725,11 +2958,11 @@ function dashHTML(){
   const tile=(l,v,sub,cls,go)=>`<button type="button" class="tile ${cls||""}" data-view="${go}"><span class="tl">${l}</span><span class="tv">${v}</span><span class="ts">${sub}</span></button>`;
   return `<section class="dash">
     <div class="mhead"><div><h1>Übersicht</h1><p class="note">${new Date().toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long",year:"numeric"})} · ${objs.size} Liegenschaften · <span title="Stand der App">Version ${FMS_VERSION}</span></p></div>
-      <div class="actions"><a class="btn" href="Bedienungsanleitung.html" target="_blank" rel="noopener" title="Bedienungsanleitung öffnen">Anleitung</a>${PWA?`<button class="btn" type="button" data-sy="open" title="Letzter Abgleich: ${syncWhen()}">Abgleichen</button>`:""}<button class="btn" type="button" data-mact="ics" title="Alle Fristen der nächsten 13 Monate mit Erinnerung für iPhone-, iPad- oder Outlook-Kalender">Fristen → Kalender</button><button class="btn" type="button" data-mact="mailimp">Aus E-Mail</button><button class="btn pri" type="button" data-mact="new" data-quick="1">+ Auftrag</button></div></div>
+      <div class="actions"><a class="btn" href="Bedienungsanleitung.html" target="_blank" rel="noopener" title="Bedienungsanleitung öffnen">Anleitung</a>${PWA&&mode==="local"?`<button class="btn" type="button" data-sy="open" title="Letzter Abgleich: ${syncWhen()}">Abgleichen</button>`:""}<button class="btn" type="button" data-mact="ics" title="Alle Fristen der nächsten 13 Monate mit Erinnerung für iPhone-, iPad- oder Outlook-Kalender">Fristen → Kalender</button><button class="btn" type="button" data-mact="mailimp">Aus E-Mail</button><button class="btn pri" type="button" data-mact="new" data-quick="1">+ Auftrag</button></div></div>
     ${bkBannerHTML()}
     <div class="tiles">
-      ${tile("Offene Aufträge",ot.length,[tov?`${tov} überfällig`:"keine überfällig",userMode()?`${ot.filter(([,t])=>!t.bearb).length} nicht angenommen`:""].filter(Boolean).join(" · "),tov?"crit":"","auftraege")}
-      ${tile("Wartung & Prüfungen",pdue,`fällig in 30 Tagen${userMode()&&pdue?` · ${plans.filter(([,p])=>{const n=planNext(p);return n&&daysUntil(n)<=30&&!p.bearb}).length} nicht angenommen`:""}${pmiss?` · ${pmiss} ohne Termin`:""}`,pdue||pmiss?"warn":"","wartung")}
+      ${tile("Offene Aufträge",ot.length,[newCount()?`<b>${newCount()} neu seit deinem letzten Besuch</b>`:"",tov?`${tov} überfällig`:"keine überfällig",userMode()?`${ot.filter(([,t])=>!t.bearb&&!t.extern).length} nicht angenommen`:"",ot.some(([,t])=>t.extern)?`${ot.filter(([,t])=>t.extern).length} bei Fremdfirmen`:""].filter(Boolean).join(" · "),tov?"crit":"","auftraege")}
+      ${tile("Wartung & Prüfungen",pdue,`fällig in 30 Tagen${userMode()&&pdue?` · ${plans.filter(([,p])=>{const n=planNext(p);return n&&daysUntil(n)<=30&&!p.bearb&&!p.extern}).length} nicht angenommen`:""}${pmiss?` · ${pmiss} ohne Termin`:""}`,pdue||pmiss?"warn":"","wartung")}
       ${tile("Mängel aus Begehung",maengel,"Zustand 3 und 4",maengel?"warn":"","lieg")}
       ${tile("Leitern & Tritte",ladBad,`von ${lad} offen / gesperrt`,ladBad?"crit":"","lieg")}
       ${tile("Schlüssel ausgegeben",kOut,kOver?`${kOver} Rückgabe überfällig`:"keine überfällig",kOver?"crit":"","schluessel")}
@@ -2765,7 +2998,7 @@ function calHTML(ag){
 
 /* ---------- Datensatz bearbeiten ---------- */
 let recDlg=null; // {m,id,isNew,ui:{}}
-function newRec(m,pre){if(m==="vertraege"&&!can("vertraege"))return denied("Verträge anlegen dürfen nur Verwaltung und Administratoren");const id=newRecId(m);const r=Object.assign(MODS[m].defaults(),pre||{});if(meName()){r.angelegtVon=meName();r.angelegtAm=Date.now()}C[m].map.set(id,r);cTouch(m,id);openRec(m,id,true)}
+function newRec(m,pre){if(m==="vertraege"&&!can("vertraege"))return denied("Verträge anlegen dürfen nur Verwaltung und Administratoren");const id=newRecId(m);const r=Object.assign(MODS[m].defaults(),pre||{});if(m==="auftraege"&&r.lieg)fillKontakt(r,null);if(meName()){r.angelegtVon=meName();r.angelegtAm=Date.now()}C[m].map.set(id,r);cTouch(m,id);openRec(m,id,true)}
 function openRec(m,id,isNew){if(!C[m].map.has(id))return;recDlg={m,id,isNew:!!isNew,ui:{}};$("#imp").hidden=false;renderRec();
   if(isNew){const f=document.querySelector("#imp [data-rf]:not([disabled])");if(f&&f.tagName==="INPUT"&&!f.readOnly)f.focus();else{const g=document.querySelector('#imp [data-rf="titel"],#imp [data-rf="bez"],#imp [data-rf="text"]');if(g)g.focus()}}}
 function recField(f,r){
@@ -2775,12 +3008,15 @@ function recField(f,r){
   else if(f.t==="area")inp=`<textarea ${a} placeholder="${esc(f.ph||"")}">${esc(v)}</textarea>`;
   else if(f.t==="sel")inp=`<select ${a}>${f.o.map(x=>`<option value="${esc(x)}"${String(v)===x?" selected":""}>${esc(f.ol?f.ol[x]:(x||"–"))}</option>`).join("")}</select>`;
   else if(f.t==="status")inp=`<select ${a}>${Object.entries(A_STATUS).map(([k,s])=>`<option value="${k}"${v===k?" selected":""}${k==="erledigt"&&v!=="erledigt"?" disabled":""}>${s[0]}${k==="erledigt"&&v!=="erledigt"?" (über Abzeichnen)":""}</option>`).join("")}</select>`;
-  else if(f.t==="lieg")inp=`<select ${a}><option value="">– keine –</option>${sorted().map(([k,o])=>`<option value="${k}"${v===k?" selected":""}>${esc((o.nr?o.nr+" ":"")+(o.name||"Ohne Namen"))}</option>`).join("")}</select>`;
+  else if(f.t==="lieg")inp=`<select ${a}><option value="">– keine –</option>${recDlg&&recDlg.m==="wartung"&&sorted().length>1?`<option value="__multi">▸ Mehrere / alle Liegenschaften …</option>`:""}${sorted().map(([k,o])=>`<option value="${k}"${v===k?" selected":""}>${esc((o.nr?o.nr+" ":"")+(o.name||"Ohne Namen"))}</option>`).join("")}</select>`;
   else if(f.t==="anlage"){const list=recs("anlagen").filter(([,x])=>!r.lieg||x.lieg===r.lieg);inp=`<select ${a}><option value="">– keine –</option>${list.map(([k,x])=>`<option value="${k}"${v===k?" selected":""}>${esc((x.inv?x.inv+" ":"")+(x.bez||""))}</option>`).join("")}</select>`}
   else if(f.t==="user"){const opts=activeUsers();inp=`<select ${a}><option value="">– niemand –</option>${opts.map(([k,u])=>`<option value="${esc(k)}"${v===k?" selected":""}>${esc(u.name)}</option>`).join("")}${v&&!opts.some(([k])=>k===v)?`<option value="${esc(v)}" selected>${esc(uName(v)||"(nicht mehr aktiv)")}</option>`:""}</select>`}
   else if(f.t==="date")inp=`<input type="date" ${a} value="${esc(v)}">`;
   else if(f.t==="time")inp=`<input type="time" ${a} value="${esc(v)}">`;
   else if(f.t==="num")inp=`<input inputmode="decimal" ${a} value="${esc(v)}" placeholder="0">`;
+  else if(f.t==="tel"||f.t==="mail"){const link=v?(f.t==="tel"?`tel:${String(v).replace(/[^\d+]/g,"")}`:`mailto:${v}${r.nr||r.titel?"?subject="+encodeURIComponent([r.nr,r.titel].filter(Boolean).join(" ")):""}`):"";
+    return `<div class="fld${f.wide?" wide":""}"><label for="${id}">${f.l}${link?` <a class="flink" href="${esc(link)}">${f.t==="tel"?"anrufen":"schreiben"}</a>`:""}</label><input type="${f.t==="tel"?"tel":"email"}" ${a} value="${esc(v)}" placeholder="${esc(f.ph||"")}"></div>`}
+  else if(f.dl){const opts=f.dl();inp=`<input ${a} value="${esc(v)}" placeholder="${esc(f.ph||"")}" list="dl-${f.k}" autocomplete="off"><datalist id="dl-${f.k}">${opts.map(o=>`<option value="${esc(o)}">`).join("")}</datalist>`}
   else inp=`<input ${a} value="${esc(v)}" placeholder="${esc(f.ph||"")}">`;
   return `<div class="fld${f.wide?" wide":""}"><label for="${id}">${f.l}</label>${inp}</div>`;
 }
@@ -2793,7 +3029,7 @@ function renderRec(){
       <button class="x" type="button" data-rd="close" aria-label="Schließen">×</button></div>
     <div class="dlg-b">
       ${locked?`<div class="lock">${roV?"Verträge können nur Verwaltung und Administratoren ändern.":"Erledigt und abgezeichnet. Die Angaben sind schreibgeschützt."}</div>`:""}
-      <fieldset class="form plain"${locked?" disabled":""}>${M.fields.filter(f=>!f.only||(r.typ||"auftrag")===f.only).map(f=>recField(f,r)).join("")}</fieldset>
+      <fieldset class="form plain"${locked?" disabled":""}>${M.fields.filter(f=>(!f.only||(r.typ||"auftrag")===f.only)&&(!f.when||f.when(r))).map(f=>recField(f,r)).join("")}</fieldset>
       ${M.photos&&fotosOn()?recPhotos(r):""}
       ${extras}
     </div>
@@ -2809,21 +3045,51 @@ function recPhotos(r){const fs=r.fotos||[];
     ${recDlg.ui.fview?`<div class="big"><img data-img="${esc(recDlg.ui.fview)}" alt="Foto groß"><div><button class="btn sm" type="button" data-rd="fclose">Ansicht schließen</button></div></div>`:""}</div>`}
 function logHTML(r){const l=(r.log||[]).slice().reverse();return `<div class="fld wide"><span class="lbl">Verlauf</span>
   <div class="logadd"><input id="logIn" placeholder="Notiz zum Auftrag hinzufügen …"><button class="btn sm" type="button" data-rd="log">Hinzufügen</button></div>
-  <ul class="log">${l.map(x=>`<li><span class="mono">${new Date(x.at).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"})}</span>${esc(x.t)}</li>`).join("")}</ul></div>`}
+  <ul class="log">${l.map(x=>`<li><span class="mono">${new Date(x.at).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"})}</span>${esc(x.t)}${x.who&&!String(x.t).includes(x.who)?` <small class="lwho">– ${esc(x.who)}</small>`:""}</li>`).join("")}</ul></div>`}
 /* Auftrag annehmen: damit nicht zwei Personen dasselbe tun */
-function claimHTML(r){if(!userMode()||!OPEN_ST.includes(r.status))return "";const when=r.bearbAm?new Date(r.bearbAm).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"}):"";
+/* Vergabe an Fremdfirma / Dienstleister – Platzhalter ohne FMS-Konto. Die Firma vereinbart den Termin selbst,
+   die Fertigmeldung (mit Arbeitsnachweis/Prüfprotokoll) trägt jemand aus FMS ein. */
+function extCell(r){return `<span class="stp st-ext">Fremdfirma</span> ${esc(r.extern.name)}${r.extern.kontakt?`<small>${esc(r.extern.kontakt)}</small>`:""}`}
+function firmNames(){const s=new Set(),add=v=>{v=String(v||"").trim();if(v)s.add(v)};
+  tickets().forEach(([,t])=>{add(t.zust);add(t.extern&&t.extern.name)});recs("wartung").forEach(([,p])=>{add(p.dienst);add(p.extern&&p.extern.name)});
+  return [...s].sort((a,b)=>a.localeCompare(b,"de"))}
+function extBox(r,what){const x=r.extern;if(!x)return "";const when=x.am?new Date(x.am).toLocaleDateString("de-DE"):"";
+  return `<div class="claim ext"><span><span class="av sm avext">FF</span> <b>Vergeben an ${esc(x.name)}</b>${x.kontakt?` · ${esc(x.kontakt)}`:""}<small class="vtip">Fremdfirma ohne FMS-Zugang${x.von?`, beauftragt von ${esc(x.von)}`:""}${when?" am "+when:""}. Die Firma stimmt den Termin selbst mit der Einrichtung ab. Ihre Fertigmeldung ${what}.</small></span>${can("assign")?`<button class="btn sm" type="button" data-rd="exback">Vergabe zurücknehmen</button>`:""}</div>`}
+function extAssignHTML(r,def){if(!can("assign")||r.extern)return "";
+  return `<details class="exassign"><summary>An Fremdfirma / Dienstleister vergeben …</summary><div class="exrow"><input id="exName" list="exNames" value="${esc(def||"")}" placeholder="Firma, z. B. Elektro Müller" autocomplete="off" aria-label="Firma"><datalist id="exNames">${firmNames().map(n=>`<option value="${esc(n)}">`).join("")}</datalist><input id="exKontakt" placeholder="Ansprechpartner / Telefon (optional)" aria-label="Ansprechpartner"><button class="btn sm pri" type="button" data-rd="exassign">Vergeben</button></div></details>`}
+function tkDocsHTML(r){const ds=r.docs||[];
+  return `<div class="fld wide"><span class="lbl">Nachweise und Unterlagen (Arbeitsnachweise, Prüfprotokolle …)</span>${ds.length?`<div class="nwdocs">${ds.map(d=>`<span class="nwdoc"><button class="btn sm" type="button" data-wd="open" data-id="${esc(d.id)}" data-name="${esc(d.name)}">${DOCI}${esc(d.name)}</button>${can("delete")?`<button class="x" type="button" data-rd="tkdel" data-id="${esc(d.id)}" aria-label="Nachweis löschen">×</button>`:""}</span>`).join("")}</div>`:`<p class="note" style="margin:0">Noch keine.</p>`}
+    <div style="margin-top:6px"><label class="btn sm" for="tkFile">${DOCI}${recDlg.ui.tkbusy?"Wird gespeichert …":"Nachweis hinzufügen"}</label><input type="file" id="tkFile" accept="application/pdf,.pdf,image/*" multiple hidden></div></div>`}
+async function tkAddFiles(files){if(!files.length||!recDlg)return;const {m,id}=recDlg,dlg=recDlg;dlg.ui.tkbusy=true;renderRec();let docs=[];
+  try{docs=await nwStore(files)}catch(e){setSave("err",e&&e.code==="quota_exceeded"?"Der Speicher ist voll.":"Nachweis konnte nicht gespeichert werden")}
+  dlg.ui.tkbusy=false;const r=C[m].map.get(id);if(r&&docs.length){r.docs=(r.docs||[]).concat(docs);addLog(r,`Nachweis hinzugefügt: ${docs.map(d=>d.name).join(", ")}`);cTouch(m,id);
+    histAdd(Object.assign({act:"Nachweis hinzugefügt",note:docs.map(d=>d.name).join(", ")},recInfo(m,id,r)));setSave("ok","Nachweis gespeichert")}
+  if(recDlg===dlg)renderRec()}
+function claimHTML(r){if(!OPEN_ST.includes(r.status))return "";
+  if(r.extern)return extBox(r,"trägst du unten unter „Fertigmeldung der Fremdfirma“ ein, gern mit Arbeitsnachweis");
+  if(!userMode())return extAssignHTML(r,r.zust);
+  const asg=can("assign")?`<div class="assign"><label for="asgSel">Zuweisen an</label><select id="asgSel"><option value="">– Person wählen –</option>${activeUsers().map(([k,u])=>`<option value="${esc(k)}"${r.bearb===k?" selected":""}>${esc(u.name)} (${esc(ROLLEN[u.rolle]?.[0]||"")})</option>`).join("")}</select><button class="btn sm" type="button" data-rd="assign">Zuweisen</button></div>`:"";
+  return claimBox(r)+asg+extAssignHTML(r,r.zust)}
+function claimBox(r){const when=r.bearbAm?new Date(r.bearbAm).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"}):"",by=r.zugewiesenVon&&r.zugewiesenVon!==uName(r.bearb)?r.zugewiesenVon:"";
   if(!r.bearb)return `<div class="claim free"><span><b>Noch nicht angenommen.</b> Wer den Auftrag übernimmt, nimmt ihn an. Die anderen sehen dann, dass er vergeben ist.</span><button class="btn pri" type="button" data-rd="claim">Auftrag annehmen</button></div>`;
-  if(r.bearb===me)return `<div class="claim mine"><span><span class="av sm" style="background:${esc(uColor(me))}">${esc(initials(meU()))}</span> <b>Du bearbeitest diesen Auftrag</b>${when?" (angenommen "+when+")":""}.</span><button class="btn sm" type="button" data-rd="release">Wieder abgeben</button></div>`;
-  return `<div class="claim taken"><span><span class="av sm" style="background:${esc(uColor(r.bearb))}">${esc(initials(C.benutzer.map.get(r.bearb)||{name:"?"}))}</span> <b>Angenommen von ${esc(uName(r.bearb)||"(nicht mehr aktiv)")}</b>${when?" am "+when:""}.</span><button class="btn sm" type="button" data-rd="takeover">Selbst übernehmen</button></div>`}
+  if(r.bearb===me)return `<div class="claim mine"><span><span class="av sm" style="background:${esc(uColor(me))}">${esc(initials(meU()))}</span> <b>${by?`Dir zugewiesen von ${esc(by)}`:"Du bearbeitest diesen Auftrag"}</b>${when?(by?" am ":" (angenommen ")+when+(by?"":")"):""}.</span><button class="btn sm" type="button" data-rd="release">Wieder abgeben</button></div>`;
+  return `<div class="claim taken"><span><span class="av sm" style="background:${esc(uColor(r.bearb))}">${esc(initials(C.benutzer.map.get(r.bearb)||{name:"?"}))}</span> <b>${by?"Zugewiesen an":"Angenommen von"} ${esc(uName(r.bearb)||"(nicht mehr aktiv)")}</b>${by?` (von ${esc(by)})`:""}${when?" am "+when:""}.${VT_TIP(uName(r.bearb)||"die Person")}</span><button class="btn sm" type="button" data-rd="takeover">Selbst übernehmen</button></div>`}
 function ticketExtras(r,id){
   const plan=r.planId&&C.wartung.map.get(r.planId);
   let sign;
   if(r.status==="erledigt"&&r.abschluss){const a=r.abschluss;
-    sign=`<div class="signbox done"><h3>Abgezeichnet</h3><dl class="meta"><div><dt>Erledigt am</dt><dd>${fmtDate(a.datum)}</dd></div><div><dt>Abgezeichnet von</dt><dd>${esc(a.name)}</dd></div><div><dt>Zeitpunkt</dt><dd>${new Date(a.at).toLocaleString("de-DE")}</dd></div></dl>
+    sign=`<div class="signbox done"><h3>${a.extern?"Erledigt durch Fremdfirma":"Abgezeichnet"}</h3><dl class="meta"><div><dt>Erledigt am</dt><dd>${fmtDate(a.datum)}</dd></div><div><dt>${a.extern?"Erledigt durch":"Abgezeichnet von"}</dt><dd>${esc(a.name)}${a.vertretung?`<small>in Vertretung für ${esc(a.vertretung)}</small>`:""}${a.extern&&a.erfasst?`<small>Fertigmeldung erfasst von ${esc(a.erfasst)}</small>`:""}</dd></div><div><dt>Zeitpunkt</dt><dd>${new Date(a.at).toLocaleString("de-DE")}</dd></div></dl>
       ${a.bericht?`<p>${esc(a.bericht)}</p>`:""}${a.sig?(a.sig.startsWith("data:")?`<img class="sigimg" src="${a.sig}" alt="Unterschrift">`:`<img class="sigimg" data-img="${esc(a.sig)}" alt="Unterschrift">`):""}
       <div class="actions"><button class="btn sm pri" type="button" data-rd="tdoc">Auftragsbericht PDF</button>${PRINT_OK?`<button class="btn sm" type="button" data-rd="tprint">Drucken</button>`:""}
       <button class="btn sm ghost" type="button" data-rd="${recDlg.ui.reopen?"reopenok":"reopen"}">${recDlg.ui.reopen?"Wirklich wieder öffnen?":"Wieder öffnen"}</button></div></div>`}
   else if(r.status==="storniert")sign="";
+  else if(r.extern){sign=`<div class="signbox"><h3>Fertigmeldung der Fremdfirma eintragen</h3>
+      <div class="form plain"><div class="fld"><label for="ex-datum">Erledigt am</label><input type="date" id="ex-datum" value="${today()}"></div>
+      <div class="fld"><label for="ex-name">Erledigt durch (Firma)</label><input id="ex-name" value="${esc(r.extern.name)}"></div>
+      <div class="fld wide"><label for="ex-ber">Was wurde gemacht? (laut Fertigmeldung)</label><textarea id="ex-ber" placeholder="z. B. laut Arbeitsnachweis Nr. 1234: Thermostat getauscht"></textarea></div>
+      <div class="fld wide"><label for="ex-files">Arbeitsnachweis / Prüfprotokoll anhängen (PDF oder Foto)</label><input type="file" id="ex-files" accept="application/pdf,.pdf,image/*" multiple></div></div>
+      <p class="note" style="margin:0 0 8px">Keine Unterschrift nötig – du wirst als „erfasst von“ vermerkt.</p>
+      <div class="actions" style="justify-content:flex-end"><button class="btn pri" type="button" data-rd="exdone"${recDlg.busy?" disabled":""}>${recDlg.busy?"Wird gespeichert …":"Als erledigt eintragen"}</button></div></div>`}
   else{let def=meName();if(!def)try{def=JSON.parse(localStorage.getItem("begehung-pruefer")||"{}").pruefer||""}catch(e){}
     sign=`<div class="signbox"><h3>Erledigt melden und abzeichnen</h3>
       <div class="form plain"><div class="fld"><label for="sg-datum">Erledigt am</label><input type="date" id="sg-datum" value="${today()}"></div>
@@ -2833,7 +3099,7 @@ function ticketExtras(r,id){
       <div class="actions" style="justify-content:space-between"><span class="note" id="sgHint"></span><button class="btn pri" type="button" data-rd="sign" id="sgBtn" disabled>Abzeichnen</button></div></div>`}
   const orig=r.mail?`<details class="origmail"><summary>Original-E-Mail anzeigen</summary><pre>${esc(r.mail)}</pre></details>`:"";
   sign=claimHTML(r)+sign+orig;
-  return `${plan?`<div class="lock">Aus Wartungsplan: <a href="#" data-rd="goto" data-to="wartung:${r.planId}">${esc(plan.bez)}</a>. Beim Abzeichnen wird die Durchführung dort eingetragen.</div>`:""}${sign}${logHTML(r)}`;
+  return `${plan?`<div class="lock">Aus Wartungsplan: <a href="#" data-rd="goto" data-to="wartung:${r.planId}">${esc(plan.bez)}</a>. Beim Abzeichnen wird die Durchführung dort eingetragen.</div>`:""}${sign}${tkDocsHTML(r)}${logHTML(r)}`;
 }
 function termExtras(r,id){const cf=tConflicts(id,r);
   return `${cf.length?`<div class="lock" style="display:block">Zur Info: ${esc(uName(r.tech))} ist im selben Zeitraum außerdem eingeplant:${cf.map(([k,t])=>`<br>· <a href="#" data-rd="goto" data-to="taetig:${esc(k)}">${esc(fmtDate(t.datum)+(tEnd(t)!==t.datum?"–"+fmtDate(tEnd(t)):"")+(t.zeit?" "+tZeit(t):"")+" "+(MODS.taetig.title(t)||""))}</a>${t.lieg?" ("+esc(liegShort(t.lieg))+")":""}`).join("")}</div>`:""}
@@ -2841,19 +3107,133 @@ function termExtras(r,id){const cf=tConflicts(id,r);
     ${r.mail?`<details class="origmail"><summary>Original anzeigen (${esc(r.quelle||"E-Mail")})</summary><pre>${esc(r.mail)}</pre></details>`:""}`;
 }
 /* Wartung/Prüfung annehmen – gilt für die aktuelle Fälligkeit; mit „Durchführung speichern“ wird sie wieder frei für die nächste */
-function planClaimHTML(r){if(!userMode()||!planNext(r))return "";const when=r.bearbAm?new Date(r.bearbAm).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"}):"",due=fmtDate(planNext(r));
+function planClaimHTML(r){if(!planNext(r))return "";if(r.extern)return extBox(r,"trägst du unten unter „Durchführung eintragen“ ein, mit Prüfbericht als Nachweis");
+  if(!userMode())return extAssignHTML(r,r.dienst);return planClaimBox(r)+extAssignHTML(r,r.dienst)}
+function planClaimBox(r){const when=r.bearbAm?new Date(r.bearbAm).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"}):"",due=fmtDate(planNext(r));
   if(!r.bearb)return `<div class="claim free"><span><b>Fälligkeit ${due}: noch nicht angenommen.</b> Wer sich darum kümmert (selbst prüfen oder Firma beauftragen), nimmt sie an.</span><button class="btn pri" type="button" data-rd="pclaim">Übernehmen</button></div>`;
   if(r.bearb===me)return `<div class="claim mine"><span><span class="av sm" style="background:${esc(uColor(me))}">${esc(initials(meU()))}</span> <b>Du kümmerst dich um die Fälligkeit ${due}</b>${when?" (übernommen "+when+")":""}.</span><button class="btn sm" type="button" data-rd="prelease">Wieder abgeben</button></div>`;
-  return `<div class="claim taken"><span><span class="av sm" style="background:${esc(uColor(r.bearb))}">${esc(initials(C.benutzer.map.get(r.bearb)||{name:"?"}))}</span> <b>${esc(uName(r.bearb)||"(nicht mehr aktiv)")} kümmert sich</b> um die Fälligkeit ${due}${when?" (seit "+when+")":""}.</span><button class="btn sm" type="button" data-rd="ptakeover">Selbst übernehmen</button></div>`}
-function planExtras(r,id){
-  const n=planNext(r),open=openTicketFor("planId",id),all=tickets().filter(([,t])=>t.planId===id);
-  return `${planClaimHTML(r)}<dl class="meta"><div><dt>Nächste Fälligkeit</dt><dd>${n?dueChip(n):"Datum „Zuletzt durchgeführt“ fehlt"}</dd></div>${open?`<div><dt>Früher automatisch angelegter Auftrag</dt><dd><a href="#" data-rd="goto" data-to="auftraege:${open[0]}">${esc(open[1].nr)}</a> (noch offen)</dd></div>`:""}</dl>
-   <div class="signbox"><h3>Durchführung eintragen</h3><div class="form plain">
+  return `<div class="claim taken"><span><span class="av sm" style="background:${esc(uColor(r.bearb))}">${esc(initials(C.benutzer.map.get(r.bearb)||{name:"?"}))}</span> <b>${esc(uName(r.bearb)||"(nicht mehr aktiv)")} kümmert sich</b> um die Fälligkeit ${due}${when?" (seit "+when+")":""}.${VT_TIP(uName(r.bearb)||"die Person")}</span><button class="btn sm" type="button" data-rd="ptakeover">Selbst übernehmen</button></div>`}
+/* Eine Wartung für mehrere/alle Liegenschaften anlegen – Termin je Liegenschaft einzeln (Terminfindung) */
+function planMultiHTML(r){const ml=recDlg.ui.multi,L=sorted(),n=L.filter(([k])=>ml.sel[k]).length;
+  return `<div class="signbox" id="mlBox"><h3>Für mehrere Liegenschaften anlegen</h3>
+    <p class="note" style="margin:0 0 8px">Die Angaben oben (Bezeichnung, Gewerk, Intervall, Ausführung, Dienstleister, Auftrags-Nr., Kostenstelle …) werden für jede gewählte Liegenschaft übernommen. Den <b>nächsten Termin</b> trägst du je Liegenschaft ein – leer lassen, wenn er noch nicht feststeht.</p>
+    <div class="mlbar"><button class="btn sm" type="button" data-rd="mlsel" data-v="1">Alle wählen</button><button class="btn sm" type="button" data-rd="mlsel" data-v="0">Keine</button>
+      <span class="mlall"><label for="mlAll">Gleicher Termin für alle gewählten</label><input type="date" id="mlAll"><button class="btn sm" type="button" data-rd="mlall">Eintragen</button></span></div>
+    <div class="rplist mllist">${L.map(([k,o])=>`<div class="rprow"><label class="mlname"><input type="checkbox" data-ml="${esc(k)}"${ml.sel[k]?" checked":""}> <span>${esc((o.nr?o.nr+" ":"")+(o.name||"Ohne Namen"))}${recs("wartung").some(([,p])=>p.lieg===k&&normQ(p.bez||"")===normQ(r.bez||"")&&normQ(r.bez||""))?` <small>(gleichnamige Wartung vorhanden)</small>`:""}</span></label>
+      <input type="date" data-mld="${esc(k)}" value="${esc(ml.d[k]||"")}" aria-label="Nächster Termin ${esc(o.name||"")}"${ml.sel[k]?"":" disabled"}></div>`).join("")}</div>
+    ${ml.msg?`<div class="msg err">${esc(ml.msg)}</div>`:""}
+    <div class="actions" style="justify-content:space-between;margin-top:10px"><button class="btn" type="button" data-rd="mlcancel">Abbrechen</button><button class="btn pri" type="button" data-rd="mlgo"${n?"":" disabled"}>Für ${n} Liegenschaft${n===1?"":"en"} anlegen</button></div></div>`}
+function planMultiGo(m,id,r){const ml=recDlg.ui.multi,ids=sorted().map(([k])=>k).filter(k=>ml.sel[k]);if(!ids.length)return;
+  if(!String(r.bez||"").trim()){ml.msg="Bitte zuerst oben eine Bezeichnung eintragen.";return renderRec()}
+  const first=ids.includes(r.lieg)?r.lieg:ids[0],skip=["lieg","anlage","termin","terminBis","hist","bearb","bearbAm","zugewiesenVon","letzte","angelegtVon","angelegtAm","lastGen"];
+  const base={};Object.keys(r).forEach(k=>{if(!skip.includes(k))base[k]=clone(r[k])});
+  r.lieg=first;if(r.anlage&&C.anlagen.map.get(r.anlage)?.lieg!==first)delete r.anlage;if(ml.d[first])r.termin=ml.d[first];cTouch(m,id);
+  let c=1;ids.filter(k=>k!==first).forEach(k=>{const nid=newRecId("wartung"),x=Object.assign(MODS.wartung.defaults(),base,{lieg:k,hist:[]});
+    if(ml.d[k])x.termin=ml.d[k];if(meName()){x.angelegtVon=meName();x.angelegtAm=Date.now()}C.wartung.map.set(nid,x);cTouch("wartung",nid);c++});
+  histAdd({act:"angelegt",area:MODS.wartung.label,label:`${r.bez} für ${c} Liegenschaften`,note:ids.map(k=>liegShort(k)+(ml.d[k]?" ("+fmtDate(ml.d[k])+")":"")).join(", ")});
+  recDlg.ui.multi=null;closeImport();setSave("ok",`„${r.bez}“ für ${c} Liegenschaften angelegt`);renderMod()}
+/* ---------- Nachweise (Prüfberichte, Arbeitsnachweise) je Durchführung – über die Jahre chronologisch ---------- */
+let nwDlg=null,wdPending=null;
+const hKey=h=>UNION.hist(h);
+const nwCount=p=>(p.hist||[]).reduce((a,h)=>a+(h.docs||[]).length,0);
+function durchFormHTML(r){return `<div class="form plain">
      <div class="fld"><label for="hx-datum">Durchgeführt am</label><input type="date" id="hx-datum" value="${today()}"></div>
-     <div class="fld"><label for="hx-von">Durch (Firma / Person)</label><input id="hx-von" value="${esc(r.dienst||meName()||"")}" placeholder="Firma / Person"></div>
-     <div class="fld wide"><label for="hx-bem">Ergebnis / Bemerkung</label><input id="hx-bem" placeholder="z. B. ohne Mängel, Prüfbericht liegt vor"></div></div>
-     <div class="actions" style="justify-content:space-between"><button class="btn" type="button" data-rd="mkticket" title="Bei der Prüfung ist ein Defekt aufgefallen – daraus wird ein Auftrag (Reparatur)">Mangel → Auftrag anlegen</button><button class="btn pri" type="button" data-rd="hist">Durchführung speichern</button></div></div>
-   <div class="fld wide"><span class="lbl">Bisherige Durchführungen</span>${(r.hist||[]).length?`<ul class="log">${r.hist.slice().sort((a,b)=>a.datum<b.datum?1:-1).map(h=>`<li><span class="mono">${fmtDate(h.datum)}</span>${esc([h.von,h.bem,h.by&&h.by!==h.von?"erfasst von "+h.by:"",h.auftrag?"Auftrag "+h.auftrag:""].filter(Boolean).join(" · "))}</li>`).join("")}</ul>`:`<p class="note">Noch keine eingetragen.</p>`}</div>
+     <div class="fld"><label for="hx-von">Durch (Firma / Person)</label><input id="hx-von" value="${esc((r.extern&&r.extern.name)||r.dienst||meName()||"")}" placeholder="Firma / Person"></div>
+     <div class="fld wide"><label for="hx-bem">Ergebnis / Bemerkung</label><input id="hx-bem" placeholder="z. B. ohne Mängel, 12 Melder geprüft"></div>
+     <div class="fld wide"><label for="hx-files">Nachweis anhängen (Prüfbericht, Arbeitsnachweis – PDF oder Foto)</label><input type="file" id="hx-files" accept="application/pdf,.pdf,image/*" multiple></div></div>`}
+function durchListHTML(pid,r){const hs=(r.hist||[]).map((h,i)=>Object.assign({_i:i},h)).sort((a,b)=>a.datum<b.datum?1:a.datum>b.datum?-1:0);
+  if(!hs.length)return `<p class="note">Noch keine Durchführungen eingetragen.</p>`;
+  return `<div class="plist nwlist">${hs.map(h=>{const k=esc(hKey(h));return `<div class="prow"><span class="d">${fmtDate(h.datum)}</span><div><b>${esc(h.von||"–")}</b><small>${esc([h.bem,h.bestand,h.by&&h.by!==h.von?"erfasst von "+h.by:"",h.vertretung?"in Vertretung für "+h.vertretung:"",h.auftrag?"Auftrag "+h.auftrag:""].filter(Boolean).join(" · "))}</small>
+    ${(h.protos||[]).length?`<div class="nwdocs">${h.protos.map(q=>`<button class="btn sm" type="button" data-wd="lproto" data-pid="${esc(pid)}" data-sec="${esc(q.sec)}" data-rid="${esc(q.rid)}" data-qid="${esc(q.pid)}" title="Prüfprotokoll aus dem Leiterverzeichnis">${DOCI}Protokoll ${esc(q.label)}${ERG_KURZ[q.erg]?" · "+ERG_KURZ[q.erg]:""}</button>`).join("")}</div>`:""}
+    ${(h.docs||[]).length?`<div class="nwdocs">${h.docs.map(d=>`<span class="nwdoc"><button class="btn sm" type="button" data-wd="open" data-id="${esc(d.id)}" data-name="${esc(d.name)}">${DOCI}${esc(d.name)}</button>${can("delete")?`<button class="x" type="button" data-wd="del" data-pid="${esc(pid)}" data-hk="${k}" data-id="${esc(d.id)}" aria-label="Nachweis löschen">×</button>`:""}</span>`).join("")}</div>`:""}</div>
+    <span></span><div class="actions"><button class="btn sm" type="button" data-wd="add" data-pid="${esc(pid)}" data-hk="${k}">+ Nachweis</button>${can("delete")?`<button class="btn sm ghost danger" type="button" data-wd="hdel" data-pid="${esc(pid)}" data-hk="${k}" data-hi="${h._i}">Löschen</button>`:""}</div></div>`}).join("")}</div>
+    <input type="file" id="wdFile" accept="application/pdf,.pdf,image/*" multiple hidden>`}
+async function nwStore(files){const out=[];
+  for(const f of files){let blob,src;
+    if(f.type==="application/pdf"||/\.pdf$/i.test(f.name)){blob=new Blob([await f.arrayBuffer()],{type:"application/pdf"});src="pdf"}
+    else if(/^image\//.test(f.type)||/\.(jpe?g|png|heic|webp)$/i.test(f.name)){blob=await imagesToPDF([await shrinkDoc(f)],f.name);src="foto"}
+    else continue;
+    const id=await IMG.put(blob,"d"+rid());out.push({id,name:f.name.replace(/\.(pdf|jpe?g|png|heic|webp)$/i,""),size:blob.size,t:Date.now(),src})}
+  return out}
+/* Durchführung eintragen (auch nachträglich für frühere Jahre): nur die neueste beendet Annahme und vereinbarten Termin */
+function addDurch(pid,d){const r=C.wartung.map.get(pid);if(!r)return;const latest=!r.letzte||d.datum>=r.letzte,claimer=r.bearb?uName(r.bearb):"",vt=latest?vertretungFuer(r):"";
+  const lo=ladPlanObj(r),protos=lo?ladProtosFor(r,d.datum).map(q=>({sec:q.sec,rid:q.rid,pid:q.pid,datum:q.datum,label:q.label,erg:q.erg})):[];
+  const bestand=lo&&latest?(()=>{const c=ladCounts(lo);return `Bestand: ${c.lei} Leiter${c.lei===1?"":"n"}, ${c.tri} Tritt${c.tri===1?"":"e"}`})():"";
+  r.hist=(r.hist||[]).concat({datum:d.datum,von:d.von,bem:d.bem,by:meName()||undefined,bearb:latest&&claimer||undefined,vertretung:vt||undefined,bestand:bestand||undefined,protos:protos.length?protos:undefined,docs:d.docs&&d.docs.length?d.docs:undefined});
+  if(latest){r.letzte=d.datum;if(r.termin&&r.termin<=addMonths(d.datum,1)){delete r.termin;delete r.terminBis}if(r.terminBis&&r.terminBis<=d.datum)delete r.terminBis;delete r.bearb;delete r.bearbAm;delete r.extern}cTouch("wartung",pid);
+  histAdd(Object.assign({act:"durchgeführt",note:[fmtDate(d.datum),d.von?"durch "+d.von:"",d.bem,d.docs&&d.docs.length?`${d.docs.length} Nachweis${d.docs.length>1?"e":""}`:"",vt?`erfasst in Vertretung für ${vt}`:""].filter(Boolean).join(" · ")},recInfo("wartung",pid,r)))}
+function readDurchForm(){const datum=$("#hx-datum").value;if(!datum)return null;return {datum,von:$("#hx-von").value.trim(),bem:$("#hx-bem").value.trim(),files:[...($("#hx-files")?.files||[])]}}
+function wdRerender(){if(recDlg&&recDlg.m==="wartung")renderRec();else if(nwDlg)renderNw()}
+async function wdFiles(files){const p=wdPending;wdPending=null;if(!p||!files.length)return;setSave("busy","Nachweis wird gespeichert …");
+  let docs=[];try{docs=await nwStore(files)}catch(e){setSave("err",e&&e.code==="quota_exceeded"?"Der Speicher ist voll.":"Nachweis konnte nicht gespeichert werden");return}
+  const r=C.wartung.map.get(p.pid),h=r&&(r.hist||[]).find(x=>hKey(x)===p.hk);if(!h||!docs.length)return;
+  h.docs=(h.docs||[]).concat(docs);cTouch("wartung",p.pid);
+  histAdd(Object.assign({act:"Nachweis hinzugefügt",note:`${fmtDate(h.datum)}: ${docs.map(x=>x.name).join(", ")}`},recInfo("wartung",p.pid,r)));setSave("ok","Nachweis gespeichert");wdRerender()}
+document.addEventListener("change",e=>{if(e.target.id==="wdFile"){const fs=[...e.target.files];e.target.value="";wdFiles(fs)}else if(e.target.id==="nwSel"&&nwDlg){nwDlg.pid=e.target.value;renderNw()}});
+function openNw(oid){const ps=recs("wartung").filter(([,p])=>p.lieg===oid);nwDlg={obj:oid,pid:ps.length===1?ps[0][0]:"",busy:false};$("#imp").hidden=false;renderNw()}
+function renderNw(){const d=nwDlg;if(!d)return;const o=objs.get(d.obj);if(!o){nwDlg=null;return closeImport()}
+  const ps=recs("wartung").filter(([,p])=>p.lieg===d.obj).sort((a,b)=>String(a[1].bez||"").localeCompare(String(b[1].bez||""),"de")),r=d.pid&&C.wartung.map.get(d.pid),n=r&&planNext(r);
+  $("#imp").innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="nwT" style="max-width:860px">
+    <div class="dlg-h"><div><h2 id="nwT">Prüfnachweise</h2><p>${esc(o.name||"Liegenschaft")} · Wartungen & Prüfungen mit allen Durchführungen und Nachweisen</p></div><button class="x" type="button" data-wd="close" aria-label="Schließen">×</button></div>
+    <div class="dlg-b">${ps.length?`<div class="fld"><label for="nwSel">1. Wartung / Prüfung wählen</label><select id="nwSel"><option value="">– bitte wählen –</option>${ps.map(([k,p])=>`<option value="${esc(k)}"${k===d.pid?" selected":""}>${esc(p.bez||"Ohne Bezeichnung")} · ${(p.hist||[]).length} Durchführung${(p.hist||[]).length===1?"":"en"} · ${nwCount(p)} Nachweis${nwCount(p)===1?"":"e"}</option>`).join("")}</select></div>`
+      :`<div class="empty">Für diese Liegenschaft sind noch keine Wartungen oder Prüfungen angelegt.</div>`}
+      ${r?`<dl class="meta"><div><dt>Intervall</dt><dd>${esc(W_INT_OL[r.intervall||""]||"–")}</dd></div><div><dt>Nächste Fälligkeit</dt><dd>${n?dueChip(n):"–"}</dd></div><div><dt>Dienstleister</dt><dd>${esc(r.dienst||"–")}${r.auftragNr||r.kst?`<small>${esc([r.auftragNr?"Auftr. "+r.auftragNr:"",r.kst?"KSt "+r.kst:""].filter(Boolean).join(" · "))}</small>`:""}</dd></div></dl>
+      <div class="fld wide"><span class="lbl">2. Durchführungen und Nachweise – neueste zuerst</span>${durchListHTML(d.pid,r)}</div>
+      <details class="signbox nwnew"${(r.hist||[]).length?"":" open"}><summary><b>Durchführung mit Nachweis eintragen</b></summary>${durchFormHTML(r)}
+        <div class="actions" style="justify-content:flex-end"><button class="btn pri" type="button" data-wd="save"${d.busy?" disabled":""}>${d.busy?"Wird gespeichert …":"Durchführung speichern"}</button></div></details>`:""}</div>
+    <div class="dlg-f"><button class="btn" type="button" data-wd="newplan">+ Wartung / Prüfung anlegen</button><div class="actions">${r?`<button class="btn" type="button" data-wd="goto">Wartung öffnen</button>`:""}<button class="btn pri" type="button" data-wd="close">Fertig</button></div></div></div>`}
+async function wdClick(e){const b=e.target.closest("[data-wd]");if(!b)return;const a=b.dataset.wd;
+  if(a==="close"){nwDlg=null;return closeImport()}
+  if(a==="open")return histDocOpen(b.dataset.id,(b.dataset.name||"Nachweis")+".pdf");
+  if(a==="lproto"){const p=C.wartung.map.get(b.dataset.pid);if(!p||!p.lieg)return;return ladProtoOpen(p.lieg,b.dataset.sec,b.dataset.rid,b.dataset.qid)}
+  if(a==="add"){wdPending={pid:b.dataset.pid,hk:b.dataset.hk};const f=$("#wdFile");if(f)f.click();return}
+  if(a==="del"){const pid=b.dataset.pid,hk=b.dataset.hk,r=C.wartung.map.get(pid),h=r&&(r.hist||[]).find(x=>hKey(x)===hk),x=h&&(h.docs||[]).find(z=>z.id===b.dataset.id);if(!x)return;const info=recInfo("wartung",pid,r);
+    return confirmDelete({title:"Nachweis",label:x.name,lines:[`${r.bez||""} · Durchführung ${fmtDate(h.datum)}`,info.liegName],onConfirm:grund=>{
+      const r2=C.wartung.map.get(pid),h2=r2&&(r2.hist||[]).find(z=>hKey(z)===hk);if(!h2)return;h2.docs=(h2.docs||[]).filter(z=>z.id!==x.id);if(!h2.docs.length)delete h2.docs;cTouch("wartung",pid);
+      histAdd(Object.assign({},info,{act:"gelöscht",label:`Nachweis „${x.name}“ · ${info.label}`,grund,snap:{type:"wdoc",pid,hk,data:clone(x)}}));setSave("ok","Gelöscht, Kopie in der Historie");wdRerender()}})}
+  if(a==="hdel"){const pid=b.dataset.pid,hk=b.dataset.hk,hi=+b.dataset.hi,r=C.wartung.map.get(pid);if(!r)return;
+    const find=rr=>{const L=rr.hist||[];return L[hi]&&hKey(L[hi])===hk?hi:L.findIndex(x=>hKey(x)===hk)};
+    const i0=find(r);if(i0<0)return;const h=r.hist[i0],info=recInfo("wartung",pid,r),nd=(h.docs||[]).length;
+    return confirmDelete({title:"Durchführung",label:`${r.bez||"Wartung"} · ${fmtDate(h.datum)}`,lines:[[h.von,h.bem].filter(Boolean).join(" · "),nd?`${nd} Nachweis${nd>1?"e":""} werden mit gelöscht`:"",info.liegName],
+      onConfirm:grund=>{const r2=C.wartung.map.get(pid);if(!r2)return;const i=find(r2);if(i<0)return;const [x]=r2.hist.splice(i,1),old=r2.letzte;
+        if(x.datum===r2.letzte){const rest=r2.hist.map(z=>z.datum).filter(Boolean).sort();if(rest.length)r2.letzte=rest[rest.length-1];else delete r2.letzte}
+        cTouch("wartung",pid);
+        histAdd(Object.assign({},info,{act:"gelöscht",label:`Durchführung ${fmtDate(x.datum)} · ${info.label}`,grund,snap:{type:"whist",pid,data:clone(x),letzte:old||""}}));
+        setSave("ok","Durchführung gelöscht, Kopie in der Historie");wdRerender()}})}
+  if(!nwDlg)return;const d=nwDlg;
+  if(a==="goto"){const pid=d.pid;nwDlg=null;return openRec("wartung",pid)}
+  if(a==="newplan"){const oid=d.obj;nwDlg=null;closeImport();return newRec("wartung",{lieg:oid})}
+  if(a==="save"&&!d.busy){const f=readDurchForm();if(!f)return;d.busy=true;renderNw();let docs=[];
+    try{docs=await nwStore(f.files)}catch(err){setSave("err","Nachweis konnte nicht gespeichert werden")}
+    addDurch(d.pid,{datum:f.datum,von:f.von,bem:f.bem,docs});if(nwDlg){nwDlg.busy=false;renderNw()}setSave("ok","Durchführung gespeichert")}}
+/* Wartung „Prüfung Leitern und Tritte“: verweist auf die Einzelprotokolle aus dem Leiterverzeichnis –
+   so braucht es keinen eigenen Anhang. Jede Durchführung merkt sich die Protokolle seit der vorigen. */
+function ladPlanObj(p){const o=p&&p.lieg&&objs.get(p.lieg);return o&&/leiter|tritt/i.test(p.bez||"")?o:null}
+function ladProtos(o){return [...(o.rows.leiter||[]).map(x=>["leiter",x]),...(o.rows.tritt||[]).map(x=>["tritt",x])]
+  .flatMap(([sec,x])=>(x.pruef||[]).map(q=>({sec,rid:x.id,pid:q.id,datum:q.datum||"",label:`${sec==="leiter"?"Leiter":"Tritt"} ${x.inv||x.art||""}`.trim(),erg:q.erg||"",pruefer:q.pruefer||""})))
+  .sort((a,b)=>b.datum.localeCompare(a.datum))}
+const ERG_KURZ={ok:"bestanden",gesperrt:"gesperrt",aus:"ausgesondert"};
+function ladCounts(o){const st=[...(o.rows.leiter||[]),...(o.rows.tritt||[])].map(x=>ladStatus(x).state),act=st.filter(s=>s!=="out"),c=q=>act.filter(s=>s===q).length;
+  return {lei:(o.rows.leiter||[]).filter(x=>ladStatus(x).state!=="out").length,tri:(o.rows.tritt||[]).filter(x=>ladStatus(x).state!=="out").length,ok:c("ok"),soon:c("soon"),over:c("over")+c("missing"),locked:c("locked")}}
+/* Protokolle, die zu einer Durchführung am Datum d gehören: seit der vorigen Durchführung (sonst ein Intervall zurück) bis d */
+function ladProtosFor(p,d){const o=ladPlanObj(p);if(!o)return [];const prev=(p.hist||[]).map(h=>h.datum).filter(x=>x&&x<d).sort().pop()||addMonths(d,-(+p.intervall||12));
+  return ladProtos(o).filter(q=>q.datum>prev&&q.datum<=d)}
+function ladBoxHTML(p){const o=ladPlanObj(p);if(!o)return "";const c=ladCounts(o),all=ladProtos(o),k=(l,v,cl)=>`<div class="kpi ${cl||""}"><dt>${l}</dt><dd>${v}</dd></div>`,nx=ladProtosFor(p,today()).length;
+  return `<div class="signbox ladbox"><h3>Leitern & Tritte dieser Liegenschaft</h3>
+    <dl class="kpis">${k("Leitern",c.lei)}${k("Tritte",c.tri)}${k("Gültig geprüft",c.ok)}${k("Bald fällig",c.soon,c.soon?"warn":"")}${k("Überfällig / ohne Erstprüfung",c.over,c.over?"crit":"")}${k("Gesperrt",c.locked,c.locked?"crit":"")}</dl>
+    <div class="fld wide" style="margin-top:10px"><span class="lbl">Vorhandene Prüfprotokolle (${all.length}) – neueste zuerst</span>${all.length?`<div class="nwdocs">${all.slice(0,15).map(q=>`<button class="btn sm" type="button" data-wd="lproto" data-pid="${esc(recDlg?recDlg.id:"")}" data-sec="${q.sec}" data-rid="${esc(q.rid)}" data-qid="${esc(q.pid)}">${DOCI}${esc(fmtDate(q.datum)+" · "+q.label+(ERG_KURZ[q.erg]?" · "+ERG_KURZ[q.erg]:""))}</button>`).join("")}</div>${all.length>15?`<p class="note">… und ${all.length-15} ältere im Leiterverzeichnis</p>`:""}`:`<p class="note" style="margin:0">Noch keine Protokolle. Leitern und Tritte werden einzeln im Leiterverzeichnis geprüft (Erstprüfung, dann wiederkehrend).</p>`}</div>
+    <div class="actions" style="justify-content:space-between;align-items:center"><span class="note">${nx?`Beim Speichern einer Durchführung mit heutigem Datum werden <b>${nx} Protokoll${nx===1?"":"e"}</b> automatisch verknüpft – ein Anhang ist dann nicht nötig.`:"Beim Speichern einer Durchführung werden die Protokolle seit der letzten Durchführung automatisch verknüpft."}</span><button class="btn sm" type="button" data-rd="ladgo">Zum Leiterverzeichnis</button></div></div>`}
+async function ladProtoOpen(oid,sec,rid,qid){const o=objs.get(oid),r=o&&(o.rows[sec]||[]).find(x=>x.id===rid),s=SECTIONS.find(x=>x.key===sec),p=r&&(r.pruef||[]).find(x=>x.id===qid);
+  if(!p){setSave("err","Das Protokoll wurde nicht gefunden (Leiter gelöscht?)");return}
+  return outDoc([await protoModel(o,r,s,p)],`Prüfprotokoll ${r.inv||ladKind(sec)} ${fmtDate(p.datum)}`,"pdf")}
+function planExtras(r,id){
+  if(recDlg.ui.multi)return planMultiHTML(r);
+  const n=planNext(r),open=openTicketFor("planId",id),all=tickets().filter(([,t])=>t.planId===id);
+  const pe=planEnd(r),badEnd=r.terminBis&&n&&r.terminBis<n;
+  return `${planClaimHTML(r)}${badEnd?`<div class="msg err">„Geplant bis“ liegt vor dem nächsten Termin – bitte prüfen.</div>`:""}<dl class="meta"><div><dt>Nächste Fälligkeit</dt><dd>${n?dueChip(n)+(pe!==n?` bis ${fmtDate(pe)} <small>${Math.round((new Date(pe)-new Date(n))/864e5)+1} Tage</small>`:""):"Datum „Zuletzt durchgeführt“ oder „Nächster Termin“ fehlt"}</dd></div>${open?`<div><dt>Früher automatisch angelegter Auftrag</dt><dd><a href="#" data-rd="goto" data-to="auftraege:${open[0]}">${esc(open[1].nr)}</a> (noch offen)</dd></div>`:""}</dl>
+   ${ladBoxHTML(r)}<div class="signbox"><h3>Durchführung eintragen</h3>${durchFormHTML(r)}
+     <div class="actions" style="justify-content:space-between"><button class="btn" type="button" data-rd="mkticket" title="Bei der Prüfung ist ein Defekt aufgefallen – daraus wird ein Auftrag (Reparatur)">Mangel → Auftrag anlegen</button><button class="btn pri" type="button" data-rd="hist"${recDlg.busy?" disabled":""}>${recDlg.busy?"Wird gespeichert …":"Durchführung speichern"}</button></div></div>
+   <div class="fld wide"><span class="lbl">Bisherige Durchführungen und Nachweise</span>${durchListHTML(id,r)}</div>
    ${all.length?`<div class="fld wide"><span class="lbl">Aufträge aus diesem Plan</span><ul class="log">${all.map(([tid,t])=>`<li><a href="#" data-rd="goto" data-to="auftraege:${tid}" class="mono">${esc(t.nr)}</a> ${esc(A_STATUS[t.status]?.[0]||"")} · Frist ${fmtDate(t.frist)}</li>`).join("")}</ul></div>`:""}`;
 }
 function assetExtras(r,id){
@@ -2919,17 +3299,42 @@ function recReady(){
   const kb=$("#kaBtn");if(kb){const m=[];if(!($("#ka-an").value||"").trim())m.push("Empfänger");if(!($("#ka-von").value||"").trim())m.push("Ausgegeben von");if(!(pads.key&&pads.key.drawn))m.push("Unterschrift");
     kb.disabled=!!m.length;$("#kaHint").textContent=m.length?"Fehlt noch: "+m.join(", "):""}
 }
-function addLog(r,t){r.log=(r.log||[]).concat({at:Date.now(),t})}
+function addLog(r,t){const who=typeof meName==="function"?meName():"";r.log=(r.log||[]).concat(Object.assign({at:Date.now(),t},who?{who}:{}))}
+/* Vertretung (Urlaub/Krankheit): wer eine von jemand anderem angenommene Aufgabe erledigt, muss sie nicht übernehmen – es wird nur vermerkt */
+function vertretungFuer(r){return userMode()&&me&&r&&r.bearb&&r.bearb!==me?(uName(r.bearb)||"(gelöschter Benutzer)"):""}
+const VT_TIP=n=>`<small class="vtip">Ist ${esc(n)} nicht da (Urlaub, Krankheit)? Du kannst trotzdem Notizen eintragen und die Aufgabe erledigen und abzeichnen – ohne sie zu übernehmen. FMS vermerkt, dass du es in Vertretung gemacht hast.</small>`;
 async function recClick(e){
   const b=e.target.closest("[data-rd]");if(!b)return;const a=b.dataset.rd;const {m,id}=recDlg;const r=C[m].map.get(id);if(!r)return closeImport();
   if(b.tagName==="A")e.preventDefault();
   if(a==="close"){if(recDlg.busy)return;return closeImport()}
   if(a==="qr"){const it=recLabel(m,id,r);finishNew();recDlg=null;afterRec();return openLabels([it],"QR-Etikett "+it.title)}
-  if(a==="claim"||a==="takeover"){if(!me)return;const prev=r.bearb&&r.bearb!==me?uName(r.bearb):"";
+  if(a==="exassign"){if(!can("assign"))return denied("An Fremdfirmen vergeben dürfen Verwaltung und Administratoren.");const name=($("#exName").value||"").trim(),kontakt=($("#exKontakt").value||"").trim();if(!name){$("#exName").focus();return}
+    const prev=r.bearb?uName(r.bearb):"";r.extern={name,am:Date.now()};if(kontakt)r.extern.kontakt=kontakt;if(meName())r.extern.von=meName();delete r.bearb;delete r.bearbAm;delete r.zugewiesenVon;
+    if(m==="auftraege"){if(!r.zust)r.zust=name;if(r.status==="offen")r.status="arbeit";addLog(r,`Vergeben an Fremdfirma ${name}${kontakt?" ("+kontakt+")":""}${prev?", vorher "+prev:""}`)}else{if(!r.dienst)r.dienst=name;r.ausf="fremd"}
+    cTouch(m,id);histAdd(Object.assign({act:"vergeben",note:`an Fremdfirma ${name}${kontakt?" ("+kontakt+")":""}`},recInfo(m,id,r)));setSave("ok",`Vergeben an ${name}`);return renderRec()}
+  if(a==="exback"){if(!can("assign"))return denied();const n=r.extern?r.extern.name:"";delete r.extern;
+    if(m==="auftraege"){if(r.status==="arbeit"&&!r.bearb)r.status="offen";addLog(r,`Vergabe an ${n} zurückgenommen`)}cTouch(m,id);
+    histAdd(Object.assign({act:"Vergabe zurückgenommen",note:n},recInfo(m,id,r)));return renderRec()}
+  if(a==="exdone"){if(recDlg.busy)return;const datum=$("#ex-datum").value,name=($("#ex-name").value||"").trim(),bericht=($("#ex-ber").value||"").trim(),files=[...($("#ex-files")?.files||[])];
+    if(!datum||!name)return;const dlg=recDlg;let docs=[];
+    if(files.length){dlg.busy=true;renderRec();try{docs=await nwStore(files)}catch(err){setSave("err","Nachweis konnte nicht gespeichert werden")}dlg.busy=false}
+    const t=C[m].map.get(id);if(!t)return;t.abschluss={datum,name,bericht,at:Date.now(),extern:true};if(me)t.abschluss.by=me;if(meName())t.abschluss.erfasst=meName();
+    if(docs.length)t.docs=(t.docs||[]).concat(docs);t.status="erledigt";
+    addLog(t,`Fertigmeldung von ${name} eingetragen${docs.length?` · ${docs.length} Nachweis${docs.length>1?"e":""}`:""}`);cTouch(m,id);
+    histAdd(Object.assign({act:"erledigt (Fremdfirma)",note:`${name}, erledigt am ${fmtDate(datum)}${docs.length?`, ${docs.length} Nachweis${docs.length>1?"e":""}`:""}`},recInfo(m,id,t)));
+    if(t.planId&&C.wartung.map.has(t.planId)){const p=C.wartung.map.get(t.planId);p.hist=(p.hist||[]).concat({datum,von:name,bem:bericht,auftrag:t.nr,docs:docs.length?clone(docs):undefined});if(!p.letzte||datum>p.letzte)p.letzte=datum;cTouch("wartung",t.planId)}
+    if(recDlg===dlg){recDlg.ui={};renderRec()}else afterRec();setSave("ok","Erledigt eingetragen: "+(t.nr||""));return}
+  if(a==="tkdel"){const x=(r.docs||[]).find(z=>z.id===b.dataset.id);if(!x)return;const info=recInfo(m,id,r);
+    return confirmDelete({title:"Nachweis",label:x.name,lines:[info.label,info.liegName],onConfirm:grund=>{const t=C[m].map.get(id);if(!t)return;t.docs=(t.docs||[]).filter(z=>z.id!==x.id);cTouch(m,id);
+      histAdd(Object.assign({},info,{act:"gelöscht",label:`Nachweis „${x.name}“ · ${info.label}`,grund,snap:{type:"tdoc",m,id,data:clone(x)}}));setSave("ok","Gelöscht, Kopie in der Historie");if(recDlg)renderRec()}})}
+  if(a==="claim"||a==="takeover"){if(!me)return;const prev=r.bearb&&r.bearb!==me?uName(r.bearb):"";delete r.extern;
     if(a==="takeover"&&!confirm(`Auftrag von ${prev||"der anderen Person"} übernehmen?\n\nBitte vorher kurz absprechen.`))return;
-    r.bearb=me;r.bearbAm=Date.now();if(r.status==="offen")r.status="arbeit";addLog(r,prev?`Übernommen von ${meName()} (vorher ${prev})`:`Angenommen von ${meName()}`);cTouch(m,id);
+    r.bearb=me;r.bearbAm=Date.now();delete r.zugewiesenVon;if(r.status==="offen")r.status="arbeit";addLog(r,prev?`Übernommen von ${meName()} (vorher ${prev})`:`Angenommen von ${meName()}`);cTouch(m,id);
     histAdd(Object.assign({act:prev?"übernommen":"angenommen",note:prev?`vorher ${prev}`:""},recInfo(m,id,r)));return renderRec()}
-  if(a==="release"){if(r.bearb!==me)return;delete r.bearb;delete r.bearbAm;if(r.status==="arbeit")r.status="offen";addLog(r,`Abgegeben von ${meName()}`);cTouch(m,id);
+  if(a==="assign"){if(!can("assign"))return denied("Zuweisen dürfen Verwaltung und Administratoren.");const uid=$("#asgSel").value;if(!uid||uid===r.bearb)return;const prev=r.bearb?uName(r.bearb):"";
+    r.bearb=uid;r.bearbAm=Date.now();r.zugewiesenVon=meName()||"";delete r.extern;addLog(r,`Zugewiesen an ${uName(uid)}${meName()?" von "+meName():""}${prev?" (vorher "+prev+")":""}`);cTouch(m,id);
+    histAdd(Object.assign({act:"zugewiesen",note:`an ${uName(uid)}${prev?", vorher "+prev:""}`},recInfo(m,id,r)));setSave("ok",`Zugewiesen an ${uName(uid)}`);return renderRec()}
+  if(a==="release"){if(r.bearb!==me)return;delete r.bearb;delete r.bearbAm;delete r.zugewiesenVon;if(r.status==="arbeit")r.status="offen";addLog(r,`Abgegeben von ${meName()}`);cTouch(m,id);
     histAdd(Object.assign({act:"abgegeben"},recInfo(m,id,r)));return renderRec()}
   if(a==="del"){const M=MODS[m],info=recInfo(m,id,r),out=m==="schluessel"?keyOut(r):0;
     return confirmDelete({title:M.single,label:info.label,lines:[info.liegName,m==="auftraege"?`Status: ${A_STATUS[r.status]?.[0]||r.status||""}`:""],
@@ -2939,6 +3344,7 @@ async function recClick(e){
   if(a==="delno"){recDlg.ui.del=false;return renderRec()}
   if(a==="delok"){walkMedia(r,(t,o,k)=>{if(t==="foto")o[k].forEach(f=>IMG.del(f.id));else if(!o[k].startsWith("data:"))IMG.del(o[k])});cRemove(m,id);recDlg=null;$("#imp").hidden=true;$("#imp").innerHTML="";afterRec();return}
   if(a==="goto"){const [mm,ii]=b.dataset.to.split(":");finishNew();return openRec(mm,ii)}
+  if(a==="ladgo"){const oid=r.lieg;closeImport();active=oid;tab="leiter";sub.leiter="leiter";detailOn=true;return setView("lieg")}
   if(a==="foto"){recDlg.ui.fview=b.dataset.id;return renderRec()}
   if(a==="fclose"){recDlg.ui.fview=null;return renderRec()}
   if(a==="fdel"){recDlg.ui.fdel=b.dataset.id;return renderRec()}
@@ -2950,20 +3356,25 @@ async function recClick(e){
     /* erst alle Eingaben lesen, dann speichern – sonst geht die Abzeichnung verloren, wenn das Fenster währenddessen geschlossen wird */
     const name=$("#sg-name").value.trim(),datum=$("#sg-datum").value,bericht=$("#sg-ber").value.trim(),pad=recDlg.ui.pads.done,dlg=recDlg;dlg.busy=true;
     const sig=await storeSig(pad);dlg.busy=false;
-    r.abschluss={datum,name,bericht,sig,at:Date.now(),by:me||undefined};r.status="erledigt";if(me&&!r.bearb){r.bearb=me;r.bearbAm=Date.now()}addLog(r,`Erledigt und abgezeichnet von ${name}`);cTouch(m,id);
-    histAdd(Object.assign({act:"abgezeichnet",note:`von ${name}, erledigt am ${fmtDate(datum)}`},recInfo(m,id,r)));
+    const vt=vertretungFuer(r);
+    r.abschluss={datum,name,bericht,sig,at:Date.now(),by:me||undefined};if(vt)r.abschluss.vertretung=vt;r.status="erledigt";if(me&&!r.bearb){r.bearb=me;r.bearbAm=Date.now()}addLog(r,`Erledigt und abgezeichnet von ${name}${vt?` (in Vertretung für ${vt})`:""}`);cTouch(m,id);
+    histAdd(Object.assign({act:"abgezeichnet",note:`von ${name}${vt?` in Vertretung für ${vt}`:""}, erledigt am ${fmtDate(datum)}`},recInfo(m,id,r)));
     try{const pv=JSON.parse(localStorage.getItem("begehung-pruefer")||"{}");pv.pruefer=name;localStorage.setItem("begehung-pruefer",JSON.stringify(pv))}catch(e){}
     if(r.planId&&C.wartung.map.has(r.planId)){const p=C.wartung.map.get(r.planId);p.hist=(p.hist||[]).concat({datum,von:r.zust||name,bem:bericht,auftrag:r.nr});if(!p.letzte||datum>p.letzte)p.letzte=datum;cTouch("wartung",r.planId)}
     if(recDlg===dlg){recDlg.ui={};renderRec()}else afterRec();setSave("ok","Abgezeichnet: "+(r.nr||""));return}
   if(a==="reopen"){recDlg.ui.reopen=true;return renderRec()}
   if(a==="reopenok"){histAdd(Object.assign({act:"wieder geöffnet",note:`vorher abgezeichnet von ${r.abschluss?.name||"–"}`},recInfo(m,id,r)));r.status="arbeit";addLog(r,"Wieder geöffnet (vorherige Abzeichnung: "+(r.abschluss?.name||"")+", "+fmtDate(r.abschluss?.datum)+")");r.abschlussAlt=(r.abschlussAlt||[]).concat(r.abschluss||[]);delete r.abschluss;recDlg.ui={};cTouch(m,id);return renderRec()}
   if(a==="pdf"||a==="tdoc"||a==="tprint"){const M=MODS[m];return outDoc([await recModel(m,id,r)],`${M.single} ${r.nr||r.inv||M.title(r)||""}`.trim(),a==="tprint"?"print":"pdf")}
-  if(a==="hist"){const datum=$("#hx-datum").value;if(!datum)return;const von=$("#hx-von").value.trim(),bem=$("#hx-bem").value.trim(),claimer=r.bearb?uName(r.bearb):"";
-    r.hist=(r.hist||[]).concat({datum,von,bem,by:meName()||undefined,bearb:claimer||undefined});if(!r.letzte||datum>r.letzte)r.letzte=datum;delete r.bearb;delete r.bearbAm;cTouch(m,id);
-    histAdd(Object.assign({act:"durchgeführt",note:[fmtDate(datum),von?"durch "+von:"",bem].filter(Boolean).join(" · ")},recInfo(m,id,r)));return renderRec()}
+  if(a==="mlcancel"){recDlg.ui.multi=null;return renderRec()}
+  if(a==="mlsel"&&recDlg.ui.multi){sorted().forEach(([k])=>recDlg.ui.multi.sel[k]=b.dataset.v==="1");return renderRec()}
+  if(a==="mlall"&&recDlg.ui.multi){const v=$("#mlAll").value;if(!v)return;sorted().forEach(([k])=>{if(recDlg.ui.multi.sel[k])recDlg.ui.multi.d[k]=v});return renderRec()}
+  if(a==="mlgo"&&recDlg.ui.multi)return planMultiGo(m,id,r);
+  if(a==="hist"){if(recDlg.busy)return;const f=readDurchForm();if(!f)return;const dlg=recDlg;let docs=[];
+    if(f.files.length){dlg.busy=true;renderRec();try{docs=await nwStore(f.files)}catch(err){setSave("err","Nachweis konnte nicht gespeichert werden")}dlg.busy=false}
+    addDurch(id,{datum:f.datum,von:f.von,bem:f.bem,docs});if(recDlg===dlg)renderRec();return}
   if(a==="pclaim"||a==="ptakeover"){if(!me)return;const prev=r.bearb&&r.bearb!==me?uName(r.bearb):"";
     if(a==="ptakeover"&&!confirm(`Von ${prev||"der anderen Person"} übernehmen?\n\nBitte vorher kurz absprechen.`))return;
-    r.bearb=me;r.bearbAm=Date.now();cTouch(m,id);histAdd(Object.assign({act:prev?"übernommen":"angenommen",note:`Fälligkeit ${fmtDate(planNext(r))}${prev?", vorher "+prev:""}`},recInfo(m,id,r)));return renderRec()}
+    r.bearb=me;r.bearbAm=Date.now();delete r.extern;cTouch(m,id);histAdd(Object.assign({act:prev?"übernommen":"angenommen",note:`Fälligkeit ${fmtDate(planNext(r))}${prev?", vorher "+prev:""}`},recInfo(m,id,r)));return renderRec()}
   if(a==="prelease"){if(r.bearb!==me)return;delete r.bearb;delete r.bearbAm;cTouch(m,id);histAdd(Object.assign({act:"abgegeben",note:`Fälligkeit ${fmtDate(planNext(r))}`},recInfo(m,id,r)));return renderRec()}
   if(a==="mkticket"){const bem=($("#hx-bem")&&$("#hx-bem").value.trim())||"";finishNew();recDlg=null;
     const tid=createTicket({titel:`Mangel aus ${r.bez||"Prüfung"}`,lieg:r.lieg,anlage:r.anlage||"",kat:r.kat||"",quelle:"Prüfung",text:[`Festgestellt bei: ${r.bez||""}`,bem].filter(Boolean).join("\n")},"Aus Wartung / Prüfung angelegt");return openRec("auftraege",tid,true)}
@@ -2992,16 +3403,22 @@ async function recClick(e){
 function recInput(e){
   const t=e.target;if(!recDlg)return;
   if(t.id==="rdFoto"&&e.type==="change"){recAddFotos([...t.files]);return}
+  if(t.id==="tkFile"){if(e.type==="change"){const fs=[...t.files];t.value="";tkAddFiles(fs)}return}
+  if(t.id==="ex-files"||t.id==="hx-files"||t.id==="wdFile")return;
+  if(recDlg.ui.multi&&(t.dataset.ml!=null||t.dataset.mld!=null)){const ml=recDlg.ui.multi;
+    if(t.dataset.mld!=null)ml.d[t.dataset.mld]=t.value;else if(e.type==="change"){ml.sel[t.dataset.ml]=t.checked;renderRec()}return}
   if(t.dataset.rf){const {m,id}=recDlg,r=C[m].map.get(id);if(!r)return;let v=t.value;
+    if(m==="wartung"&&t.dataset.rf==="lieg"&&v==="__multi"){t.value=r.lieg||"";if(e.type==="change"){const sel={};sorted().forEach(([k])=>sel[k]=true);recDlg.ui.multi={sel,d:{}};renderRec();const p=$("#mlBox");if(p)p.scrollIntoView({block:"start"})}return}
     if(r[t.dataset.rf]===v){/* Vertrag: berechnete Fristen nach Abschluss der Eingabe neu anzeigen */
-      if(e.type==="change"&&((m==="vertraege"&&["ende","kfrist","beginn"].includes(t.dataset.rf))||(m==="taetig"&&["datum","datumBis","zeit","bis"].includes(t.dataset.rf))||(m==="wartung"&&t.dataset.rf==="letzte"))){const k=t.dataset.rf;renderRec();const n=$("#rf-"+k);if(n)try{n.focus()}catch(_){}}
+      if(e.type==="change"&&((m==="vertraege"&&["ende","kfrist","beginn"].includes(t.dataset.rf))||(m==="taetig"&&["datum","datumBis","zeit","bis"].includes(t.dataset.rf))||(m==="wartung"&&(t.dataset.rf==="letzte"||t.dataset.rf==="termin"||t.dataset.rf==="terminBis")))){const k=t.dataset.rf;renderRec();const n=$("#rf-"+k);if(n)try{n.focus()}catch(_){}}
       return}
     const old=r[t.dataset.rf];r[t.dataset.rf]=v;
+    if(m==="auftraege"&&t.dataset.rf==="lieg"&&fillKontakt(r,old))addLog(r,"Ansprechpartner aus der Liegenschaft übernommen");
     {const fl=MODS[m].fields.find(f=>f.k===t.dataset.rf);histEdit("rec:"+m+":"+id,recInfo(m,id,r),fl?fl.l:t.dataset.rf,recDlg.isNew?"angelegt":"geändert")}
     if(m==="auftraege"&&t.dataset.rf==="status")addLog(r,`Status: ${A_STATUS[old]?.[0]||old||"–"} → ${A_STATUS[v]?.[0]||v}`);
     if(m==="auftraege"&&t.dataset.rf==="zust"&&e.type==="change")addLog(r,`Zuständig: ${v||"–"}`);
     cTouch(m,id);
-    if(t.tagName==="SELECT"&&(t.dataset.rf==="lieg"||t.dataset.rf==="status"||t.dataset.rf==="verl"||t.dataset.rf==="tech"||t.dataset.rf==="typ"||(m==="wartung"&&t.dataset.rf==="intervall")))renderRec();
+    if(t.tagName==="SELECT"&&(t.dataset.rf==="lieg"||t.dataset.rf==="status"||t.dataset.rf==="verl"||t.dataset.rf==="tech"||t.dataset.rf==="typ"||(m==="wartung"&&(t.dataset.rf==="intervall"||t.dataset.rf==="ausf"))))renderRec();
     else if(t.dataset.rf==="titel"||t.dataset.rf==="bez"){const h=$("#rdT");if(h)h.textContent=MODS[m].title(r)||MODS[m].single}
     return}
   recReady();
@@ -3040,7 +3457,7 @@ function renderTpl(){
     <div class="dlg-h"><div><h2 id="tpT">Vorlagen für Wartung & Prüfungen</h2><p>Übliche Prüfungen in Kitas und Schulen. Die Intervalle sind Richtwerte und müssen für die jeweilige Anlage geprüft werden, zum Beispiel anhand der Gefährdungsbeurteilung oder der Herstellerangaben.</p></div>
       <button class="x" type="button" data-tp="close" aria-label="Schließen">×</button></div>
     <div class="dlg-b"><div class="fld"><label for="tpLieg">Für welche Liegenschaft?</label>${liegSelect("tpLieg",tplState.lieg,"Für alle Liegenschaften")}</div>
-      <div class="chk-list">${TPL.map((t,i)=>`<label class="ci" style="grid-template-columns:28px minmax(0,1fr) auto;cursor:pointer"><input type="checkbox" data-tpi="${i}"${tplState.sel[i]?" checked":""}><span><b>${esc(t[0])}</b><small style="display:block;color:var(--muted)">${esc(t[3])}</small></span><span class="mono">${esc(MODS.wartung.fields[4].ol[t[2]])}</span></label>`).join("")}</div></div>
+      <div class="chk-list">${TPL.map((t,i)=>`<label class="ci" style="grid-template-columns:28px minmax(0,1fr) auto;cursor:pointer"><input type="checkbox" data-tpi="${i}"${tplState.sel[i]?" checked":""}><span><b>${esc(t[0])}</b><small style="display:block;color:var(--muted)">${esc(t[3])}</small></span><span class="mono">${esc(W_INT_OL[t[2]])}</span></label>`).join("")}</div></div>
     <div class="dlg-f"><span class="note">${tplState.lieg?"":"Bei „alle Liegenschaften“ wird jede Vorlage für jede Liegenschaft angelegt."}</span><div class="actions"><button class="btn" type="button" data-tp="close">Abbrechen</button>
       <button class="btn pri" type="button" data-tp="go"${n?"":" disabled"}>${n} übernehmen</button></div></div></div>`;
 }
@@ -3326,9 +3743,9 @@ const docWrap=(title,sub,body)=>`<!doctype html><html lang="de"><head><meta char
 const kv=rows=>`<table class="kv">${rows.map(([a,b])=>`<tr><th>${esc(a)}</th><td>${b}</td></tr>`).join("")}</table>`;
 async function sigSrc(s){if(!s)return "";if(s.startsWith("data:"))return s;const b=await IMG.blob(s);return b?await toDataURL(b):""}
 async function ticketDoc(r){const a=r.abschluss||{},sig=await sigSrc(a.sig);
-  return docWrap(`Auftrag ${r.nr}`,r.titel||"",`<h2>Auftrag</h2>${kv([["Titel",esc(r.titel)],["Liegenschaft",esc(liegName(r.lieg))],["Adresse",esc(objs.get(r.lieg)?.adresse||"–")],["Ort",esc(r.ort||"–")],["Anlage",esc(C.anlagen.map.get(r.anlage)?.bez||"–")],["Gewerk",esc(r.kat||"–")],["Priorität",esc(r.prio||"–")],["Zuständig",esc(r.zust||"–")],["Gemeldet von",esc(r.gemeldet||"–")],["Erstellt",fmtDate(r.erstellt)],["Frist",fmtDate(r.frist)||"–"],["Kosten",r.kosten?esc(r.kosten)+" €":"–"]])}
+  return docWrap(`Auftrag ${r.nr}`,r.titel||"",`<h2>Auftrag</h2>${kv([["Titel",esc(r.titel)],["Liegenschaft",esc(liegName(r.lieg))],["Adresse",esc(objs.get(r.lieg)?.adresse||"–")],["Ort",esc(r.ort||"–")],["Anlage",esc(C.anlagen.map.get(r.anlage)?.bez||"–")],["Gewerk",esc(r.kat||"–")],["Priorität",esc(r.prio||"–")],["Ansprechpartner",esc([r.kontakt,r.kontakt2?"Vertretung: "+r.kontakt2:""].filter(Boolean).join(" · ")||"–")],["Kontakt",esc([r.kTel,r.kMail].filter(Boolean).join(" · ")||"–")],["Zuständig",esc(r.zust||"–")],["Gemeldet von",esc(r.gemeldet||"–")],["Erstellt",fmtDate(r.erstellt)],["Frist",fmtDate(r.frist)||"–"],["Kosten",r.kosten?esc(r.kosten)+" €":"–"]])}
    <h2>Beschreibung</h2><p>${esc(r.text||"–").replace(/\n/g,"<br>")}</p>
-   <h2>Erledigung</h2>${kv([["Erledigt am",fmtDate(a.datum)||"–"],["Abgezeichnet von",esc(a.name||"–")],["Zeitpunkt",a.at?new Date(a.at).toLocaleString("de-DE"):"–"]])}<p>${esc(a.bericht||"").replace(/\n/g,"<br>")}</p>
+   <h2>Erledigung</h2>${kv([["Erledigt am",fmtDate(a.datum)||"–"],[a.extern?"Erledigt durch (Fremdfirma)":"Abgezeichnet von",esc(a.name||"–")+(a.vertretung?" (in Vertretung für "+esc(a.vertretung)+")":"")+(a.extern&&a.erfasst?" – erfasst von "+esc(a.erfasst):"")],["Zeitpunkt",a.at?new Date(a.at).toLocaleString("de-DE"):"–"]])}<p>${esc(a.bericht||"").replace(/\n/g,"<br>")}</p>
    <div class="sig"><div>${fmtDate(a.datum)}<div class="line">Datum</div></div><div>${sig?`<img src="${sig}" alt="">`:""}<div class="line">Unterschrift ${esc(a.name||"")}</div></div></div>
    <h2>Verlauf</h2><table>${(r.log||[]).map(x=>`<tr><td style="width:30%">${new Date(x.at).toLocaleString("de-DE")}</td><td>${esc(x.t)}</td></tr>`).join("")}</table>`)}
 async function keyDoc(k,a){const sig=await sigSrc(a.sig);
@@ -3350,8 +3767,9 @@ async function recModel(m,id,r){
   M.fields.filter(f=>f.t==="area"&&r[f.k]).forEach(f=>blocks.push({h:f.l},{p:r[f.k]}));
   if(m==="auftraege"){
     if(r.bearb||r.angelegtVon)blocks.splice(2,0,{kv2:[["Angelegt von",r.angelegtVon||"–"],["Angenommen von",r.bearb?`${uName(r.bearb)}${r.bearbAm?" am "+new Date(r.bearbAm).toLocaleDateString("de-DE"):""}`:"–"]]});
-    if(r.abschluss){const a=r.abschluss;blocks.push({h:"Erledigung"},{kv2:[["Erledigt am",fmtDate(a.datum)],["Abgezeichnet von",a.name||"–"],["Zeitpunkt",new Date(a.at).toLocaleString("de-DE")],["Status",A_STATUS[r.status]?.[0]||""]]});
-      if(a.bericht)blocks.push({p:a.bericht});blocks.push({sig:{date:fmtDate(a.datum),img:await sigSrc(a.sig),label:`Unterschrift ${a.name||""}`}})}
+    if(r.abschluss){const a=r.abschluss;blocks.push({h:"Erledigung"},{kv2:[["Erledigt am",fmtDate(a.datum)],[a.extern?"Erledigt durch (Fremdfirma)":"Abgezeichnet von",(a.name||"–")+(a.vertretung?" (in Vertretung für "+a.vertretung+")":"")],a.extern?["Fertigmeldung erfasst von",a.erfasst||"–"]:["Zeitpunkt",new Date(a.at).toLocaleString("de-DE")],["Status",A_STATUS[r.status]?.[0]||""]]});
+      if(a.bericht)blocks.push({p:a.bericht});if(!a.extern||a.sig)blocks.push({sig:{date:fmtDate(a.datum),img:await sigSrc(a.sig),label:`Unterschrift ${a.name||""}`}})}
+    if((r.docs||[]).length)blocks.push({h:"Nachweise"},{p:r.docs.map(d=>"• "+d.name+" ("+new Date(d.t).toLocaleDateString("de-DE")+")").join("\n")});
     if((r.log||[]).length)blocks.push({h:"Verlauf"},{table:{head:["Zeitpunkt","Eintrag"],w:[.24,.76],sz:8.2,rows:r.log.map(x=>[new Date(x.at).toLocaleString("de-DE"),x.t])}});
   }
   if(m==="wartung"){const n=planNext(r),ot=openTicketFor("planId",id);
@@ -3359,7 +3777,7 @@ async function recModel(m,id,r){
     const h=(r.hist||[]).slice().sort((a,b)=>a.datum<b.datum?1:-1);
     blocks.push({h:"Durchführungen"},h.length?{table:{head:["Datum","Durch","Ergebnis / Bemerkung","Auftrag"],w:[.14,.28,.43,.15],rows:h.map(x=>[fmtDate(x.datum),x.von||"",x.bem||"",x.auftrag||""])}}:{p:"Noch keine eingetragen."})}
   if(m==="anlagen"){const pl=recs("wartung").filter(([,p])=>p.anlage===id),tk=tickets().filter(([,t])=>t.anlage===id).sort((a,b)=>String(b[1].nr).localeCompare(String(a[1].nr)));
-    blocks.push({h:"Wartung & Prüfungen"},pl.length?{table:{head:["Bezeichnung","Intervall","Zuletzt","Nächste"],w:[.46,.18,.18,.18],rows:pl.map(([,p])=>[p.bez||"",MODS.wartung.fields[4].ol[p.intervall||""]||"",fmtDate(p.letzte)||"–",planNext(p)?fmtDate(planNext(p)):"–"])}}:{p:"Keine."});
+    blocks.push({h:"Wartung & Prüfungen"},pl.length?{table:{head:["Bezeichnung","Intervall","Zuletzt","Nächste"],w:[.46,.18,.18,.18],rows:pl.map(([,p])=>[p.bez||"",W_INT_OL[p.intervall||""]||"",fmtDate(p.letzte)||"–",planNext(p)?fmtDate(planNext(p)):"–"])}}:{p:"Keine."});
     blocks.push({h:"Aufträge"},tk.length?{table:{head:["Nr.","Auftrag","Status","Erledigt"],w:[.15,.5,.17,.18],rows:tk.map(([,t])=>[t.nr,t.titel||"",A_STATUS[t.status]?.[0]||"",fmtDate(t.abschluss?.datum)||"–"])}}:{p:"Keine."})}
   if(m==="schluessel"){const au=(r.ausgaben||[]).slice().sort((a,b)=>a.datum<b.datum?1:-1);
     blocks.push({h:`Ausgaben · ${num(r.anzahl)-keyOut(r)} von ${num(r.anzahl)} verfügbar`},au.length?{table:{head:["Empfänger","Funktion / Firma","Anz.","Ausgabe","Ausgegeben von","Rückgabe bis","Zurück am"],w:[.18,.17,.06,.12,.17,.15,.15],
@@ -3390,7 +3808,7 @@ function listModel(m,rows){
   const trs=rows.map(r=>({cells:cols.map(c=>{let v=val(c,r);
     if(m==="auftraege"&&c[0]==="Frist"&&OPEN_ST.includes(r.status)&&r.frist&&daysUntil(r.frist)<0)return {t:v,c:"over"};
     if(m==="wartung"&&c[0]==="Nächste"){const n=planNext(r);if(!n||daysUntil(n)<0)return {t:v||"Termin fehlt",c:"over"}}
-    if(m==="wartung"&&c[0]==="Intervall (Monate)")return MODS.wartung.fields[4].ol[r.intervall||""]||"";
+    if(m==="wartung"&&c[0]==="Intervall (Monate)")return W_INT_OL[r.intervall||""]||"";
     return v})}));
 
   const filt=[st.lieg?"Liegenschaft: "+liegName(st.lieg):"",M.filter?(M.filter.opts.find(o=>o[0]===st.f)||[])[1]||"":"",M.month&&st.month?new Date(st.month+"-01").toLocaleDateString("de-DE",{month:"long",year:"numeric"}):"",st.q?"Suche: "+st.q:""].filter(Boolean).join(" · ");
@@ -3400,13 +3818,13 @@ function listModel(m,rows){
 function liegReportModel(lid){
   const o=objs.get(lid),st=stats(o),blocks=[];
   const t=(head,w,rows,empty)=>rows.length?{table:{head,w,rows,sz:8.3}}:{p:empty||"keine"};
-  blocks.push({h:"Stammdaten"},{kv2:[["Adresse",o.adresse||"–"],["Nutzung",o.nutzung||"–"],["Baujahr",o.baujahr||"–"],["Letzte Begehung",fmtDate(o.datum)||"–"],["Status Begehung",(STATUS[o.status]||STATUS.offen)[0]],["Begangen von",o.bearbeiter||"–"]]});
+  blocks.push({h:"Stammdaten"},{kv2:[["Adresse",o.adresse||"–"],["Letzte Begehung",fmtDate(o.datum)||"–"],["Status Begehung",(STATUS[o.status]||STATUS.offen)[0]],["Leitung",o.leitung||"–"],["Stellv. Leitung",o.stvLeitung||"–"],["Telefon",o.telefon||"–"],["E-Mail",o.email||"–"]]});
   blocks.push({h:"Kennzahlen"},{kv2:[["Unterverteilungen",String(st.uv)],["Sicherungen / FI",`${st.sich} / ${st.fi}`],["Leuchten",String(st.leuchten)],["Sonderanlagen",String(st.sonder)],["Brandschutztüren",String(st.tueren)],["Leitern & Tritte",`${st.lad}${st.ladDue?` (${st.ladDue} offen)`:""}`],["Mängel Zustand 3–4",{t:String(st.maengel),c:st.maengel?"over":""}]]});
   const mg=[];SECTIONS.filter(hasZ).forEach(s=>(o.rows[s.key]||[]).forEach(r=>{if(+r.zustand>=3)mg.push([s.label,r[s.cols[0].k]||"",r.bem||r.text||"",{t:String(r.zustand),c:"over"}])}));
   blocks.push({h:"Mängel aus der Begehung"},t(["Bereich","Element","Bemerkung","Zust."],[.22,.22,.46,.1],mg));
   const tk=tickets().filter(([,x])=>x.lieg===lid&&OPEN_ST.includes(x.status)).map(([,x])=>[x.nr,x.titel||"",x.zust||"",x.frist&&daysUntil(x.frist)<0?{t:fmtDate(x.frist),c:"over"}:fmtDate(x.frist)||"–",A_STATUS[x.status]?.[0]||""]);
   blocks.push({h:"Offene Aufträge"},t(["Nr.","Auftrag","Zuständig","Frist","Status"],[.13,.4,.2,.13,.14],tk));
-  const pl=recs("wartung").filter(([,p])=>p.lieg===lid).map(([,p])=>p).sort(MODS.wartung.sort).map(p=>{const n=planNext(p);return [p.bez||"",MODS.wartung.fields[4].ol[p.intervall||""]||"",fmtDate(p.letzte)||"–",!n||daysUntil(n)<0?{t:n?fmtDate(n):"Termin fehlt",c:"over"}:fmtDate(n),p.dienst||""]});
+  const pl=recs("wartung").filter(([,p])=>p.lieg===lid).map(([,p])=>p).sort(MODS.wartung.sort).map(p=>{const n=planNext(p);return [p.bez||"",W_INT_OL[p.intervall||""]||"",fmtDate(p.letzte)||"–",!n||daysUntil(n)<0?{t:n?fmtDate(n):"Termin fehlt",c:"over"}:fmtDate(n),p.dienst||""]});
   blocks.push({h:"Wartung & Prüfungen"},t(["Prüfung","Intervall","Zuletzt","Nächste","Dienstleister"],[.34,.16,.13,.14,.23],pl));
   const so=(o.rows.sonder||[]).map(r=>[r.bez||"",r.art||"",r.ort||"",r.herst||"",+r.zustand>=3?{t:String(r.zustand),c:"over"}:(r.zustand||"–"),r.bem||""]);
   if(so.length)blocks.push({h:"Sonderanlagen"},t(["Bezeichnung","Art","Standort","Hersteller / Typ","Zust.","Bemerkung"],[.2,.18,.16,.16,.07,.23],so));
@@ -3475,7 +3893,7 @@ function quartalModel(y,q,auto){
 function quarterOpts(sel){const out=[];let [y,q]=[new Date().getFullYear(),Math.floor(new Date().getMonth()/3)+1];
   for(let i=0;i<8;i++){const v=`${y}-Q${q}`;out.push(`<option value="${v}"${v===sel?" selected":""}>${q}. Quartal ${y}${i===0?" (laufend)":""}</option>`);q--;if(!q){q=4;y--}}return out.join("")}
 let qBusy=false;
-async function quartalAuto(){if(qBusy||mode!=="local"||LAD_ONLY||!C.historie||!objs.size)return;const [y,q]=prevQuarter(),hid=`quartal-${y}-Q${q}`;if(C.historie.map.has(hid))return;
+async function quartalAuto(){if(qBusy||(mode!=="local"&&mode!=="db")||!meU()&&SERVER||LAD_ONLY||!C.historie||!objs.size)return;const [y,q]=prevQuarter(),hid=`quartal-${y}-Q${q}`;if(C.historie.map.has(hid))return;
   qBusy=true;try{const name=`Quartalsübersicht ${y}-Q${q}`,bytes=await renderPDF([quartalModel(y,q,true)],name);
     const fid=await IMG.put(new Blob([bytes],{type:"application/pdf"}),`dquartal${y}Q${q}`);
     if(!C.historie.map.has(hid)){C.historie.map.set(hid,{at:Date.now(),who:"automatisch",act:"Quartalsbericht",area:"Berichte",label:`Quartalsübersicht ${q}. Quartal ${y}`,note:"Automatisch zu Beginn des neuen Quartals erstellt",docs:[{id:fid,name:name+".pdf",t:Date.now()}]});
@@ -3573,11 +3991,11 @@ function liegReport(lid){
   const an=recs("anlagen").filter(([,a])=>a.lieg===lid).map(([,a])=>a);
   const ks=recs("schluessel").filter(([,x])=>x.lieg===lid).map(([,x])=>x);
   const t=(h,rows)=>rows.length?`<table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`:`<p class="muted">keine</p>`;
-  return docWrap("Liegenschaftsbericht",liegName(lid),`<h2>Stammdaten</h2>${kv([["Liegenschaft",esc(liegName(lid))],["Adresse",esc(o.adresse||"–")],["Nutzung",esc(o.nutzung||"–")],["Baujahr",esc(o.baujahr||"–")],["Letzte Begehung",fmtDate(o.datum)||"–"],["Status Begehung",esc((STATUS[o.status]||STATUS.offen)[0])]])}
+  return docWrap("Liegenschaftsbericht",liegName(lid),`<h2>Stammdaten</h2>${kv([["Liegenschaft",esc(liegName(lid))],["Adresse",esc(o.adresse||"–")],["Leitung",esc(o.leitung||"–")],["Stellv. Leitung",esc(o.stvLeitung||"–")],["Telefon",esc(o.telefon||"–")],["E-Mail",esc(o.email||"–")],["Letzte Begehung",fmtDate(o.datum)||"–"],["Status Begehung",esc((STATUS[o.status]||STATUS.offen)[0])]])}
    <h2>Kennzahlen</h2>${kv([["Unterverteilungen / Sicherungen / FI",`${st.uv} / ${st.sich} / ${st.fi}`],["Leuchten",st.leuchten],["Sonderanlagen",st.sonder],["Brandschutztüren",st.tueren],["Leitern & Tritte",`${st.lad}${st.ladDue?` (davon ${st.ladDue} offen)`:""}`],["Mängel Zustand 3–4",st.maengel]])}
    <h2>Mängel aus der Begehung</h2>${t(["Bereich","Element","Bemerkung","Zustand"],mangel.map(m=>[esc(m[0]),esc(m[1]),esc(m[2]),`<b>${m[3]}</b>`]))}
    <h2>Offene Aufträge</h2>${t(["Nr.","Auftrag","Zuständig","Frist","Status"],tk.map(x=>[esc(x.nr),esc(x.titel||""),esc(x.zust||""),`<span class="${x.frist&&daysUntil(x.frist)<0?"over":""}">${fmtDate(x.frist)}</span>`,esc(A_STATUS[x.status]?.[0]||"")]))}
-   <h2>Wartung & Prüfungen</h2>${t(["Prüfung","Intervall","Zuletzt","Nächste","Dienstleister"],pl.map(p=>{const n=planNext(p);return [esc(p.bez),esc(MODS.wartung.fields[4].ol[p.intervall||""]||""),fmtDate(p.letzte)||"–",`<span class="${!n||daysUntil(n)<0?"over":""}">${n?fmtDate(n):"Termin fehlt"}</span>`,esc(p.dienst||"")]}))}
+   <h2>Wartung & Prüfungen</h2>${t(["Prüfung","Intervall","Zuletzt","Nächste","Dienstleister"],pl.map(p=>{const n=planNext(p);return [esc(p.bez),esc(W_INT_OL[p.intervall||""]||""),fmtDate(p.letzte)||"–",`<span class="${!n||daysUntil(n)<0?"over":""}">${n?fmtDate(n):"Termin fehlt"}</span>`,esc(p.dienst||"")]}))}
    <h2>Leitern & Tritte</h2>${t(["Art","Inv.-Nr.","Typ","Standort","Prüfstatus"],lad.map(x=>x.map(esc)))}
    <h2>Anlagen & Geräte</h2>${t(["Inv.-Nr.","Bezeichnung","Kategorie","Standort","Status"],an.map(a=>[esc(a.inv||""),esc(a.bez||""),esc(a.kat||""),esc(a.ort||""),esc(a.status||"")]))}
    <h2>Schlüssel</h2>${t(["Nr.","Bezeichnung","Bestand","Ausgegeben an"],ks.map(x=>[esc(x.nr||""),esc(x.bez||""),num(x.anzahl),esc(keyOpen(x).map(a=>a.an).join(", ")||"–")]))}
@@ -3612,7 +4030,7 @@ async function exportModCSV(m,rows){
 async function exportCSV(o){
   const q=v=>{v=String(v??"");return /[;"\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v};
   const L=[];L.push(["Objekt-Nr.",o.nr].map(q).join(";"));L.push(["Liegenschaft",o.name].map(q).join(";"));L.push(["Adresse",o.adresse].map(q).join(";"));
-  L.push(["Begehung",fmtDate(o.datum),"von",o.bearbeiter].map(q).join(";"));L.push("");
+  L.push(["Begehung",fmtDate(o.datum)].map(q).join(";"));L.push(["Leitung",o.leitung||"","Stellv. Leitung",o.stvLeitung||""].map(q).join(";"));L.push(["Telefon",o.telefon||"","E-Mail",o.email||""].map(q).join(";"));L.push("");
   SECTIONS.forEach(s=>{L.push(q((s.group==="elektro"?"ELEKTRO – ":"")+s.label.toUpperCase()));L.push(s.cols.map(c=>q(c.l)).join(";"));
     o.rows[s.key].forEach(r=>L.push(s.cols.map(c=>q(c.t==="date"?fmtDate(r[c.k]):c.t==="due"?(nextDue(r)?dueInfo(r).txt:""):c.t==="pstat"?ladStatus(r).txt:c.ol?c.ol[r[c.k]||""]:r[c.k])).join(";")));L.push("")});
   const name=((o.nr?o.nr+" ":"")+(o.name||"Liegenschaft")).replace(/[^\wäöüÄÖÜß\- ]/g,"").trim()||"Liegenschaft";
@@ -3648,8 +4066,73 @@ async function startLocal(){
   if(OFFLINE)await initFile();
 }
 
+/* =====================================================================
+   Servermodus (Supabase) – nur aktiv, wenn window.FMS_SERVER gesetzt ist (Build „FMS-Server“).
+   Stellt dieselbe Schnittstelle bereit wie der bisherige „db“-Modus: collection(n).doc(id).set/delete und onSnapshot.
+   Daten: Tabelle public.records (coll, id, data), Fotos/PDFs: Speicher „fms“. Rechte prüft der Server (siehe supabase-setup.sql).
+   ===================================================================== */
+const SERVER=!!window.FMS_SERVER;let sb=null,serverEmail="";const signedUrls=new Map();
+function errMsg(e){const m=String((e&&(e.message||e.error_description))||e||"");if(/row-level security|permission|42501|403/i.test(m+(e&&e.code)))return "Keine Berechtigung für diese Änderung";
+  if(/fetch|network|Failed to fetch|NetworkError/i.test(m))return "Keine Verbindung zum Server – Änderung wird nicht gespeichert";return m||"Fehler"}
+function authScreen(){return new Promise(res=>{const el=$("#login");el.hidden=false;document.body.classList.add("locked");let am="in",msg="",busy=false;
+  const render=()=>{el.innerHTML=`<div class="lg-box" role="dialog" aria-modal="true" aria-labelledby="auT"><div class="lg-brand">${esc(APP_LABEL)}</div>
+    <h1 id="auT">${am==="in"?"Anmelden":am==="up"?"Registrieren":"Passwort vergessen"}</h1>
+    <form id="auForm" class="lg-pin" style="max-width:360px;align-items:stretch;text-align:left">
+      <label for="auMail">E-Mail</label><input id="auMail" class="gs-in" type="email" autocomplete="username" required value="${esc((document.getElementById("auMail")||{}).value||"")}">
+      ${am!=="reset"?`<label for="auPw">Passwort${am==="up"?" (mindestens 8 Zeichen)":""}</label><input id="auPw" class="gs-in" type="password" autocomplete="${am==="up"?"new-password":"current-password"}" required minlength="8">`:""}
+      <button class="btn pri" type="submit"${busy?" disabled":""}>${busy?"Bitte warten …":am==="in"?"Anmelden":am==="up"?"Konto anlegen":"Link zum Zurücksetzen schicken"}</button>
+      ${msg?`<p class="msg ${msg.split(":")[0]}">${esc(msg.split(/:(.*)/s)[1])}</p>`:""}</form>
+    <div class="actions" style="justify-content:center">${am!=="in"?`<button class="btn ghost" type="button" data-au="in">Zur Anmeldung</button>`:`<button class="btn ghost" type="button" data-au="up">Noch kein Konto? Registrieren</button><button class="btn ghost" type="button" data-au="reset">Passwort vergessen</button>`}</div>
+    <p class="note">Testversion mit Server (Supabase, Frankfurt). Zugang bekommt nur, wer vom Administrator in FMS mit seiner E-Mail-Adresse eingetragen ist.</p></div>`;
+    setTimeout(()=>{const i=$("#auMail");if(i&&!i.value)i.focus();else{const p=$("#auPw");if(p)p.focus()}},30)};
+  el.onclick=e=>{const b=e.target.closest("[data-au]");if(!b)return;am=b.dataset.au;msg="";render()};
+  el.onsubmit=async e=>{e.preventDefault();if(busy)return;const email=$("#auMail").value.trim(),pw=$("#auPw")?$("#auPw").value:"";busy=true;msg="";render();$("#auMail").value=email;
+    try{if(am==="in"){const {data,error}=await sb.auth.signInWithPassword({email,password:pw});if(error)throw error;el.onsubmit=el.onclick=null;return res(data.session)}
+      if(am==="up"){const {data,error}=await sb.auth.signUp({email,password:pw,options:{emailRedirectTo:location.href.split("#")[0].split("?")[0]}});if(error)throw error;
+        if(data.session){el.onsubmit=el.onclick=null;return res(data.session)}msg="ok:Konto angelegt. Bitte den Link in der Bestätigungs-Mail öffnen, dann hier anmelden.";am="in"}
+      if(am==="reset"){const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.href.split("#")[0].split("?")[0]});if(error)throw error;msg="ok:Falls die Adresse bekannt ist, kommt gleich eine E-Mail mit einem Link.";am="in"}}
+    catch(err){const m=String(err.message||err);msg="err:"+(/invalid login/i.test(m)?"E-Mail oder Passwort stimmt nicht.":/not confirmed/i.test(m)?"Die E-Mail-Adresse ist noch nicht bestätigt – bitte den Link in der Mail öffnen.":/already registered/i.test(m)?"Für diese Adresse gibt es schon ein Konto – bitte anmelden.":/password/i.test(m)&&/6|8|short/i.test(m)?"Das Passwort ist zu kurz.":m)}
+    busy=false;render()};
+  render()})}
+async function startServer(){
+  const cfg=window.FMS_SERVER;
+  if(!window.supabase||!window.supabase.createClient){setSave("err","Server-Bibliothek fehlt (supabase.min.js)");return}
+  sb=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:"fms-server-auth"}});
+  sb.auth.onAuthStateChange(async(ev)=>{if(ev==="SIGNED_OUT")location.reload();
+    if(ev==="PASSWORD_RECOVERY"){const pw=prompt("Neues Passwort festlegen (mindestens 8 Zeichen):");if(pw&&pw.length>=8){const {error}=await sb.auth.updateUser({password:pw});alert(error?"Fehler: "+error.message:"Passwort geändert.")}}});
+  let {data:{session}}=await sb.auth.getSession();
+  if(!session)session=await authScreen();
+  serverEmail=String(session.user.email||"").toLowerCase();setSave("busy","Daten werden geladen …");
+  const store={},listeners={},timers={};
+  const emit=n=>{const m=store[n]||new Map();(listeners[n]||[]).forEach(cb=>cb({docs:[...m.entries()].map(([id,d])=>({id,data:()=>d})),metadata:{fromCache:false}}))};
+  const loadAll=async()=>{const out=[];for(let from=0;;from+=1000){const {data,error}=await sb.from("records").select("coll,id,data").eq("deleted",false).range(from,from+999);if(error)throw error;out.push(...data);if(data.length<1000)break}return out};
+  let rows=[];try{rows=await loadAll()}catch(e){setSave("err","Laden fehlgeschlagen: "+errMsg(e))}
+  rows.forEach(r=>{(store[r.coll]=store[r.coll]||new Map()).set(r.id,r.data)});
+  sb.channel("fms-records").on("postgres_changes",{event:"*",schema:"public",table:"records"},p=>{const r=(p.new&&p.new.coll)?p.new:p.old;if(!r||!r.coll)return;
+    const m=store[r.coll]=store[r.coll]||new Map();if(p.eventType==="DELETE"||r.deleted)m.delete(r.id);else if(r.data)m.set(r.id,r.data);
+    clearTimeout(timers[r.coll]);timers[r.coll]=setTimeout(()=>emit(r.coll),60)})
+    .subscribe(st=>{if(st==="CHANNEL_ERROR"||st==="TIMED_OUT")setSave("err","Live-Verbindung unterbrochen – Änderungen anderer erscheinen erst nach Neuladen");if(st==="SUBSCRIBED"&&!anyDirty())setSave("ok",savedLabel())});
+  /* nach Rückkehr in die App (iPad im Hintergrund) neu laden, falls Live-Ereignisse verpasst wurden */
+  document.addEventListener("visibilitychange",async()=>{if(document.visibilityState!=="visible")return;try{const all=await loadAll();const seen={};all.forEach(r=>{(seen[r.coll]=seen[r.coll]||new Map()).set(r.id,r.data)});
+    Object.keys({...store,...seen}).forEach(n=>{store[n]=seen[n]||new Map();emit(n)})}catch(e){}});
+  db={collection(n){return {doc(id){id=id||rid();return {id,
+      async set(data){const {error}=await sb.from("records").upsert({coll:n,id,data,updated:data&&data.updated||Date.now(),deleted:false,updated_at:new Date().toISOString()});if(error)throw Object.assign(new Error(errMsg(error)),{code:error.code});(store[n]=store[n]||new Map()).set(id,data)},
+      async delete(){const {error}=await sb.from("records").update({deleted:true,updated:Date.now(),updated_at:new Date().toISOString()}).eq("coll",n).eq("id",id);if(error)throw Object.assign(new Error(errMsg(error)),{code:error.code});if(store[n])store[n].delete(id)}}},
+    onSnapshot(cb){(listeners[n]=listeners[n]||[]).push(cb);setTimeout(()=>emit(n),0)}}}};
+  assets={async upload(blob){const ext=blob.type==="application/pdf"?".pdf":blob.type==="image/png"?".png":".jpg",id="s"+rid()+ext;
+      const {error}=await sb.storage.from("fms").upload(id,blob,{contentType:blob.type||"application/octet-stream",upsert:false});if(error)throw error;return {id,url:null}},
+    async delete(id){await sb.storage.from("fms").remove([id])}};
+  mode="db";col=db.collection("objekte");$("#bkExp").hidden=!canSave();
+  col.onSnapshot(applySnapshot);
+  COLLS.forEach(n=>{C[n].ref=db.collection(n);C[n].ref.onSnapshot(s=>cApply(n,s))});
+  setTimeout(quartalAuto,8000);setTimeout(sbAuto,12000);renderBkInfo();
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")setTimeout(sbAuto,5000)})}
+async function serverUrl(id){const c=signedUrls.get(id);if(c&&c.t>Date.now())return c.u;const {data,error}=await sb.storage.from("fms").createSignedUrl(id,3600);if(error||!data)return null;signedUrls.set(id,{u:data.signedUrl,t:Date.now()+50*60000});return data.signedUrl}
+async function serverLogout(){try{await sb.auth.signOut()}catch(e){}location.reload()}
+
 (async()=>{
   setView(view);
+  if(SERVER){await startServer();return}
   const c=window.claude;
   if(!c||!c.use){startLocal();return}
   try{dl=await c.use("downloads")}catch(e){dl=null}
