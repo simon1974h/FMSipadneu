@@ -1,6 +1,6 @@
 # FMS – Bedienungsanleitung
 
-Stand: 08.12.2026, 13:57
+Stand: 08.12.2026, 14:19
 
 FMS ist unser Programm für Liegenschaften, Aufträge, Wartungen und Prüfungen. Es läuft auf dem iPad und am PC, auch ohne Internet. Lies zuerst „Einstieg“ und „Für alle“, danach den Teil zu deiner Rolle.
 
@@ -75,11 +75,20 @@ Unter **Liegenschaften** hat jedes Gebäude Reiter für die Erstaufnahme bei der
 - **Brandschutz:** Türen, **Feuerlöscher** (Standort, Art, Inhalt, Anzahl), **Rauchwarnmelder** (Raum, Anzahl, Typ, Tausch fällig), **CO₂-Melder** (CO₂-Ampel oder CO-Melder, Raum, Anzahl, Versorgung, Tausch), **Brandmeldeanlage** (vorhanden, Zentrale, Aufschaltung Feuerwehr), **Sicherheitsbeleuchtung** (Zentral-, Gruppen- oder Einzelbatterie, Hersteller, Leuchten).
 - **Haustechnik:** **Heizungsanlage** (Art, Hersteller/Typ, Leistung, Baujahr, Wartungsfirma, Schornsteinfeger).
 - **Anlagen:** besondere oder teure Einzelgeräte (z. B. Gewerbespülmaschine, Hebebühne) mit Inventar-Nr., Fotos, **QR-Etikett** und eigener Auftragsgeschichte. **+ Anlage** legt ein Gerät für diese Liegenschaft an. (Der frühere Menüpunkt „Anlagen“ oben ist entfallen.)
-- **Besondere Begebenheiten**.
+- **Besondere Begebenheiten:** Hinweise zum Nachschlagen, z. B. energetische Besonderheiten (Dämmung, PV, Wärmepumpe), bauliche Maßnahmen, Auflagen, Denkmalschutz, Zugang. Spalten: Bereich, Art, Beschreibung (mehrzeilig), Seit/Jahr, Hinweis/Quelle, dazu Fotos und Unterlagen je Zeile. Mängel und Arbeiten gehören in Aufträge.
 
 In diesen Tabellen gibt es oben den Knopf **Wartung anlegen**. Er legt die passende Wartung/Prüfung für die Liegenschaft aus der Vorlage an, z. B. Feuerlöscher alle 2 Jahre nach DIN 14406-4. Gibt es sie schon, heißt der Knopf **Wartung öffnen**.
 
 Mit **+ Zeile** einen Eintrag anlegen. Beim Zustand bedeutet 1 gut, 2 leichte Mängel, 3 Mängel, 4 dringend. Bei Zustand 3 oder 4 macht der Knopf in der Spalte „Auftrag“ direkt einen Reparatur-Auftrag daraus. Fotos und Unterlagen lassen sich an jede Zeile hängen.
+
+**Kalenderwoche statt Datum**
+
+In Aufträgen, Terminen und Wartungen gibt es das Feld **Kalenderwoche**, z. B. „KW 51 · 14.12.–18.12.2026“. Wählst du eine Woche, setzt FMS die Daten selbst:
+- **Termin/Einsatz:** von Montag bis Freitag. Im Kalender sind alle fünf Tage belegt.
+- **Wartung:** Nächster Termin Montag, geplant bis Freitag.
+- **Auftrag:** Erledigen bis Freitag. Im Kalender erscheint der Auftrag über die ganze Woche.
+
+In Listen steht „KW 51“ dabei. Änderst du danach ein Datum von Hand auf einen Tag außerhalb der Woche, gilt wieder das einzelne Datum.
 
 **Termine und Einsätze**
 

@@ -73,6 +73,7 @@ a{color:inherit}
 .ladbox .kpis{display:flex;flex-wrap:wrap}.ladbox .kpis .kpi{flex:1 1 110px}
 .selc{width:36px;text-align:center}.selc input{width:18px;height:18px;cursor:pointer}tr.sel td{background:color-mix(in srgb,var(--accent,#0B6E79) 8%,transparent)}
 .selbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;margin-bottom:10px;border:1px solid var(--line);border-radius:var(--r);background:var(--sunk)}
+.tdarea{min-width:280px}.tdarea textarea{width:100%;min-height:44px;resize:vertical;font:inherit}
 .flink{font-weight:500;text-transform:none;letter-spacing:0;margin-left:6px;font-size:12px}
 .vtip{display:block;margin-top:4px;color:var(--muted);font-size:12.5px;font-weight:400}.lwho{color:var(--muted)}
 .nwdocs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.nwdoc{display:inline-flex;align-items:center;gap:2px}.nwdoc .btn svg{width:14px;height:14px;margin-right:4px}.nwdoc .x{width:26px;height:26px;font-size:16px}
@@ -551,12 +552,12 @@ const ALL_SECTIONS = [
    cols:[{k:"art",l:"Art",t:"sel",o:["","Gas-Brennwert","Gas-Niedertemperatur","Öl","Wärmepumpe","Fernwärme","Pellet / Holz","Elektro","Sonstige"]},{k:"herst",l:"Hersteller / Typ",ph:"Viessmann Vitodens 200"},
          {k:"kw",l:"Leistung",ph:"35 kW"},{k:"bj",l:"Baujahr",ph:"2012"},{k:"ort",l:"Standort",ph:"Heizungsraum KG"},{k:"firma",l:"Wartungsfirma",ph:"Heizung Becker"},
          {k:"sf",l:"Schornsteinfeger",ph:"Bezirksschornsteinfeger"},{k:"zustand",l:"Zustand",t:"z"},{k:"bem",l:"Bemerkung",ph:"z. B. Wartungsvertrag bis 2027"}]},
-  {key:"bes", group:"bes", label:"Besondere Begebenheiten", hint:"Alles, was in keine Tabelle passt: Mängel, Auffälligkeiten, To-dos.",
-   cols:[{k:"bereich",l:"Bereich",ph:"Keller"},{k:"text",l:"Beschreibung",ph:"Feuchtigkeit an Verteilung"},
-         {k:"prio",l:"Priorität",t:"sel",o:["","niedrig","mittel","hoch"]},{k:"mass",l:"Maßnahme",ph:"Elektriker beauftragen"},{k:"zustand",l:"Zustand",t:"z"}]}
+  {key:"bes", group:"bes", label:"Besondere Begebenheiten", hint:"Hinweise zur Liegenschaft zum Nachschlagen: energetische Besonderheiten (z. B. Dämmung, PV, Wärmepumpe), bauliche Maßnahmen, Auflagen, Denkmalschutz, Besonderheiten bei Zugang oder Nutzung. Fotos und Unterlagen je Zeile anhängen. Mängel und Arbeiten bitte als Auftrag anlegen.",
+   cols:[{k:"bereich",l:"Bereich",ph:"z. B. Dach, Keller, ganzes Gebäude"},{k:"art",l:"Art",t:"sel",o:["","Energetisch","Baulich","Technik","Brandschutz / Sicherheit","Auflage / Genehmigung","Zugang / Schlüssel","Außenanlagen","Nutzung / Organisation","Sonstiges"]},
+         {k:"text",l:"Beschreibung",t:"area",ph:"z. B. Dachdämmung 2019 erneuert, PV-Anlage 9,8 kWp auf Süddach"},{k:"jahr",l:"Seit / Jahr",ph:"2019"},{k:"quelle",l:"Hinweis / Quelle",ph:"z. B. Energieausweis, Bauakte"}]}
 ];
 /* Versionsstempel – wird vom Build-Skript (build-windows.ps1) bei jedem Stand auf Datum und Uhrzeit gesetzt */
-const FMS_VERSION="08.12.2026, 13:57";
+const FMS_VERSION="08.12.2026, 14:19";
 const MODE = window.APP_MODE||"begehung", LAD_ONLY = MODE==="leiter";
 const APP_ID = LAD_ONLY?"leiterpruefung":"begehung", APP_LABEL = LAD_ONLY?"Leiterprüfung":"FMS", APP_FILE = LAD_ONLY?"Leiterpruefung":"FMS";
 const SECTIONS = LAD_ONLY?ALL_SECTIONS.filter(s=>s.group==="leiter").map(s=>{const cols=s.cols.filter(c=>c.k!=="ort");
@@ -1288,6 +1289,7 @@ function stammHTML(o){
       return `<button type="button" class="ov" data-goto="${s.group}:${s.key}"><h3>${grp}${s.label}</h3><div class="bar">${rows.length?
         `${ok?`<i style="width:${ok/d*100}%;background:var(--z1)"></i>`:""}${soon?`<i style="width:${soon/d*100}%;background:var(--z2)"></i>`:""}${bad?`<i style="width:${bad/d*100}%;background:var(--z4)"></i>`:""}${out?`<i style="width:${out/d*100}%;background:var(--line)"></i>`:""}`:""}</div>
         <small>${rows.length-out} Stück${c("missing")?` · ${c("missing")} ohne Erstprüfung`:""}${c("over")?` · ${c("over")} überfällig`:""}${c("locked")?` · ${c("locked")} gesperrt`:""}</small></button>`}
+    if(!hasZ(s)&&!s.cols.some(c=>c.t==="due"))return `<button type="button" class="ov" data-goto="${s.group}:${s.key}"><h3>${grp}${s.short||s.label}</h3><div class="bar"></div><small>${rows.length} Eintr${rows.length===1?"ag":"äge"}</small></button>`;
     if(!hasZ(s)){const n=rows.reduce((a,x)=>a+num(x.anz),0);const st=rows.map(dueInfo);const over=st.filter(x=>x.state==="over").length,soon=st.filter(x=>x.state==="soon").length,ok=st.filter(x=>x.state==="ok").length,none=rows.length-over-soon-ok;const d=rows.length||1;
       return `<button type="button" class="ov" data-goto="${s.group}:${s.key}"><h3>${grp}${s.short||s.label}</h3><div class="bar">${rows.length?
         `${ok?`<i style="width:${ok/d*100}%;background:var(--z1)"></i>`:""}${soon?`<i style="width:${soon/d*100}%;background:var(--z2)"></i>`:""}${over?`<i style="width:${over/d*100}%;background:var(--z4)"></i>`:""}${none?`<i style="width:${none/d*100}%;background:var(--line)"></i>`:""}`:""}</div>
@@ -1327,6 +1329,7 @@ function cellHTML(c,row,ri,sk){
   if(c.t==="date") return `<td><input type="date" ${a} value="${esc(v)}"></td>`;
   if(c.t==="pstat"){const st=ladStatus(row),bu=row.bearb&&typeof uName==="function"?C.benutzer.map.get(row.bearb):null;return `<td class="ro"><button type="button" class="pbtn" data-act="pruef" data-sec="${sk}" data-rid="${row.id}"><span class="due ${st.cls}">${st.txt}</span>${bu?`<span class="av sm" style="background:${esc(bu.farbe||U_FARBEN[0])}" title="übernommen von ${esc(bu.name)}">${esc(initials(bu))}</span>`:""}<span class="pgo">${st.state==="missing"?"Erstprüfung":"Prüfen"} ›</span></button></td>`}
   if(c.t==="due"){const d=dueInfo(row);return `<td class="ro" id="due-${row.id}"><span class="due ${d.cls}">${d.txt}</span></td>`}
+  if(c.t==="area") return `<td class="tdarea"><textarea rows="2" ${a} placeholder="${esc(c.ph||"")}">${esc(v)}</textarea></td>`;
   return `<td><input ${a} value="${esc(v)}" placeholder="${esc(c.ph||"")}"${c.list?' list="liegList"':c.dl?` list="dl-${c.k}"`:""}></td>`;
 }
 function liegValues(o){return [...new Set([...(o.rows.leiter||[]),...(o.rows.tritt||[])].map(r=>(r.lieg||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"de"))}
@@ -2221,6 +2224,18 @@ const recs=n=>C[n]?[...C[n].map.entries()]:[];
 const tickets=()=>recs("auftraege");
 function openTicketFor(field,id){return tickets().find(([,t])=>t[field]===id&&OPEN_ST.includes(t.status))}
 /* Nächste Fälligkeit: fest vereinbarter Termin (bis zur nächsten Durchführung), sonst letzte Durchführung + Intervall */
+/* ---------- Kalenderwochen (ISO 8601: Woche beginnt Montag, KW 1 enthält den 4. Januar) ---------- */
+function kwOf(iso){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||"");if(!m)return "";const t=new Date(Date.UTC(+m[1],+m[2]-1,+m[3])),day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);
+  const y=t.getUTCFullYear(),w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);return `${y}-W${String(w).padStart(2,"0")}`}
+function kwMon(kw){const m=/^(\d{4})-W(\d{2})$/.exec(kw||"");if(!m)return "";const j4=new Date(Date.UTC(+m[1],0,4)),d=j4.getUTCDay()||7;j4.setUTCDate(j4.getUTCDate()-d+1+(+m[2]-1)*7);return j4.toISOString().slice(0,10)}
+const kwPlus=(iso,n)=>{const d=new Date(iso+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const kwFri=kw=>kwMon(kw)?kwPlus(kwMon(kw),4):"";
+const kwShort=kw=>{const m=/W(\d{2})$/.exec(kw||"");return m?"KW "+(+m[1]):""};
+function kwLabel(kw){const mo=kwMon(kw);if(!mo)return kw||"";const f=kwFri(kw),dm=s=>s.slice(8,10)+"."+s.slice(5,7)+".";return `${kwShort(kw)} · ${dm(mo)}–${dm(f)}${f.slice(0,4)}`}
+function kwOptions(v){const out=[],start=kwPlus(kwMon(kwOf(today())),-28);for(let i=0;i<70;i++){const k=kwOf(kwPlus(start,i*7));if(!out.includes(k))out.push(k)}if(v&&!out.includes(v))out.unshift(v);return out}
+/* KW gewählt: Mo–Fr setzen (Termin: von/bis, Wartung: Termin/geplant bis, Auftrag: erledigen bis Freitag) */
+function kwApply(m,r){if(!r.kw)return;const mo=kwMon(r.kw),fr=kwFri(r.kw);if(!mo)return;
+  if(m==="taetig"){r.datum=mo;r.datumBis=fr}else if(m==="wartung"){r.termin=mo;r.terminBis=fr}else if(m==="auftraege")r.frist=fr}
 function planNext(p){if(p.termin&&(!p.letzte||p.termin>p.letzte))return p.termin;return p.letzte&&p.intervall?addMonths(p.letzte,p.intervall):""}
 /* Geplantes Ende (mehrtägige Wartung/Prüfung) – nur wenn es nach dem Beginn liegt */
 function planEnd(p){const n=planNext(p);return n&&p.terminBis&&p.terminBis>n?p.terminBis:n}
@@ -2243,7 +2258,7 @@ const MODS={
       {k:"beginn",l:"Projektbeginn",t:"date",only:"projekt"},{k:"budget",l:"Budget in €",t:"num",only:"projekt"},{k:"fortschritt",l:"Fortschritt",t:"sel",only:"projekt",o:["0","10","25","50","75","90","100"],ol:{"0":"0 % – geplant","10":"10 %","25":"25 %","50":"50 %","75":"75 %","90":"90 % – Restarbeiten","100":"100 % – fertig"}},{k:"lieg",l:"Liegenschaft",t:"lieg"},{k:"anlage",l:"Anlage / Gerät",t:"anlage"},
       {k:"kontakt",l:"Ansprechpartner vor Ort",ph:"wird aus der Liegenschaft übernommen"},{k:"kontakt2",l:"Vertretung",ph:"Stellv. Leitung"},{k:"kTel",l:"Telefon",t:"tel",ph:"02921 …"},{k:"kMail",l:"E-Mail",t:"mail",ph:"name@kindergartenverbund.de"},
       {k:"ort",l:"Ort im Gebäude",ph:"z. B. Gruppenraum 2"},{k:"kat",l:"Gewerk",t:"sel",o:["",...GEWERKE]},{k:"prio",l:"Priorität",t:"sel",o:Object.keys(PRIO)},
-      {k:"status",l:"Status",t:"status"},{k:"zust",l:"Zuständig (Person / Firma)",ph:"z. B. Elektro Müller"},{k:"frist",l:"Erledigen bis / geplantes Ende",t:"date"},
+      {k:"status",l:"Status",t:"status"},{k:"zust",l:"Zuständig (Person / Firma)",ph:"z. B. Elektro Müller"},{k:"kw",l:"Kalenderwoche",t:"kw"},{k:"frist",l:"Erledigen bis / geplantes Ende",t:"date"},
       {k:"gemeldet",l:"Gemeldet von",ph:"z. B. Kita-Leitung"},{k:"kosten",l:"Kosten in €",t:"num"},{k:"text",l:"Beschreibung",t:"area",wide:1}],
     defaults:()=>({nr:nextTicketNr(),status:"offen",prio:"normal",erstellt:today(),log:[{at:Date.now(),t:"Auftrag angelegt"}]}),
     title:r=>r.titel,
@@ -2252,12 +2267,12 @@ const MODS={
     sort:(a,b)=>(OPEN_ST.includes(b.status)-OPEN_ST.includes(a.status))||((a.frist||"9999")<(b.frist||"9999")?-1:(a.frist||"9999")>(b.frist||"9999")?1:0)||String(b.nr).localeCompare(String(a.nr)),
     cols:[["Nr.",r=>`<span class="mono">${esc(r.nr)}</span>`],["Auftrag",r=>`${isNewForMe(r,view==="auftraege"&&seenView?seenView:null)?`<span class="stp st-crit" title="Neu seit deinem letzten Besuch">neu</span> `:""}${r.typ==="projekt"?`<span class="stp st-arbeit">Projekt${r.fortschritt?" · "+esc(r.fortschritt)+" %":""}</span> `:""}<b>${esc(r.titel||"Ohne Titel")}</b><small>${esc(liegShort(r.lieg))}${r.ort?" · "+esc(r.ort):""}</small>`],
       ["Gewerk",r=>esc(r.kat||"–")],["Priorität",r=>`<span class="stp ${PRIO[r.prio]||""}">${esc(r.prio||"–")}</span>`],["Bearbeitung",r=>r.extern&&OPEN_ST.includes(r.status)?extCell(r):r.bearb?`<span class="av sm" style="background:${esc(uColor(r.bearb))}">${esc(initials(C.benutzer.map.get(r.bearb)||{name:"?"}))}</span> ${esc(uName(r.bearb)||"(nicht mehr aktiv)")}${r.zust?`<small>${esc(r.zust)}</small>`:""}`:`${OPEN_ST.includes(r.status)&&userMode()?`<span class="stp st-wartet">frei</span>`:""}${r.zust?`<small>${esc(r.zust)}</small>`:(OPEN_ST.includes(r.status)&&userMode()?"":"–")}`],
-      ["Frist",r=>OPEN_ST.includes(r.status)?dueChip(r.frist):`<span class="due none">${r.frist?fmtDate(r.frist):"–"}</span>`],["Status",r=>`<span class="stp ${A_STATUS[r.status]?.[1]||""}">${A_STATUS[r.status]?.[0]||r.status}</span>`]],
+      ["Frist",r=>(OPEN_ST.includes(r.status)?dueChip(r.frist):`<span class="due none">${r.frist?fmtDate(r.frist):"–"}</span>`)+(r.kw?`<small class="mono">${kwShort(r.kw)}</small>`:"")],["Status",r=>`<span class="stp ${A_STATUS[r.status]?.[1]||""}">${A_STATUS[r.status]?.[0]||r.status}</span>`]],
     csv:[["Nr.","nr"],["Art",r=>r.typ==="projekt"?"Projekt":"Auftrag"],["Titel","titel"],["Liegenschaft",r=>liegName(r.lieg)],["Ort","ort"],["Gewerk","kat"],["Priorität","prio"],["Fortschritt %",r=>r.typ==="projekt"?(r.fortschritt||"0"):""],["Budget €",r=>r.budget||""],["Status",r=>A_STATUS[r.status]?.[0]||r.status],["Ansprechpartner","kontakt"],["Vertretung","kontakt2"],["Telefon","kTel"],["E-Mail","kMail"],["Zuständig","zust"],["Angenommen von",r=>uName(r.bearb)],["Frist",r=>fmtDate(r.frist)],["Erstellt",r=>fmtDate(r.erstellt)],["Erledigt am",r=>fmtDate(r.abschluss?.datum)],["Kosten €","kosten"],["Beschreibung","text"],["Erledigungsbericht",r=>r.abschluss?.bericht||""]]
   },
   wartung:{label:"Wartung & Prüfungen",single:"Wartung / Prüfung",
     fields:[{k:"bez",l:"Bezeichnung",ph:"z. B. Prüfung ortsfeste Elektroanlage – oder aus der Liste wählen",wide:1,dl:()=>[...new Set([...wartBezList().map(x=>x.b),...TPL.map(t=>t[0])])].sort((a,b)=>a.localeCompare(b,"de"))},{k:"lieg",l:"Liegenschaft",t:"lieg"},
-      {k:"termin",l:"Nächster Termin (vereinbart)",t:"date"},{k:"terminBis",l:"Geplant bis (mehrtägig)",t:"date"},
+      {k:"kw",l:"Kalenderwoche",t:"kw"},{k:"termin",l:"Nächster Termin (vereinbart)",t:"date"},{k:"terminBis",l:"Geplant bis (mehrtägig)",t:"date"},
       {k:"kat",l:"Gewerk",t:"sel",o:["",...GEWERKE]},{k:"intervall",l:"Intervall",t:"sel",o:["","1","3","6","12","24","36","48","60"],ol:W_INT_OL},
       {k:"letzte",l:"Zuletzt durchgeführt",t:"date"},
       {k:"ausf",l:"Ausführung",t:"sel",o:["","eigen","fremd"],ol:{"":"–","eigen":"Eigenes Personal","fremd":"Fremdfirma"}},{k:"dienst",l:"Dienstleister / Prüfer",ph:"z. B. Firma Brandschutz Meier"},
@@ -2270,7 +2285,7 @@ const MODS={
     sort:(a,b)=>((planNext(a)||"0000")<(planNext(b)||"0000")?-1:1),
     cols:[["Wartung / Prüfung",r=>`<b>${esc(r.bez||"Ohne Bezeichnung")}</b><small>${esc(liegShort(r.lieg))}${r.anlage&&C.anlagen.map.get(r.anlage)?" · "+esc(C.anlagen.map.get(r.anlage).bez):""}</small>`],
       ["Gewerk",r=>esc(r.kat||"–")],["Intervall",r=>esc(W_INT_OL[r.intervall||""]||"–")],["Zuletzt",r=>`<span class="mono">${r.letzte?fmtDate(r.letzte):"–"}</span>`],
-      ["Nächste",r=>planNext(r)?dueChip(planNext(r))+(planEnd(r)!==planNext(r)?`<small class="mono">bis ${fmtDate(planEnd(r))}</small>`:""):`<span class="due over">Termin fehlt</span>`],["Dienstleister",r=>`${esc(r.dienst||(r.ausf==="eigen"?"Eigenes Personal":"–"))}${r.auftragNr||r.kst?`<small>${esc([r.auftragNr?"Auftr. "+r.auftragNr:"",r.kst?"KSt "+r.kst:""].filter(Boolean).join(" · "))}</small>`:""}`],
+      ["Nächste",r=>planNext(r)?dueChip(planNext(r))+(r.kw&&r.termin===planNext(r)?`<small class="mono">${kwShort(r.kw)}</small>`:planEnd(r)!==planNext(r)?`<small class="mono">bis ${fmtDate(planEnd(r))}</small>`:""):`<span class="due over">Termin fehlt</span>`],["Dienstleister",r=>`${esc(r.dienst||(r.ausf==="eigen"?"Eigenes Personal":"–"))}${r.auftragNr||r.kst?`<small>${esc([r.auftragNr?"Auftr. "+r.auftragNr:"",r.kst?"KSt "+r.kst:""].filter(Boolean).join(" · "))}</small>`:""}`],
       ["Bearbeitung",r=>r.extern?extCell(r):r.bearb?`<span class="av sm" style="background:${esc(uColor(r.bearb))}">${esc(initials(C.benutzer.map.get(r.bearb)||{name:"?"}))}</span> ${esc(uName(r.bearb)||"(nicht mehr aktiv)")}`:(userMode()&&planNext(r)&&daysUntil(planNext(r))<=60?`<span class="stp st-wartet">frei</span>`:"–")]],
     csv:[["Bezeichnung","bez"],["Liegenschaft",r=>liegName(r.lieg)],["Gewerk","kat"],["Intervall (Monate)","intervall"],["Zuletzt",r=>fmtDate(r.letzte)],["Nächste",r=>fmtDate(planNext(r))],["Ausführung",r=>({eigen:"Eigenes Personal",fremd:"Fremdfirma"})[r.ausf]||""],["Dienstleister","dienst"],["Auftrags-/Bestell-Nr.","auftragNr"],["Kostenstelle","kst"],["Angenommen von",r=>uName(r.bearb)],["Grundlage","grundlage"],["Notiz","notiz"]]
   },
@@ -2301,7 +2316,7 @@ const MODS={
     csv:[["Nr.","nr"],["Bezeichnung","bez"],["Liegenschaft",r=>liegName(r.lieg)],["Schließung","schliess"],["Exemplare","anzahl"],["Ausgegeben",r=>keyOut(r)],["Aufbewahrung","ablage"]]
   },
   taetig:{label:"Termine",single:"Termin",
-    fields:[{k:"titel",l:"Termin / Tätigkeit",ph:"z. B. Einweisung Elektro Beispiel GmbH, Fenster streichen",wide:1},{k:"tech",l:"Mitarbeiter/in",t:"user"},{k:"datum",l:"Datum (von)",t:"date"},{k:"datumBis",l:"Bis Datum (mehrtägig)",t:"date"},{k:"zeit",l:"Uhrzeit von",t:"time"},{k:"bis",l:"Uhrzeit bis",t:"time"},
+    fields:[{k:"titel",l:"Termin / Tätigkeit",ph:"z. B. Einweisung Elektro Beispiel GmbH, Fenster streichen",wide:1},{k:"tech",l:"Mitarbeiter/in",t:"user"},{k:"kw",l:"Kalenderwoche",t:"kw"},{k:"datum",l:"Datum (von)",t:"date"},{k:"datumBis",l:"Bis Datum (mehrtägig)",t:"date"},{k:"zeit",l:"Uhrzeit von",t:"time"},{k:"bis",l:"Uhrzeit bis",t:"time"},
       {k:"art",l:"Art",t:"sel",o:["",...T_ARTEN]},{k:"lieg",l:"Liegenschaft",t:"lieg"},{k:"ort",l:"Treffpunkt",ph:"z. B. Haupteingang"},
       {k:"firma",l:"Firma / Ansprechpartner",ph:"z. B. Elektro Beispiel GmbH, Herr Muster"},{k:"kontakt",l:"Kontakt",ph:"Telefon oder E-Mail"},
       {k:"status",l:"Status",t:"sel",o:Object.keys(T_ST),ol:Object.fromEntries(Object.entries(T_ST).map(([k,v])=>[k,v[0]]))},{k:"von",l:"Eingetragen von / Quelle",ph:"z. B. per Telefon"},
@@ -2313,7 +2328,7 @@ const MODS={
         if(f==="vergangen")return e<0;if(r.status==="abgesagt")return false;if(f==="mine")return !!me&&r.tech===me&&e>=0;
         return f==="heute"?(s<=0&&e>=0):f==="woche"?(e>=0&&s<=7):e>=0}},
     sort:(a,b)=>MS.taetig&&MS.taetig.f==="vergangen"?tKey(b).localeCompare(tKey(a)):tKey(a).localeCompare(tKey(b)),
-    cols:[["Datum",r=>`<span class="mono">${dayLabel(r.datum)||"–"}</span>${tEnd(r)!==r.datum?`<small class="mono">bis ${dayLabel(tEnd(r))}</small>`:""}`],["Zeit",r=>`<span class="mono">${esc(tZeit(r))}</span>`],
+    cols:[["Datum",r=>`<span class="mono">${r.kw?kwShort(r.kw)+" · ":""}${dayLabel(r.datum)||"–"}</span>${tEnd(r)!==r.datum?`<small class="mono">bis ${dayLabel(tEnd(r))}</small>`:""}`],["Zeit",r=>`<span class="mono">${esc(tZeit(r))}</span>`],
       ["Mitarbeiter/in",r=>r.tech?`<span class="av sm" style="background:${esc(uColor(r.tech))}">${esc(initials(C.benutzer.map.get(r.tech)||{name:"?"}))}</span> ${esc(uName(r.tech)||"(gelöscht)")}`:"–"],
       ["Termin",r=>`<b>${esc(MODS.taetig.title(r)||"Ohne Titel")}</b><small>${esc(r.art||r.kat||"")}${r.ort?" · "+esc(r.ort):""}</small>`],
       ["Liegenschaft",r=>esc(liegShort(r.lieg)||"–")],["Firma / Ansprechpartner",r=>`${esc(r.firma||"–")}${r.kontakt?`<small>${esc(r.kontakt)}</small>`:""}`],
@@ -2956,7 +2971,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches&&e.
 /* ---------- Übersicht ---------- */
 function agendaItems(){
   const it=[];
-  tickets().forEach(([id,t])=>{if(OPEN_ST.includes(t.status)&&t.frist)it.push({d:t.frist,type:"Auftrag",cls:"tk",label:`${t.nr} ${t.titel||""}`,lieg:t.lieg,open:`auftraege:${id}`})});
+  tickets().forEach(([id,t])=>{if(OPEN_ST.includes(t.status)&&t.frist){const mo=t.kw&&kwOf(t.frist)===t.kw?kwMon(t.kw):"";
+    it.push(Object.assign({d:mo&&mo<today()&&t.frist>=today()?today():(mo||t.frist),type:"Auftrag",cls:"tk",label:`${t.nr} ${t.titel||""}${mo?` (${kwShort(t.kw)})`:""}`,lieg:t.lieg,open:`auftraege:${id}`},mo?{start:mo,end:t.frist}:{}))}});
   recs("wartung").forEach(([id,p])=>{const n=planNext(p);if(n&&!openTicketFor("planId",id)){const u=p.bearb&&C.benutzer&&C.benutzer.map.get(p.bearb),e=planEnd(p);
     it.push(Object.assign({d:e!==n&&n<today()&&e>=today()?today():n,type:"Wartung",cls:"wt",label:`${u?initials(u)+": ":""}${p.bez||"Wartung"}${e!==n?` (bis ${fmtDate(e)})`:""}`,lieg:p.lieg,open:`wartung:${id}`},e!==n?{start:n,end:e}:{}))}});
   recs("schluessel").forEach(([id,k])=>keyOpen(k).forEach(a=>{if(a.bis)it.push({d:a.bis,type:"Schlüssel",cls:"ks",label:`Rückgabe ${k.bez||k.nr}: ${a.an}`,lieg:k.lieg,open:`schluessel:${id}`})}));
@@ -3030,6 +3046,7 @@ function recField(f,r){
   let inp;
   if(f.t==="ro")inp=`<input ${a} value="${esc(v)}" readonly class="ro-in">`;
   else if(f.t==="area")inp=`<textarea ${a} placeholder="${esc(f.ph||"")}">${esc(v)}</textarea>`;
+  else if(f.t==="kw")inp=`<select ${a}><option value="">– keine (einzelnes Datum) –</option>${kwOptions(v).map(k=>`<option value="${k}"${v===k?" selected":""}>${esc(kwLabel(k))}${k===kwOf(today())?" (diese Woche)":""}</option>`).join("")}</select>`;
   else if(f.t==="sel"&&f.k==="bezug"){const L=bezugLabels(),auto=!v?wBezug(Object.assign({},r,{bezug:""})):null;
     inp=`<select ${a}>${bezugOpts().map(x=>`<option value="${esc(x)}"${String(v)===x?" selected":""}>${esc(x===""&&auto?`automatisch → ${L[auto]||auto}`:L[x]||x)}</option>`).join("")}</select>`}
   else if(f.t==="sel")inp=`<select ${a}>${f.o.map(x=>`<option value="${esc(x)}"${String(v)===x?" selected":""}>${esc(f.ol?f.ol[x]:(x||"–"))}</option>`).join("")}</select>`;
@@ -3188,7 +3205,7 @@ function addDurch(pid,d){const r=C.wartung.map.get(pid);if(!r)return;const lates
   const bk=wBezug(r),bs=bk&&SECTIONS.find(x=>x.key===bk&&!isLad(x)),bo=r.lieg&&objs.get(r.lieg);
   const bestand=lo&&latest?(()=>{const c=ladCounts(lo);return `Bestand: ${c.lei} Leiter${c.lei===1?"":"n"}, ${c.tri} Tritt${c.tri===1?"":"e"}`})():(bs&&bo&&latest?secBestand(bo,bs):"");
   r.hist=(r.hist||[]).concat({datum:d.datum,von:d.von,bem:d.bem,by:meName()||undefined,bearb:latest&&claimer||undefined,vertretung:vt||undefined,bestand:bestand||undefined,protos:protos.length?protos:undefined,zst:d.zst&&d.zst.length?d.zst:undefined,docs:d.docs&&d.docs.length?d.docs:undefined});
-  if(latest){r.letzte=d.datum;if(r.termin&&r.termin<=addMonths(d.datum,1)){delete r.termin;delete r.terminBis}if(r.terminBis&&r.terminBis<=d.datum)delete r.terminBis;delete r.bearb;delete r.bearbAm;delete r.extern}cTouch("wartung",pid);
+  if(latest){r.letzte=d.datum;if(r.termin&&r.termin<=addMonths(d.datum,1)){delete r.termin;delete r.terminBis;delete r.kw}if(r.terminBis&&r.terminBis<=d.datum)delete r.terminBis;delete r.bearb;delete r.bearbAm;delete r.extern}cTouch("wartung",pid);
   histAdd(Object.assign({act:"durchgeführt",note:[fmtDate(d.datum),d.von?"durch "+d.von:"",d.bem,d.docs&&d.docs.length?`${d.docs.length} Nachweis${d.docs.length>1?"e":""}`:"",d.zst&&d.zst.length?`${d.zst.length} Zählerstand${d.zst.length>1?"stände":""}`.replace("Zählerstandstände","Zählerstände"):"",vt?`erfasst in Vertretung für ${vt}`:""].filter(Boolean).join(" · ")},recInfo("wartung",pid,r)))}
 function readDurchForm(){const datum=$("#hx-datum").value;if(!datum)return null;return {datum,von:$("#hx-von").value.trim(),bem:$("#hx-bem").value.trim(),files:[...($("#hx-files")?.files||[])]}}
 function wdRerender(){if(recDlg&&recDlg.m==="wartung")renderRec();else if(nwDlg)renderNw()}
@@ -3489,11 +3506,14 @@ function recInput(e){
       return}
     const old=r[t.dataset.rf];r[t.dataset.rf]=v;
     if(m==="auftraege"&&t.dataset.rf==="lieg"&&fillKontakt(r,old))addLog(r,"Ansprechpartner aus der Liegenschaft übernommen");
+    if(t.dataset.rf==="kw"){if(v)kwApply(m,r);else delete r.kw}
+    /* Datum von Hand außerhalb der gewählten KW geändert: KW-Bindung lösen */
+    if(r.kw&&["frist","datum","termin"].includes(t.dataset.rf)&&v&&kwOf(v)!==r.kw)delete r.kw;
     {const fl=MODS[m].fields.find(f=>f.k===t.dataset.rf);histEdit("rec:"+m+":"+id,recInfo(m,id,r),fl?fl.l:t.dataset.rf,recDlg.isNew?"angelegt":"geändert")}
     if(m==="auftraege"&&t.dataset.rf==="status")addLog(r,`Status: ${A_STATUS[old]?.[0]||old||"–"} → ${A_STATUS[v]?.[0]||v}`);
     if(m==="auftraege"&&t.dataset.rf==="zust"&&e.type==="change")addLog(r,`Zuständig: ${v||"–"}`);
     cTouch(m,id);
-    if(t.tagName==="SELECT"&&(t.dataset.rf==="lieg"||t.dataset.rf==="status"||t.dataset.rf==="verl"||t.dataset.rf==="tech"||t.dataset.rf==="typ"||(m==="wartung"&&(t.dataset.rf==="intervall"||t.dataset.rf==="ausf"||t.dataset.rf==="bezug"))))renderRec();
+    if(t.tagName==="SELECT"&&(t.dataset.rf==="kw"||t.dataset.rf==="lieg"||t.dataset.rf==="status"||t.dataset.rf==="verl"||t.dataset.rf==="tech"||t.dataset.rf==="typ"||(m==="wartung"&&(t.dataset.rf==="intervall"||t.dataset.rf==="ausf"||t.dataset.rf==="bezug"))))renderRec();
     else if(m==="wartung"&&t.dataset.rf==="bez"&&e.type==="change")renderRec();
     else if(t.dataset.rf==="titel"||t.dataset.rf==="bez"){const h=$("#rdT");if(h)h.textContent=MODS[m].title(r)||MODS[m].single}
     return}
