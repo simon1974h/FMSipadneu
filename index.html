@@ -557,7 +557,7 @@ const ALL_SECTIONS = [
          {k:"text",l:"Beschreibung",t:"area",ph:"z. B. Dachdämmung 2019 erneuert, PV-Anlage 9,8 kWp auf Süddach"},{k:"jahr",l:"Seit / Jahr",ph:"2019"},{k:"quelle",l:"Hinweis / Quelle",ph:"z. B. Energieausweis, Bauakte"}]}
 ];
 /* Versionsstempel – wird vom Build-Skript (build-windows.ps1) bei jedem Stand auf Datum und Uhrzeit gesetzt */
-const FMS_VERSION="08.12.2026, 14:19";
+const FMS_VERSION="08.12.2026, 15:04";
 const MODE = window.APP_MODE||"begehung", LAD_ONLY = MODE==="leiter";
 const APP_ID = LAD_ONLY?"leiterpruefung":"begehung", APP_LABEL = LAD_ONLY?"Leiterprüfung":"FMS", APP_FILE = LAD_ONLY?"Leiterpruefung":"FMS";
 const SECTIONS = LAD_ONLY?ALL_SECTIONS.filter(s=>s.group==="leiter").map(s=>{const cols=s.cols.filter(c=>c.k!=="ort");
@@ -987,7 +987,8 @@ const toDataURL=b=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.
 $("#bkExp").addEventListener("click",async()=>{
   const data=snapshotData(),ids=allFotoIds();data.bilder={};
   let i=0,miss=0;for(const id of ids){i++;setSave("busy",`Sicherung: Foto ${i} von ${ids.length} …`);const b=await IMG.blob(id);if(b){const u=await toDataURL(b);if(u)data.bilder[id]=u}else miss++}
-  try{await saveFile(`${APP_FILE}-Sicherung ${today()}.json`,JSON.stringify(data),"application/json");markBackup();
+  const code=bkCode(data.savedAt);data.code=code;
+  try{await saveFile(`${APP_FILE}-Sicherung ${code}.json`,JSON.stringify(data),"application/json");markBackup();
     if(miss)setSave("err",`Sicherung gespeichert, aber ${miss} Foto${miss>1?"s":""}/Unterschrift${miss>1?"en":""} fehlen auf diesem Gerät – bitte abgleichen und die Sicherung wiederholen`);
     else setSave("ok",`Sicherung gespeichert${ids.length?` (mit ${Object.keys(data.bilder).length} Fotos)`:""}`)}
   catch(e){if(e&&e.code==="declined")setSave("ok",savedLabel());else setSave("err","Sicherung nicht möglich")}
@@ -1001,7 +1002,10 @@ function markBackup(){bkAt=Date.now();try{localStorage.setItem(BK_KEY,String(bkA
 function bkAge(){return bkAt?Math.floor((Date.now()-bkAt)/864e5):null}
 const BK_WHERE=PWA?"zum Beispiel in iCloud Drive":"zum Beispiel auf einem USB-Stick oder Netzlaufwerk";
 function bkDue(){return OFFLINE&&mode==="local"&&objs.size>0&&!dirReady()&&(bkAge()==null||bkAge()>=BK_WARN_DAYS)}
-function bkText(){const a=bkAge();return a==null?"Noch keine Sicherung gespeichert":a===0?"Letzte Sicherung: heute":a===1?"Letzte Sicherung: gestern":`Letzte Sicherung: vor ${a} Tagen`}
+/* Sicherungs-Code aus Datum und Uhrzeit, z. B. 2026-12-08_1432 – steht im Dateinamen und in der Datei */
+function bkCode(ts){const d=new Date(ts||Date.now()),p=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}`}
+function bkText(){const a=bkAge();if(a==null)return "Noch keine Sicherung gespeichert";const t=new Date(bkAt).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+  return `Letzte Sicherung: ${a===0?"heute, "+t+" Uhr":a===1?"gestern, "+t+" Uhr":`vor ${a} Tagen (${new Date(bkAt).toLocaleDateString("de-DE")}, ${t} Uhr)`} · Code ${bkCode(bkAt)}`}
 /* Datensicherung steht in der Historie (Karte „Datensicherung“); die Seitenleiste zeigt sie nur im Leitern-Modus */
 function bkStatusHTML(){
   if(SERVER&&mode==="db"){const a=sbLast?Math.floor((Date.now()-sbLast)/864e5):null,due=sbLast===0||(sbLast&&Date.now()-sbLast>(SB_DAYS+1)*864e5);
@@ -2061,7 +2065,7 @@ function openRestore(d,fname){
 function renderRestore(){
   const r=restore,c=r.plan.cnt,when=r.d.savedAt?new Date(r.d.savedAt).toLocaleString("de-DE"):"unbekannt",nothing=!r.plan.ops.length;
   $("#imp").innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="rsT" style="max-width:600px">
-    <div class="dlg-h"><div><h2 id="rsT">Sicherung abgleichen</h2><p>${esc(r.fname)} · gespeichert am ${esc(when)}</p></div>
+    <div class="dlg-h"><div><h2 id="rsT">Sicherung abgleichen</h2><p>${esc(r.fname)} · gespeichert am ${esc(when)}${r.d.savedAt?` · Code <b class="mono">${esc(r.d.code||bkCode(r.d.savedAt))}</b>`:""}</p></div>
       <button class="x" type="button" data-rs="close" aria-label="Schließen">×</button></div>
     <div class="dlg-b">
       <dl class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">

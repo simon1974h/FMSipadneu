@@ -1,6 +1,6 @@
 # FMS – Bedienungsanleitung
 
-Stand: 08.12.2026, 14:19
+Stand: 08.12.2026, 15:04
 
 FMS ist unser Programm für Liegenschaften, Aufträge, Wartungen und Prüfungen. Es läuft auf dem iPad und am PC, auch ohne Internet. Lies zuerst „Einstieg“ und „Für alle“, danach den Teil zu deiner Rolle.
 
@@ -311,7 +311,7 @@ Wichtig: Erst nach dem Abgleich sehen die anderen, was du angenommen oder erledi
 - Das Speichern im gemeinsamen Ordner (Schritt 3) zählt gleichzeitig als Sicherung.
 - Ist die letzte Sicherung älter als 7 Tage, erscheint auf der Übersicht ein Hinweis mit **Jetzt sichern**.
 - Alles zur Sicherung steht unter **Historie** in der Karte **Datensicherung**: **Sicherung speichern**, **Sicherung einlesen** und **Wiederherstellungspunkte**.
-- **Sicherung speichern** legt alle Daten mit Fotos als Datei ab. Auf dem iPad: „In Dateien sichern“ → iCloud Drive → FMS. Nicht „Auf meinem iPad“ wählen.
+- **Sicherung speichern** legt alle Daten mit Fotos als Datei ab. Der Dateiname enthält einen Code aus Datum und Uhrzeit, z. B. `FMS-Sicherung 2026-12-08_1504.json`. Derselbe Code steht in der Karte Datensicherung („Letzte Sicherung: heute, 15:04 Uhr · Code 2026-12-08_1504“) und beim Einlesen. So lässt sich jede Sicherung eindeutig zuordnen. Auf dem iPad: „In Dateien sichern“ → iCloud Drive → FMS. Nicht „Auf meinem iPad“ wählen.
 - Zusätzlich legt FMS täglich einen **Wiederherstellungspunkt** auf dem Gerät an (ohne Fotos). Zurückspielen und Sicherungen einlesen dürfen nur Verwaltung und Administrator.
 
 **Server-Version**
