@@ -1,6 +1,6 @@
 # FMS – Bedienungsanleitung
 
-Stand: 08.12.2026, 12:37
+Stand: 08.12.2026, 13:35
 
 FMS ist unser Programm für Liegenschaften, Aufträge, Wartungen und Prüfungen. Es läuft auf dem iPad und am PC, auch ohne Internet. Lies zuerst „Einstieg“ und „Für alle“, danach den Teil zu deiner Rolle.
 
@@ -119,6 +119,12 @@ Unter **Termine** stehen Termine und Einsätze. Ein Einsatz hat eine Mitarbeiter
 - Alles auf einen Blick: **Liegenschaften** → Gebäude wählen → **Prüfnachweise** (neben „Unterlagen“). Erst die Wartung/Prüfung wählen, dann erscheinen alle Durchführungen mit Datum, neueste zuerst, jeweils mit ihren Nachweisen zum Öffnen.
 - Frühere Jahre lassen sich nachtragen: einfach das alte Datum eintragen. Die nächste Fälligkeit richtet sich immer nach der neuesten Durchführung.
 - Versehentlich doppelt eingetragen (Verwaltung und Administrator): bei der Durchführung **Löschen** → Grund → **Ja, löschen**. Ihre Nachweise werden mit gelöscht, die nächste Fälligkeit rechnet FMS neu. Einen einzelnen Nachweis löscht das **×** daneben. Beides kann ein Administrator aus der **Historie** wiederherstellen.
+
+**Bezug zur Begehung (alle Wartungen)**
+
+Jede Wartung hat das Feld **Bezug zur Begehung**. Auf „automatisch“ erkennt FMS am Namen, was gemeint ist, z. B. Feuerlöscher, Rauchwarnmelder, Heizung, Leitern oder Zähler. Bei selbst benannten Wartungen wählst du den Bezug aus der Liste. Die Wartung zeigt dann den passenden Bestand aus der Liegenschaft mit Knopf **Zur Begehung**. Jede Durchführung vermerkt den Bestand, z. B. „Bestand Feuerlöscher: 3 (1 Standort)“.
+
+**Zählerablesung:** Eine Wartung mit Bezug „Zähler“ (z. B. „Zählerablesung“) zeigt alle Zähler der Liegenschaft mit dem letzten Stand. Neue Stände direkt in die Spalte **Neuer Stand** eintragen und **Durchführung speichern**. Die Stände landen beim jeweiligen Zähler, die Durchführung verweist darauf. Leere Felder werden übersprungen.
 
 **Leitern und Tritte: Protokolle statt Anhang**
 

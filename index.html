@@ -554,7 +554,7 @@ const ALL_SECTIONS = [
          {k:"prio",l:"Priorität",t:"sel",o:["","niedrig","mittel","hoch"]},{k:"mass",l:"Maßnahme",ph:"Elektriker beauftragen"},{k:"zustand",l:"Zustand",t:"z"}]}
 ];
 /* Versionsstempel – wird vom Build-Skript (build-windows.ps1) bei jedem Stand auf Datum und Uhrzeit gesetzt */
-const FMS_VERSION="08.12.2026, 12:37";
+const FMS_VERSION="08.12.2026, 13:35";
 const MODE = window.APP_MODE||"begehung", LAD_ONLY = MODE==="leiter";
 const APP_ID = LAD_ONLY?"leiterpruefung":"begehung", APP_LABEL = LAD_ONLY?"Leiterprüfung":"FMS", APP_FILE = LAD_ONLY?"Leiterpruefung":"FMS";
 const SECTIONS = LAD_ONLY?ALL_SECTIONS.filter(s=>s.group==="leiter").map(s=>{const cols=s.cols.filter(c=>c.k!=="ort");
@@ -2260,7 +2260,7 @@ const MODS={
       {k:"letzte",l:"Zuletzt durchgeführt",t:"date"},
       {k:"ausf",l:"Ausführung",t:"sel",o:["","eigen","fremd"],ol:{"":"–","eigen":"Eigenes Personal","fremd":"Fremdfirma"}},{k:"dienst",l:"Dienstleister / Prüfer",ph:"z. B. Firma Brandschutz Meier"},
       {k:"auftragNr",l:"Auftrags- / Bestell-Nr.",ph:"z. B. 4500123456",when:r=>r.ausf==="fremd"},{k:"kst",l:"Kostenstelle",ph:"z. B. 4711",when:r=>r.ausf==="fremd"},
-      {k:"grundlage",l:"Grundlage / Norm",ph:"z. B. DGUV Vorschrift 3"},{k:"notiz",l:"Notiz",t:"area",wide:1}],
+      {k:"grundlage",l:"Grundlage / Norm",ph:"z. B. DGUV Vorschrift 3"},{k:"bezug",l:"Bezug zur Begehung",t:"sel",o:[],dyn:1},{k:"notiz",l:"Notiz",t:"area",wide:1}],
     defaults:()=>({intervall:"12",hist:[]}),
     title:r=>r.bez,
     filter:{label:"Fälligkeit",def:"all",opts:[["all","Alle"],["due","Fällig in 60 Tagen"],["over","Überfällig"],["mine","Meine (angenommen)"],["frei","Fällig in 60 Tagen, nicht angenommen"],["missing","Ohne Termin"]],
@@ -3009,6 +3009,8 @@ function recField(f,r){
   let inp;
   if(f.t==="ro")inp=`<input ${a} value="${esc(v)}" readonly class="ro-in">`;
   else if(f.t==="area")inp=`<textarea ${a} placeholder="${esc(f.ph||"")}">${esc(v)}</textarea>`;
+  else if(f.t==="sel"&&f.k==="bezug"){const L=bezugLabels(),auto=!v?wBezug(Object.assign({},r,{bezug:""})):null;
+    inp=`<select ${a}>${bezugOpts().map(x=>`<option value="${esc(x)}"${String(v)===x?" selected":""}>${esc(x===""&&auto?`automatisch → ${L[auto]||auto}`:L[x]||x)}</option>`).join("")}</select>`}
   else if(f.t==="sel")inp=`<select ${a}>${f.o.map(x=>`<option value="${esc(x)}"${String(v)===x?" selected":""}>${esc(f.ol?f.ol[x]:(x||"–"))}</option>`).join("")}</select>`;
   else if(f.t==="status")inp=`<select ${a}>${Object.entries(A_STATUS).map(([k,s])=>`<option value="${k}"${v===k?" selected":""}${k==="erledigt"&&v!=="erledigt"?" disabled":""}>${s[0]}${k==="erledigt"&&v!=="erledigt"?" (über Abzeichnen)":""}</option>`).join("")}</select>`;
   else if(f.t==="lieg")inp=`<select ${a}><option value="">– keine –</option>${recDlg&&recDlg.m==="wartung"&&sorted().length>1?`<option value="__multi">▸ Mehrere / alle Liegenschaften …</option>`:""}${sorted().map(([k,o])=>`<option value="${k}"${v===k?" selected":""}>${esc((o.nr?o.nr+" ":"")+(o.name||"Ohne Namen"))}</option>`).join("")}</select>`;
@@ -3147,6 +3149,7 @@ function durchFormHTML(r){return `<div class="form plain">
 function durchListHTML(pid,r){const hs=(r.hist||[]).map((h,i)=>Object.assign({_i:i},h)).sort((a,b)=>a.datum<b.datum?1:a.datum>b.datum?-1:0);
   if(!hs.length)return `<p class="note">Noch keine Durchführungen eingetragen.</p>`;
   return `<div class="plist nwlist">${hs.map(h=>{const k=esc(hKey(h));return `<div class="prow"><span class="d">${fmtDate(h.datum)}</span><div><b>${esc(h.von||"–")}</b><small>${esc([h.bem,h.bestand,h.by&&h.by!==h.von?"erfasst von "+h.by:"",h.vertretung?"in Vertretung für "+h.vertretung:"",h.auftrag?"Auftrag "+h.auftrag:""].filter(Boolean).join(" · "))}</small>
+    ${(h.zst||[]).length?`<div class="nwdocs">${h.zst.map(q=>`<button class="btn sm" type="button" data-wd="zopen" data-id="${esc(q.id)}" title="Zähler öffnen">${esc(q.label)}: ${esc(num(q.stand).toLocaleString("de-DE"))} ${esc(q.einheit||"")}</button>`).join("")}</div>`:""}
     ${(h.protos||[]).length?`<div class="nwdocs">${h.protos.map(q=>`<button class="btn sm" type="button" data-wd="lproto" data-pid="${esc(pid)}" data-sec="${esc(q.sec)}" data-rid="${esc(q.rid)}" data-qid="${esc(q.pid)}" title="Prüfprotokoll aus dem Leiterverzeichnis">${DOCI}Protokoll ${esc(q.label)}${ERG_KURZ[q.erg]?" · "+ERG_KURZ[q.erg]:""}</button>`).join("")}</div>`:""}
     ${(h.docs||[]).length?`<div class="nwdocs">${h.docs.map(d=>`<span class="nwdoc"><button class="btn sm" type="button" data-wd="open" data-id="${esc(d.id)}" data-name="${esc(d.name)}">${DOCI}${esc(d.name)}</button>${can("delete")?`<button class="x" type="button" data-wd="del" data-pid="${esc(pid)}" data-hk="${k}" data-id="${esc(d.id)}" aria-label="Nachweis löschen">×</button>`:""}</span>`).join("")}</div>`:""}</div>
     <span></span><div class="actions"><button class="btn sm" type="button" data-wd="add" data-pid="${esc(pid)}" data-hk="${k}">+ Nachweis</button>${can("delete")?`<button class="btn sm ghost danger" type="button" data-wd="hdel" data-pid="${esc(pid)}" data-hk="${k}" data-hi="${h._i}">Löschen</button>`:""}</div></div>`}).join("")}</div>
@@ -3161,10 +3164,11 @@ async function nwStore(files){const out=[];
 /* Durchführung eintragen (auch nachträglich für frühere Jahre): nur die neueste beendet Annahme und vereinbarten Termin */
 function addDurch(pid,d){const r=C.wartung.map.get(pid);if(!r)return;const latest=!r.letzte||d.datum>=r.letzte,claimer=r.bearb?uName(r.bearb):"",vt=latest?vertretungFuer(r):"";
   const lo=ladPlanObj(r),protos=lo?ladProtosFor(r,d.datum).map(q=>({sec:q.sec,rid:q.rid,pid:q.pid,datum:q.datum,label:q.label,erg:q.erg})):[];
-  const bestand=lo&&latest?(()=>{const c=ladCounts(lo);return `Bestand: ${c.lei} Leiter${c.lei===1?"":"n"}, ${c.tri} Tritt${c.tri===1?"":"e"}`})():"";
-  r.hist=(r.hist||[]).concat({datum:d.datum,von:d.von,bem:d.bem,by:meName()||undefined,bearb:latest&&claimer||undefined,vertretung:vt||undefined,bestand:bestand||undefined,protos:protos.length?protos:undefined,docs:d.docs&&d.docs.length?d.docs:undefined});
+  const bk=wBezug(r),bs=bk&&SECTIONS.find(x=>x.key===bk&&!isLad(x)),bo=r.lieg&&objs.get(r.lieg);
+  const bestand=lo&&latest?(()=>{const c=ladCounts(lo);return `Bestand: ${c.lei} Leiter${c.lei===1?"":"n"}, ${c.tri} Tritt${c.tri===1?"":"e"}`})():(bs&&bo&&latest?secBestand(bo,bs):"");
+  r.hist=(r.hist||[]).concat({datum:d.datum,von:d.von,bem:d.bem,by:meName()||undefined,bearb:latest&&claimer||undefined,vertretung:vt||undefined,bestand:bestand||undefined,protos:protos.length?protos:undefined,zst:d.zst&&d.zst.length?d.zst:undefined,docs:d.docs&&d.docs.length?d.docs:undefined});
   if(latest){r.letzte=d.datum;if(r.termin&&r.termin<=addMonths(d.datum,1)){delete r.termin;delete r.terminBis}if(r.terminBis&&r.terminBis<=d.datum)delete r.terminBis;delete r.bearb;delete r.bearbAm;delete r.extern}cTouch("wartung",pid);
-  histAdd(Object.assign({act:"durchgeführt",note:[fmtDate(d.datum),d.von?"durch "+d.von:"",d.bem,d.docs&&d.docs.length?`${d.docs.length} Nachweis${d.docs.length>1?"e":""}`:"",vt?`erfasst in Vertretung für ${vt}`:""].filter(Boolean).join(" · ")},recInfo("wartung",pid,r)))}
+  histAdd(Object.assign({act:"durchgeführt",note:[fmtDate(d.datum),d.von?"durch "+d.von:"",d.bem,d.docs&&d.docs.length?`${d.docs.length} Nachweis${d.docs.length>1?"e":""}`:"",d.zst&&d.zst.length?`${d.zst.length} Zählerstand${d.zst.length>1?"stände":""}`.replace("Zählerstandstände","Zählerstände"):"",vt?`erfasst in Vertretung für ${vt}`:""].filter(Boolean).join(" · ")},recInfo("wartung",pid,r)))}
 function readDurchForm(){const datum=$("#hx-datum").value;if(!datum)return null;return {datum,von:$("#hx-von").value.trim(),bem:$("#hx-bem").value.trim(),files:[...($("#hx-files")?.files||[])]}}
 function wdRerender(){if(recDlg&&recDlg.m==="wartung")renderRec();else if(nwDlg)renderNw()}
 async function wdFiles(files){const p=wdPending;wdPending=null;if(!p||!files.length)return;setSave("busy","Nachweis wird gespeichert …");
@@ -3188,6 +3192,7 @@ function renderNw(){const d=nwDlg;if(!d)return;const o=objs.get(d.obj);if(!o){nw
 async function wdClick(e){const b=e.target.closest("[data-wd]");if(!b)return;const a=b.dataset.wd;
   if(a==="close"){nwDlg=null;return closeImport()}
   if(a==="open")return histDocOpen(b.dataset.id,(b.dataset.name||"Nachweis")+".pdf");
+  if(a==="zopen"){if(!C.zaehler.map.has(b.dataset.id)){setSave("err","Der Zähler wurde nicht gefunden");return}if(recDlg)finishNew();nwDlg=null;return openRec("zaehler",b.dataset.id)}
   if(a==="lproto"){const p=C.wartung.map.get(b.dataset.pid);if(!p||!p.lieg)return;return ladProtoOpen(p.lieg,b.dataset.sec,b.dataset.rid,b.dataset.qid)}
   if(a==="add"){wdPending={pid:b.dataset.pid,hk:b.dataset.hk};const f=$("#wdFile");if(f)f.click();return}
   if(a==="del"){const pid=b.dataset.pid,hk=b.dataset.hk,r=C.wartung.map.get(pid),h=r&&(r.hist||[]).find(x=>hKey(x)===hk),x=h&&(h.docs||[]).find(z=>z.id===b.dataset.id);if(!x)return;const info=recInfo("wartung",pid,r);
@@ -3209,9 +3214,31 @@ async function wdClick(e){const b=e.target.closest("[data-wd]");if(!b)return;con
   if(a==="save"&&!d.busy){const f=readDurchForm();if(!f)return;d.busy=true;renderNw();let docs=[];
     try{docs=await nwStore(f.files)}catch(err){setSave("err","Nachweis konnte nicht gespeichert werden")}
     addDurch(d.pid,{datum:f.datum,von:f.von,bem:f.bem,docs});if(nwDlg){nwDlg.busy=false;renderNw()}setSave("ok","Durchführung gespeichert")}}
+/* ---------- Bezug Wartung ↔ Begehung ----------
+   Jede Wartung kann auf eine Tabelle der Liegenschaft verweisen (Feuerlöscher, Heizung …), auf die Leitern
+   (Prüfprotokolle) oder auf die Zähler (Ablesung). „Automatisch“ erkennt den Bezug am Namen. */
+const BEZUG_KW={fl:["feuerlosch"],rwm:["rauchwarn","rauchmelder"],co2:["co2","co₂","co-melder","kohlenmonoxid"],bma:["brandmelde"],sibe:["sicherheitsbeleucht","notleucht","notbeleucht"],
+  bst:["brandschutztur","feststell"],heiz:["heizung","therme","kessel","brenner","schornstein","abgas","feuerstatte"],efix:["ortsfest","e-check"],blitz:["blitz"],uv:["unterverteil"],licht:["beleuchtung"],sonder:["hebeanlage","pumpe","luftung","klima","aufzug","notstrom","pv-anlage"]};
+function bezugOpts(){return ["","keiner","lad","zaehler",...SECTIONS.filter(s=>!isLad(s)&&s.group!=="bes").map(s=>s.key)]}
+function bezugLabels(){const o={"":"automatisch (nach Name)",keiner:"keiner",lad:"Leitern & Tritte (Prüfprotokolle)",zaehler:"Zähler (Ablesung)"};
+  SECTIONS.forEach(s=>{if(!isLad(s))o[s.key]=`${GROUPS.find(g=>g.key===s.group)?.label||""}: ${s.label}`});return o}
+function wBezug(p){if(!p)return null;if(p.bezug==="keiner")return null;if(p.bezug)return p.bezug;const n=normQ(p.bez||"");if(!n)return null;
+  if(/leiter|tritt/.test(n))return "lad";if(/z(a|ae)hler|ablesung/.test(n))return "zaehler";
+  const t=SECTIONS.find(s=>s.tpl&&normQ(s.tpl)===n);if(t)return t.key;
+  for(const [k,ws] of Object.entries(BEZUG_KW))if(ws.some(w=>n.includes(w)))return k;return null}
+function secBestand(o,s){const rs=o.rows[s.key]||[];if(!rs.length)return "";const n=s.cnt?rs.reduce((a,x)=>a+(num(x[s.cnt])||1),0):rs.length;
+  return `Bestand ${s.label}: ${n}${s.cnt&&rs.length!==n?` (${rs.length} Standort${rs.length===1?"":"e"})`:""}`}
+function secBoxHTML(p){const k=wBezug(p),s=k&&SECTIONS.find(x=>x.key===k&&!isLad(x));if(!s)return "";const o=p.lieg&&objs.get(p.lieg);
+  if(!o)return `<div class="lock">Bitte oben eine Liegenschaft wählen – dann erscheint hier der Bestand „${esc(s.label)}“ aus der Begehung.</div>`;
+  const rs=o.rows[s.key]||[],cols=s.cols.filter(c=>c.t!=="pstat").slice(0,6),z=rs.filter(x=>+x.zustand>=3).length;
+  const cell=(c,x)=>{const v=x[c.k];if(v==null||v==="")return "–";if(c.t==="date")return fmtDate(v);if(c.t==="z")return ZUST.find(q=>q[0]===String(v))?.[1]||v;return esc(c.ol?c.ol[v]||v:v)};
+  return `<div class="signbox ladbox"><h3>${esc(s.label)} dieser Liegenschaft <small class="note">(aus der Begehung)</small></h3>
+    ${rs.length?`<p class="note" style="margin:0 0 8px">${esc(secBestand(o,s))}${z?` · <b style="color:var(--z4)">${z} mit Mängeln</b>`:""}</p><div class="tw"><table class="mt"><thead><tr>${cols.map(c=>`<th>${esc(c.l)}</th>`).join("")}</tr></thead><tbody>${rs.map(x=>`<tr>${cols.map(c=>`<td>${cell(c,x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
+      :`<p class="note" style="margin:0">In der Begehung ist hierzu noch nichts erfasst.</p>`}
+    <div class="actions" style="justify-content:space-between;align-items:center;margin-top:8px"><span class="note">Beim Speichern einer Durchführung wird der aktuelle Bestand mit vermerkt.</span><button class="btn sm" type="button" data-rd="secgo" data-sec="${s.key}">Zur Begehung</button></div></div>`}
 /* Wartung „Prüfung Leitern und Tritte“: verweist auf die Einzelprotokolle aus dem Leiterverzeichnis –
    so braucht es keinen eigenen Anhang. Jede Durchführung merkt sich die Protokolle seit der vorigen. */
-function ladPlanObj(p){const o=p&&p.lieg&&objs.get(p.lieg);return o&&/leiter|tritt/i.test(p.bez||"")?o:null}
+function ladPlanObj(p){const o=p&&p.lieg&&objs.get(p.lieg);return o&&wBezug(p)==="lad"?o:null}
 function ladProtos(o){return [...(o.rows.leiter||[]).map(x=>["leiter",x]),...(o.rows.tritt||[]).map(x=>["tritt",x])]
   .flatMap(([sec,x])=>(x.pruef||[]).map(q=>({sec,rid:x.id,pid:q.id,datum:q.datum||"",label:`${sec==="leiter"?"Leiter":"Tritt"} ${x.inv||x.art||""}`.trim(),erg:q.erg||"",pruefer:q.pruefer||""})))
   .sort((a,b)=>b.datum.localeCompare(a.datum))}
@@ -3229,12 +3256,25 @@ function ladBoxHTML(p){const o=ladPlanObj(p);if(!o)return "";const c=ladCounts(o
 async function ladProtoOpen(oid,sec,rid,qid){const o=objs.get(oid),r=o&&(o.rows[sec]||[]).find(x=>x.id===rid),s=SECTIONS.find(x=>x.key===sec),p=r&&(r.pruef||[]).find(x=>x.id===qid);
   if(!p){setSave("err","Das Protokoll wurde nicht gefunden (Leiter gelöscht?)");return}
   return outDoc([await protoModel(o,r,s,p)],`Prüfprotokoll ${r.inv||ladKind(sec)} ${fmtDate(p.datum)}`,"pdf")}
+/* Wartung „Zählerablesung“: Zähler der Liegenschaft anzeigen, neue Stände direkt erfassen.
+   Beim Speichern der Durchführung werden die Stände bei den Zählern gespeichert und hier verknüpft. */
+const zPlan=p=>wBezug(p)==="zaehler";
+const zOfLieg=lid=>recs("zaehler").filter(([,z])=>z.lieg===lid).sort((a,b)=>String(a[1].art||"").localeCompare(String(b[1].art||""),"de")||String(a[1].bez||"").localeCompare(String(b[1].bez||""),"de"));
+const zParse=s=>{const raw=String(s||"").trim().replace(/\s/g,"").replace(/\.(?=\d{3}(\D|$))/g,"").replace(",",".");const v=parseFloat(raw);return raw&&isFinite(v)?v:null};
+function zBoxHTML(p){if(!zPlan(p))return "";if(!p.lieg)return `<div class="lock">Bitte oben eine Liegenschaft wählen – dann erscheinen hier deren Zähler zum Ablesen.</div>`;
+  const zs=zOfLieg(p.lieg),ui=recDlg.ui.zin||{};
+  return `<div class="signbox zbox"><h3>Zähler dieser Liegenschaft</h3>${zs.length?`<div class="tw"><table class="mt"><thead><tr><th>Zähler</th><th>Letzter Stand</th><th>Neuer Stand</th></tr></thead><tbody>${zs.map(([zid,z])=>{const l=zLast(z),u=esc(z.einheit||"");
+    return `<tr><td><a href="#" data-rd="goto" data-to="zaehler:${esc(zid)}"><b>${esc(MODS.zaehler.title(z)||"Zähler")}</b></a><small>${esc([z.art,z.nr?"Nr. "+z.nr:"",z.ort].filter(Boolean).join(" · "))}</small></td>
+      <td class="mono">${l?`${esc(num(l.stand).toLocaleString("de-DE"))} ${u}<small>${fmtDate(l.datum)}</small>`:"–"}</td>
+      <td><input data-zin="${esc(zid)}" inputmode="decimal" value="${esc(ui[zid]||"")}" placeholder="${l?esc(String(l.stand)):"Stand"} ${u}" aria-label="Neuer Stand ${esc(z.bez||z.art||"")}" style="max-width:170px"></td></tr>`}).join("")}</tbody></table></div>
+    <p class="note" style="margin:8px 0 0">Ausgefüllte Stände werden mit dem Datum der Durchführung beim jeweiligen Zähler gespeichert. Leere Felder werden übersprungen.</p>`
+    :`<p class="note" style="margin:0">Für diese Liegenschaft sind noch keine Zähler angelegt. Zähler legst du unter <b>Zähler</b> → <b>+ Zähler</b> an.</p>`}</div>`}
 function planExtras(r,id){
   if(recDlg.ui.multi)return planMultiHTML(r);
   const n=planNext(r),open=openTicketFor("planId",id),all=tickets().filter(([,t])=>t.planId===id);
   const pe=planEnd(r),badEnd=r.terminBis&&n&&r.terminBis<n;
   return `${planClaimHTML(r)}${badEnd?`<div class="msg err">„Geplant bis“ liegt vor dem nächsten Termin – bitte prüfen.</div>`:""}<dl class="meta"><div><dt>Nächste Fälligkeit</dt><dd>${n?dueChip(n)+(pe!==n?` bis ${fmtDate(pe)} <small>${Math.round((new Date(pe)-new Date(n))/864e5)+1} Tage</small>`:""):"Datum „Zuletzt durchgeführt“ oder „Nächster Termin“ fehlt"}</dd></div>${open?`<div><dt>Früher automatisch angelegter Auftrag</dt><dd><a href="#" data-rd="goto" data-to="auftraege:${open[0]}">${esc(open[1].nr)}</a> (noch offen)</dd></div>`:""}</dl>
-   ${ladBoxHTML(r)}<div class="signbox"><h3>Durchführung eintragen</h3>${durchFormHTML(r)}
+   ${ladBoxHTML(r)}${zBoxHTML(r)}${secBoxHTML(r)}<div class="signbox"><h3>Durchführung eintragen</h3>${durchFormHTML(r)}
      <div class="actions" style="justify-content:space-between"><button class="btn" type="button" data-rd="mkticket" title="Bei der Prüfung ist ein Defekt aufgefallen – daraus wird ein Auftrag (Reparatur)">Mangel → Auftrag anlegen</button><button class="btn pri" type="button" data-rd="hist"${recDlg.busy?" disabled":""}>${recDlg.busy?"Wird gespeichert …":"Durchführung speichern"}</button></div></div>
    <div class="fld wide"><span class="lbl">Bisherige Durchführungen und Nachweise</span>${durchListHTML(id,r)}</div>
    ${all.length?`<div class="fld wide"><span class="lbl">Aufträge aus diesem Plan</span><ul class="log">${all.map(([tid,t])=>`<li><a href="#" data-rd="goto" data-to="auftraege:${tid}" class="mono">${esc(t.nr)}</a> ${esc(A_STATUS[t.status]?.[0]||"")} · Frist ${fmtDate(t.frist)}</li>`).join("")}</ul></div>`:""}`;
@@ -3348,6 +3388,7 @@ async function recClick(e){
   if(a==="delok"){walkMedia(r,(t,o,k)=>{if(t==="foto")o[k].forEach(f=>IMG.del(f.id));else if(!o[k].startsWith("data:"))IMG.del(o[k])});cRemove(m,id);recDlg=null;$("#imp").hidden=true;$("#imp").innerHTML="";afterRec();return}
   if(a==="goto"){const [mm,ii]=b.dataset.to.split(":");finishNew();return openRec(mm,ii)}
   if(a==="ladgo"){const oid=r.lieg;closeImport();active=oid;tab="leiter";sub.leiter="leiter";detailOn=true;return setView("lieg")}
+  if(a==="secgo"){const s=SECTIONS.find(x=>x.key===b.dataset.sec);if(!s||!r.lieg)return;const oid=r.lieg;closeImport();active=oid;tab=s.group;sub[s.group]=s.key;detailOn=true;return setView("lieg")}
   if(a==="foto"){recDlg.ui.fview=b.dataset.id;return renderRec()}
   if(a==="fclose"){recDlg.ui.fview=null;return renderRec()}
   if(a==="fdel"){recDlg.ui.fdel=b.dataset.id;return renderRec()}
@@ -3373,8 +3414,17 @@ async function recClick(e){
   if(a==="mlall"&&recDlg.ui.multi){const v=$("#mlAll").value;if(!v)return;sorted().forEach(([k])=>{if(recDlg.ui.multi.sel[k])recDlg.ui.multi.d[k]=v});return renderRec()}
   if(a==="mlgo"&&recDlg.ui.multi)return planMultiGo(m,id,r);
   if(a==="hist"){if(recDlg.busy)return;const f=readDurchForm();if(!f)return;const dlg=recDlg;let docs=[];
+    /* Zählerstände aus der Wartung „Zählerablesung“ */
+    const zst=[];if(zPlan(r)&&r.lieg){const ins=[...document.querySelectorAll("#imp [data-zin]")].filter(i=>i.value.trim());
+      for(const i of ins){const v=zParse(i.value);const z=C.zaehler.map.get(i.dataset.zin);if(!z)continue;
+        if(v==null){i.focus();setSave("err",`Ungültiger Zählerstand bei ${MODS.zaehler.title(z)}`);return}
+        const last=zLast(z);if(last&&f.datum>=last.datum&&v<num(last.stand)&&!confirm(`${MODS.zaehler.title(z)}: Der neue Stand (${v.toLocaleString("de-DE")}) ist kleiner als der letzte (${num(last.stand).toLocaleString("de-DE")}).\n\nTrotzdem speichern? Bei einem neuen Zähler den Stand bitte direkt beim Zähler mit „Zählerwechsel“ erfassen.`))return;
+        zst.push({z,zid:i.dataset.zin,v})}
+      zst.forEach(({z,zid,v})=>{z.staende=(z.staende||[]).concat({id:"z"+rid(),datum:f.datum,stand:v,at:Date.now()});cTouch("zaehler",zid);histEdit("rec:zaehler:"+zid,recInfo("zaehler",zid,z),"Zählerstand")});
+      recDlg.ui.zin={}}
+    f.zst=zst.map(({z,zid,v})=>({id:zid,label:MODS.zaehler.title(z)||z.art||"Zähler",stand:v,einheit:z.einheit||""}));
     if(f.files.length){dlg.busy=true;renderRec();try{docs=await nwStore(f.files)}catch(err){setSave("err","Nachweis konnte nicht gespeichert werden")}dlg.busy=false}
-    addDurch(id,{datum:f.datum,von:f.von,bem:f.bem,docs});if(recDlg===dlg)renderRec();return}
+    addDurch(id,{datum:f.datum,von:f.von,bem:f.bem,docs,zst:f.zst});if(recDlg===dlg)renderRec();return}
   if(a==="pclaim"||a==="ptakeover"){if(!me)return;const prev=r.bearb&&r.bearb!==me?uName(r.bearb):"";
     if(a==="ptakeover"&&!confirm(`Von ${prev||"der anderen Person"} übernehmen?\n\nBitte vorher kurz absprechen.`))return;
     r.bearb=me;r.bearbAm=Date.now();delete r.extern;cTouch(m,id);histAdd(Object.assign({act:prev?"übernommen":"angenommen",note:`Fälligkeit ${fmtDate(planNext(r))}${prev?", vorher "+prev:""}`},recInfo(m,id,r)));return renderRec()}
@@ -3406,6 +3456,7 @@ async function recClick(e){
 function recInput(e){
   const t=e.target;if(!recDlg)return;
   if(t.id==="rdFoto"&&e.type==="change"){recAddFotos([...t.files]);return}
+  if(t.dataset.zin!=null){recDlg.ui.zin=recDlg.ui.zin||{};recDlg.ui.zin[t.dataset.zin]=t.value;return}
   if(t.id==="tkFile"){if(e.type==="change"){const fs=[...t.files];t.value="";tkAddFiles(fs)}return}
   if(t.id==="ex-files"||t.id==="hx-files"||t.id==="wdFile")return;
   if(recDlg.ui.multi&&(t.dataset.ml!=null||t.dataset.mld!=null)){const ml=recDlg.ui.multi;
@@ -3421,7 +3472,8 @@ function recInput(e){
     if(m==="auftraege"&&t.dataset.rf==="status")addLog(r,`Status: ${A_STATUS[old]?.[0]||old||"–"} → ${A_STATUS[v]?.[0]||v}`);
     if(m==="auftraege"&&t.dataset.rf==="zust"&&e.type==="change")addLog(r,`Zuständig: ${v||"–"}`);
     cTouch(m,id);
-    if(t.tagName==="SELECT"&&(t.dataset.rf==="lieg"||t.dataset.rf==="status"||t.dataset.rf==="verl"||t.dataset.rf==="tech"||t.dataset.rf==="typ"||(m==="wartung"&&(t.dataset.rf==="intervall"||t.dataset.rf==="ausf"))))renderRec();
+    if(t.tagName==="SELECT"&&(t.dataset.rf==="lieg"||t.dataset.rf==="status"||t.dataset.rf==="verl"||t.dataset.rf==="tech"||t.dataset.rf==="typ"||(m==="wartung"&&(t.dataset.rf==="intervall"||t.dataset.rf==="ausf"||t.dataset.rf==="bezug"))))renderRec();
+    else if(m==="wartung"&&t.dataset.rf==="bez"&&e.type==="change")renderRec();
     else if(t.dataset.rf==="titel"||t.dataset.rf==="bez"){const h=$("#rdT");if(h)h.textContent=MODS[m].title(r)||MODS[m].single}
     return}
   recReady();
@@ -3762,7 +3814,7 @@ function printHTML(html){const f=document.createElement("iframe");f.style.cssTex
 /* ---------- PDF für Datensätze, Listen und Berichte ---------- */
 const stand=()=>`Stand ${new Date().toLocaleDateString("de-DE")}`;
 function fieldVal(f,r){const v=r[f.k];if(v==null||v==="")return "–";
-  if(f.t==="date")return fmtDate(v);if(f.t==="lieg")return liegName(v)||"–";
+  if(f.k==="bezug")return bezugLabels()[v]||v;if(f.t==="date")return fmtDate(v);if(f.t==="lieg")return liegName(v)||"–";
   if(f.t==="anlage"){const a=C.anlagen.map.get(v);return a?((a.inv?a.inv+" ":"")+(a.bez||"")):"–"}
   if(f.t==="status")return A_STATUS[v]?.[0]||v;if(f.ol)return f.ol[v]||v;if(f.k==="kosten")return v+" €";return String(v)}
 async function fotoSrcs(fs){const out=[];for(const f of fs||[]){const u=await IMG.url(f.id);if(u)out.push(u)}return out}
