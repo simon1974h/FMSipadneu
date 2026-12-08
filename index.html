@@ -536,6 +536,9 @@ const ALL_SECTIONS = [
   {key:"rwm", group:"bst", label:"Rauchwarnmelder", cnt:"anz", tpl:"Prüfung Rauchwarnmelder", hint:"Raumweise: Anzahl, Typ und wann die Melder getauscht werden müssen (meist nach 10 Jahren).",
    cols:[{k:"bereich",l:"Raum / Bereich",ph:"Schlafraum OG"},{k:"anz",l:"Anzahl",t:"num"},{k:"herst",l:"Hersteller / Typ",ph:"Ei Electronics Ei650"},
          {k:"vernetzt",l:"Vernetzung",t:"sel",o:["","nein","Funk vernetzt","verdrahtet"]},{k:"tausch",l:"Einbau → Tausch",ph:"2019 → 2029"},{k:"zustand",l:"Zustand",t:"z"},{k:"bem",l:"Bemerkung"}]},
+  {key:"co2", group:"bst", label:"CO₂-Melder", cnt:"anz", tpl:"Prüfung CO₂- / CO-Melder", hint:"Raumweise: CO₂-Ampeln (Luftqualität) oder CO-Melder (Kohlenmonoxid, z. B. bei Gasthermen) – Anzahl, Typ und Tauschtermin.",
+   cols:[{k:"bereich",l:"Raum / Bereich",ph:"Gruppenraum 1"},{k:"art",l:"Art",t:"sel",o:["","CO₂-Ampel (Luftqualität)","CO-Melder (Kohlenmonoxid)"]},{k:"anz",l:"Anzahl",t:"num"},
+         {k:"herst",l:"Hersteller / Typ",ph:"z. B. TFA AirCO2ntrol"},{k:"strom",l:"Versorgung",t:"sel",o:["","Netzteil","Batterie","fest verdrahtet"]},{k:"tausch",l:"Einbau → Tausch",ph:"2022 → 2032"},{k:"zustand",l:"Zustand",t:"z"},{k:"bem",l:"Bemerkung"}]},
   {key:"bma", group:"bst", label:"Brandmeldeanlage", short:"BMA", tpl:"Prüfung Brandmeldeanlage", hint:"Ob eine Brandmeldeanlage vorhanden ist, Zentrale, Aufschaltung zur Feuerwehr und Wartungsfirma.",
    cols:[{k:"vorh",l:"Vorhanden",t:"sel",o:["","vorhanden","nicht vorhanden"]},{k:"herst",l:"Hersteller / Zentrale",ph:"Hekatron Integral"},{k:"ort",l:"Standort Zentrale",ph:"Eingang EG"},
          {k:"aufs",l:"Aufschaltung Feuerwehr",t:"sel",o:["","ja","nein"]},{k:"melder",l:"Melder",t:"num"},{k:"firma",l:"Wartungsfirma",ph:"Brandschutz Meier"},{k:"zustand",l:"Zustand",t:"z"},{k:"bem",l:"Bemerkung"}]},
@@ -551,7 +554,7 @@ const ALL_SECTIONS = [
          {k:"prio",l:"Priorität",t:"sel",o:["","niedrig","mittel","hoch"]},{k:"mass",l:"Maßnahme",ph:"Elektriker beauftragen"},{k:"zustand",l:"Zustand",t:"z"}]}
 ];
 /* Versionsstempel – wird vom Build-Skript (build-windows.ps1) bei jedem Stand auf Datum und Uhrzeit gesetzt */
-const FMS_VERSION="08.12.2026, 12:28";
+const FMS_VERSION="08.12.2026, 12:37";
 const MODE = window.APP_MODE||"begehung", LAD_ONLY = MODE==="leiter";
 const APP_ID = LAD_ONLY?"leiterpruefung":"begehung", APP_LABEL = LAD_ONLY?"Leiterprüfung":"FMS", APP_FILE = LAD_ONLY?"Leiterpruefung":"FMS";
 const SECTIONS = LAD_ONLY?ALL_SECTIONS.filter(s=>s.group==="leiter").map(s=>{const cols=s.cols.filter(c=>c.k!=="ort");
@@ -3438,6 +3441,7 @@ const TPL=[
   ["Prüfung Blitzschutzanlage","Elektro","48","DIN EN 62305-3"],
   ["Wartung Feuerlöscher","Brandschutz","24","DIN 14406-4, ASR A2.2"],
   ["Prüfung Rauchwarnmelder","Brandschutz","12","DIN 14676"],
+  ["Prüfung CO₂- / CO-Melder","Brandschutz","12","Herstellerangaben (CO-Melder: DIN EN 50291)"],
   ["Wartung Brandschutztüren und Feststellanlagen","Brandschutz","12","DIN 14677"],
   ["Prüfung Brandmeldeanlage","Brandschutz","3","DIN 14675 / VDE 0833"],
   ["Wartung Heizungsanlage","Heizung / Lüftung","12","Herstellerangaben"],

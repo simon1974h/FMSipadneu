@@ -1,6 +1,6 @@
 # FMS – Bedienungsanleitung
 
-Stand: 08.12.2026, 12:28
+Stand: 08.12.2026, 12:37
 
 FMS ist unser Programm für Liegenschaften, Aufträge, Wartungen und Prüfungen. Es läuft auf dem iPad und am PC, auch ohne Internet. Lies zuerst „Einstieg“ und „Für alle“, danach den Teil zu deiner Rolle.
 
@@ -72,7 +72,7 @@ Unter **Liegenschaften** hat jedes Gebäude Reiter für die Erstaufnahme bei der
 - **Elektro:** Unterverteilungen, Beleuchtung, Schalterserien und **Sonderanlagen** – alles an Haustechnik, das in keine Standard-Tabelle passt (Schaltschränke für Heizung, Lüftung und Klima, Wasserhebeanlagen, Pumpen, Notstrom, PV usw.). Ortsveränderliche Geräte werden nicht in FMS geführt, sondern in der Software des Prüfgeräts.
 - **Elektro** zusätzlich: **Ortsfeste Anlage** (E-Check: Prüffirma, letzte Prüfung, Ergebnis) und **Blitzschutz**.
 - **Leitern & Tritte**.
-- **Brandschutz:** Türen, **Feuerlöscher** (Standort, Art, Inhalt, Anzahl), **Rauchwarnmelder** (Raum, Anzahl, Typ, Tausch fällig), **Brandmeldeanlage** (vorhanden, Zentrale, Aufschaltung Feuerwehr), **Sicherheitsbeleuchtung** (Zentral-, Gruppen- oder Einzelbatterie, Hersteller, Leuchten).
+- **Brandschutz:** Türen, **Feuerlöscher** (Standort, Art, Inhalt, Anzahl), **Rauchwarnmelder** (Raum, Anzahl, Typ, Tausch fällig), **CO₂-Melder** (CO₂-Ampel oder CO-Melder, Raum, Anzahl, Versorgung, Tausch), **Brandmeldeanlage** (vorhanden, Zentrale, Aufschaltung Feuerwehr), **Sicherheitsbeleuchtung** (Zentral-, Gruppen- oder Einzelbatterie, Hersteller, Leuchten).
 - **Haustechnik:** **Heizungsanlage** (Art, Hersteller/Typ, Leistung, Baujahr, Wartungsfirma, Schornsteinfeger).
 - **Anlagen:** besondere oder teure Einzelgeräte (z. B. Gewerbespülmaschine, Hebebühne) mit Inventar-Nr., Fotos, **QR-Etikett** und eigener Auftragsgeschichte. **+ Anlage** legt ein Gerät für diese Liegenschaft an. (Der frühere Menüpunkt „Anlagen“ oben ist entfallen.)
 - **Besondere Begebenheiten**.
