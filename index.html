@@ -71,6 +71,8 @@ a{color:inherit}
 @media (prefers-color-scheme:dark){.st-ext{background:#3A2F66;color:#D9CCFF}}
 #body .kpis{display:flex!important;flex-wrap:wrap;margin-bottom:14px}#body .kpis .kpi{flex:1 1 130px}
 .ladbox .kpis{display:flex;flex-wrap:wrap}.ladbox .kpis .kpi{flex:1 1 110px}
+.selc{width:36px;text-align:center}.selc input{width:18px;height:18px;cursor:pointer}tr.sel td{background:color-mix(in srgb,var(--accent,#0B6E79) 8%,transparent)}
+.selbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;margin-bottom:10px;border:1px solid var(--line);border-radius:var(--r);background:var(--sunk)}
 .flink{font-weight:500;text-transform:none;letter-spacing:0;margin-left:6px;font-size:12px}
 .vtip{display:block;margin-top:4px;color:var(--muted);font-size:12.5px;font-weight:400}.lwho{color:var(--muted)}
 .nwdocs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.nwdoc{display:inline-flex;align-items:center;gap:2px}.nwdoc .btn svg{width:14px;height:14px;margin-right:4px}.nwdoc .x{width:26px;height:26px;font-size:16px}
@@ -554,7 +556,7 @@ const ALL_SECTIONS = [
          {k:"prio",l:"Priorität",t:"sel",o:["","niedrig","mittel","hoch"]},{k:"mass",l:"Maßnahme",ph:"Elektriker beauftragen"},{k:"zustand",l:"Zustand",t:"z"}]}
 ];
 /* Versionsstempel – wird vom Build-Skript (build-windows.ps1) bei jedem Stand auf Datum und Uhrzeit gesetzt */
-const FMS_VERSION="08.12.2026, 13:35";
+const FMS_VERSION="08.12.2026, 13:57";
 const MODE = window.APP_MODE||"begehung", LAD_ONLY = MODE==="leiter";
 const APP_ID = LAD_ONLY?"leiterpruefung":"begehung", APP_LABEL = LAD_ONLY?"Leiterprüfung":"FMS", APP_FILE = LAD_ONLY?"Leiterpruefung":"FMS";
 const SECTIONS = LAD_ONLY?ALL_SECTIONS.filter(s=>s.group==="leiter").map(s=>{const cols=s.cols.filter(c=>c.k!=="ort");
@@ -2896,7 +2898,7 @@ function listHTML(m){
 
   return `<section class="modcard">
     <div class="mhead"><div><h1>${M.label}</h1><p class="note">${rows.length} von ${total} angezeigt</p></div>
-      <div class="actions">${m==="wartung"?`<button class="btn" type="button" data-mact="tpl">Vorlagen</button>`:""}${m==="auftraege"?`<button class="btn" type="button" data-mact="mailimp">Aus E-Mail</button><button class="btn" type="button" data-mact="newproj">+ Projekt</button>`:""}${m==="taetig"?`<button class="btn" type="button" data-mact="termimp">Aus E-Mail / Einladung</button>`:""}${canSave()?`<button class="btn" type="button" data-mact="pdf">PDF</button>`:""}${(m==="anlagen"||m==="schluessel"||m==="zaehler")&&rows.length?`<button class="btn" type="button" data-mact="qr">QR-Etiketten</button>`:""}<button class="btn" type="button" data-mact="csv">CSV-Export</button><button class="btn pri" type="button" data-mact="new">+ ${M.single}</button></div></div>
+      <div class="actions">${mselOk(m)?`<button class="btn${st.edit?" on":""}" type="button" data-mact="medit">${st.edit?"Fertig":"Bearbeiten"}</button>`:""}${m==="wartung"?`<button class="btn" type="button" data-mact="tpl">Vorlagen</button>`:""}${m==="auftraege"?`<button class="btn" type="button" data-mact="mailimp">Aus E-Mail</button><button class="btn" type="button" data-mact="newproj">+ Projekt</button>`:""}${m==="taetig"?`<button class="btn" type="button" data-mact="termimp">Aus E-Mail / Einladung</button>`:""}${canSave()?`<button class="btn" type="button" data-mact="pdf">PDF</button>`:""}${(m==="anlagen"||m==="schluessel"||m==="zaehler")&&rows.length?`<button class="btn" type="button" data-mact="qr">QR-Etiketten</button>`:""}<button class="btn" type="button" data-mact="csv">CSV-Export</button><button class="btn pri" type="button" data-mact="new">+ ${M.single}</button></div></div>
     <div class="mfilter">
       <input type="search" id="mq" placeholder="Suchen …" value="${esc(st.q)}" aria-label="Suchen">
       ${m==="wartung"?`<select id="mbez" aria-label="Wartung / Prüfung"><option value="">Alle Wartungen / Prüfungen</option>${wartBezList().map(x=>`<option value="${esc(x.b)}"${st.bez&&normQ(st.bez)===normQ(x.b)?" selected":""}>${esc(x.b)} (${x.n})</option>`).join("")}</select>`:""}
@@ -2904,8 +2906,10 @@ function listHTML(m){
       ${M.filter?`<select id="mf" aria-label="${M.filter.label}">${M.filter.opts.map(([k,l])=>`<option value="${k}"${st.f===k?" selected":""}>${l}</option>`).join("")}</select>`:""}
       ${M.month?`<select id="mmonth" aria-label="Monat">${monthOpts(st.month)}</select>`:""}
     </div>
-    ${rows.length?`<div class="tw"><table class="mt"><thead><tr>${M.cols.map(c=>`<th>${c[0]}</th>`).join("")}</tr></thead>
-      <tbody>${rows.map(r=>`<tr class="click" data-open="${m}:${r._id}" tabindex="0">${M.cols.map(c=>`<td>${c[1](r)}</td>`).join("")}</tr>`).join("")}</tbody>${foot}</table></div>`
+    ${(()=>{if(!msel(m))return "";const sel=st.sel=new Set([...(st.sel||[])].filter(k=>C[m].map.has(k)));
+      return `<div class="selbar"><b>${sel.size?`${sel.size} markiert`:"Einträge zum Löschen markieren"}</b><span class="actions">${sel.size?`<button class="btn sm" type="button" data-mact="mselnone">Markierung aufheben</button>`:""}<button class="btn sm danger" type="button" data-mact="mdel"${sel.size?"":" disabled"}>Markierte löschen …</button><button class="btn sm pri" type="button" data-mact="medit">Fertig</button></span></div>`})()}
+    ${rows.length?`<div class="tw"><table class="mt"><thead><tr>${msel(m)?`<th class="selc"><input type="checkbox" data-msel="all" aria-label="Alle angezeigten markieren"${rows.length&&rows.every(r=>st.sel&&st.sel.has(r._id))?" checked":""}></th>`:""}${M.cols.map(c=>`<th>${c[0]}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map(r=>`<tr class="click${msel(m)&&st.sel&&st.sel.has(r._id)?" sel":""}" data-open="${m}:${r._id}" tabindex="0">${msel(m)?`<td class="selc"><input type="checkbox" data-msel="${esc(r._id)}" aria-label="Markieren"${st.sel&&st.sel.has(r._id)?" checked":""}></td>`:""}${M.cols.map(c=>`<td>${c[1](r)}</td>`).join("")}</tr>`).join("")}</tbody>${foot}</table></div>`
       :`<div class="empty">${total?"Keine Einträge für diese Auswahl.":`Noch keine Einträge. Mit „+ ${M.single}“ legst du den ersten an.`}</div>`}
   </section>`;
 }
@@ -2913,15 +2917,32 @@ document.addEventListener("input",e=>{const t=e.target;if(!$("#mod")||!$("#mod")
   if(t.id==="mq"){MS[view].q=t.value;clearTimeout(t._t);t._t=setTimeout(()=>{const pos=t.selectionStart;renderMod();const n=$("#mq");if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}},250)}});
 document.addEventListener("change",e=>{const t=e.target;if(!$("#mod")||!$("#mod").contains(t))return;
   if(t.id==="mlieg"){MS[view].lieg=t.value;renderMod()}else if(t.id==="mbez"){MS[view].bez=t.value;renderMod()}else if(t.id==="mf"){MS[view].f=t.value;renderMod()}else if(t.id==="mmonth"){MS[view].month=t.value;renderMod()}
-  else if(t.id==="calm"){calMonth=t.value;renderMod()}else if(t.dataset.rep)repState[t.dataset.rep]=t.value});
+  else if(t.id==="calm"){calMonth=t.value;renderMod()}else if(t.dataset.rep)repState[t.dataset.rep]=t.value;
+  else if(t.dataset.msel&&MS[view]){const st=MS[view];st.sel=st.sel||new Set();
+    if(t.dataset.msel==="all"){const ids=filtered(view).map(r=>r._id);ids.forEach(k=>t.checked?st.sel.add(k):st.sel.delete(k))}else t.checked?st.sel.add(t.dataset.msel):st.sel.delete(t.dataset.msel);renderMod()}});
+/* Mehrfachauswahl zum gesammelten Löschen (Wartung & Prüfungen) */
+const mselOk=m=>m==="wartung"&&typeof can==="function"&&can("delete");
+const msel=m=>mselOk(m)&&!!MS[m].edit;
+function mselDelete(m){const st=MS[m],ids=[...(st.sel||[])].filter(k=>C[m].map.has(k));if(!ids.length)return;const M=MODS[m];
+  const names=ids.map(k=>{const r=C[m].map.get(k);return `${M.title(r)||M.single}${r.lieg?" · "+liegShort(r.lieg):""}`});
+  confirmDelete({title:`${ids.length} ${ids.length===1?M.single:M.label}`,label:`${ids.length} markierte Einträge`,lines:[...names.slice(0,6),names.length>6?`… und ${names.length-6} weitere`:""],
+    warn:ids.some(k=>(C[m].map.get(k).hist||[]).length)?"Einige davon haben bereits eingetragene Durchführungen.":"",
+    onConfirm:grund=>{ids.forEach(k=>{const r=C[m].map.get(k);if(!r)return;const info=recInfo(m,k,r),snap=clone(r);cRemove(m,k);histAdd(Object.assign({act:"gelöscht",grund,snap:{type:"rec",m,id:k,data:snap}},info))});
+      st.sel=new Set();st.edit=false;renderMod();setSave("ok",`${ids.length} gelöscht – Kopien in der Historie`)}})}
 document.addEventListener("click",e=>{
   if(e.target.closest("#imp"))return;
-  const o=e.target.closest("[data-open]");if(o){const [m,id]=o.dataset.open.split(":");if(m==="lieg"){active=id;tab="stamm";detailOn=true;setView("lieg")}else if(m==="ladder"){const [oid,sec]=id.split("|");active=oid;tab="leiter";sub.leiter=sec;detailOn=true;setView("lieg")}else openRec(m,id);return}
+  if(e.target.closest("[data-msel]"))return;
+  const o=e.target.closest("[data-open]");
+  if(o&&MODS[view]&&msel(view)&&o.dataset.open.startsWith(view+":")){const k=o.dataset.open.slice(view.length+1),st=MS[view];st.sel=st.sel||new Set();st.sel.has(k)?st.sel.delete(k):st.sel.add(k);renderMod();return}
+  if(o){const [m,id]=o.dataset.open.split(":");if(m==="lieg"){active=id;tab="stamm";detailOn=true;setView("lieg")}else if(m==="ladder"){const [oid,sec]=id.split("|");active=oid;tab="leiter";sub.leiter=sec;detailOn=true;setView("lieg")}else openRec(m,id);return}
   const b=e.target.closest("[data-mact]");if(!b)return;const a=b.dataset.mact;
   if(a==="new"){const mm=MODS[view]?view:"auftraege";const pre={};if(MS[mm]&&MS[mm].lieg)pre.lieg=MS[mm].lieg;newRec(mm,pre)}
   else if(a==="csv")exportModCSV(view,filtered(view));
   else if(a==="pdf"&&MODS[view])outDoc([listModel(view,filtered(view))],`${MODS[view].label} ${today()}`,"pdf");
   else if(a==="tpl")openTemplates();
+  else if(a==="mdel"&&MODS[view])mselDelete(view);
+  else if(a==="mselnone"&&MS[view]){MS[view].sel=new Set();renderMod()}
+  else if(a==="medit"&&MS[view]){MS[view].edit=!MS[view].edit;MS[view].sel=new Set();renderMod()}
   else if(a==="ics")exportFristen();
   else if(a==="newproj")newRec("auftraege",{typ:"projekt",nr:nextProjNr(),fortschritt:"0",beginn:today(),log:[{at:Date.now(),t:"Projekt angelegt"}]});
   else if(a==="qr"&&(view==="anlagen"||view==="schluessel"||view==="zaehler"))openLabels(filtered(view).map(r=>recLabel(view,r._id,r)),`QR-Etiketten ${MODS[view].label}`);

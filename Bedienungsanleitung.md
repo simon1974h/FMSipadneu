@@ -1,6 +1,6 @@
 # FMS – Bedienungsanleitung
 
-Stand: 08.12.2026, 13:35
+Stand: 08.12.2026, 13:57
 
 FMS ist unser Programm für Liegenschaften, Aufträge, Wartungen und Prüfungen. Es läuft auf dem iPad und am PC, auch ohne Internet. Lies zuerst „Einstieg“ und „Für alle“, danach den Teil zu deiner Rolle.
 
@@ -133,6 +133,14 @@ Leitern und Tritte werden einzeln im Leiterverzeichnis geprüft (Liegenschaft �
 - alle **vorhandenen Prüfprotokolle** zum Öffnen als PDF und einen Knopf **Zum Leiterverzeichnis**.
 
 Beim Speichern der Durchführung verknüpft FMS die Protokolle seit der letzten Durchführung und vermerkt den Bestand, z. B. „Bestand: 5 Leitern, 2 Tritte“. Ein eigener Anhang ist dann nicht nötig. Die verknüpften Protokolle stehen bei der Durchführung und unter **Prüfnachweise** der Liegenschaft.
+
+**Mehrere Wartungen auf einmal löschen** (Verwaltung und Administrator)
+
+1. **Wartung & Prüfungen** → **Bearbeiten**. Vor jeder Zeile erscheint ein Kästchen.
+2. Einträge antippen, um sie zu markieren. Mit dem Kästchen im Tabellenkopf markierst du alle angezeigten auf einmal. Tipp: vorher im Pulldown die Wartung auswählen, z. B. alle „Prüfung Blitzschutz“.
+3. **Markierte löschen …** → Grund → **Ja, löschen**. Mit **Fertig** verlässt du den Modus ohne zu löschen.
+
+Jede gelöschte Wartung liegt als Kopie in der Historie und kann von einem Administrator einzeln wiederhergestellt werden.
 
 **Schneller finden:** In **Wartung & Prüfungen** neben der Suche steht ein Pulldown mit allen bisher angelegten Wartungen/Prüfungen (mit Anzahl). Beim Anlegen schlägt das Feld **Bezeichnung** die bisherigen Namen vor. So heißt dieselbe Prüfung überall gleich.
 
